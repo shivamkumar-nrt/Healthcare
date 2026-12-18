@@ -24,6 +24,8 @@ import {
   Users,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import "@/styles/clinic-site.css";
+import BurnText from "@/components/marketing/BurnText";
 import { Button } from "@/components/ui/button";
 import { ImageWithFallback } from "@/components/tenant/features/clinic-frontend/components/ImageWithFallback";
 import { useClinicInfo } from "@/components/tenant/features/clinic-frontend/TenantFrontendLayout";
@@ -155,7 +157,7 @@ export function TenantLandingPage({
     );
 
   return (
-    <div className="bg-white dark:bg-gray-950">
+    <div className="clinic-site bg-white dark:bg-gray-950">
       {/* ── Hero ─────────────────────────────────────────────── */}
       {heroSection.enabled && (
         <section className="relative">
@@ -177,15 +179,15 @@ export function TenantLandingPage({
               <div className="max-w-xl">
                 {hero.badge && (
                   <span
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 text-xs font-semibold shadow-sm"
+                    className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--cs-line)] bg-white/80 px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider"
                     style={{ color: "var(--brand-primary)" }}
                   >
                     <Sparkles className="h-3.5 w-3.5" />
                     {hero.badge}
                   </span>
                 )}
-                <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight text-gray-900 md:text-5xl lg:text-6xl">
-                  {hero.title}{" "}
+                <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-gray-900 md:text-5xl lg:text-6xl">
+                  <BurnText text={String(hero.title)} />{" "}
                   <span style={{ color: "var(--brand-primary)" }}>{hero.titleHighlight}</span>
                 </h1>
                 {hero.subtitle && (
@@ -194,7 +196,7 @@ export function TenantLandingPage({
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Button
                     size="lg"
-                    className="rounded-full bg-[var(--brand-primary)] px-7 text-white shadow-lg shadow-[color-mix(in_srgb,var(--brand-primary)_35%,transparent)] hover:bg-[var(--brand-primary)]/90"
+                    className="rounded-sm bg-stone-900 px-7 text-white hover:bg-[var(--brand-primary)]"
                     onClick={() => bookAppointment()}
                   >
                     <CalendarHeart className="mr-2 h-4 w-4" />
@@ -203,7 +205,7 @@ export function TenantLandingPage({
                   <Button
                     size="lg"
                     variant="outline"
-                    className="rounded-full border-gray-300 bg-white/80 px-7"
+                    className="rounded-sm border-gray-300 bg-white/80 px-7"
                     onClick={() => router.push("/doctors")}
                   >
                     {hero.ctaSecondary}
@@ -215,8 +217,8 @@ export function TenantLandingPage({
                     {hero.stats.map((stat) => (
                       <div key={stat.id || stat.label}>
                         <dt className="sr-only">{stat.label}</dt>
-                        <dd className="text-2xl font-bold text-gray-900">{stat.value}</dd>
-                        <dd className="text-xs text-gray-600">{stat.label}</dd>
+                        <dd className="font-display text-3xl font-semibold tracking-tight text-gray-900">{stat.value}</dd>
+                        <dd className="font-mono text-[11px] uppercase tracking-wider text-gray-500">{stat.label}</dd>
                       </div>
                     ))}
                   </dl>

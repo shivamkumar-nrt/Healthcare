@@ -40,17 +40,6 @@ const MODULE_ICONS: Partial<Record<ShellIcon, React.ComponentType<{ className?: 
   'bar-chart': BarChart3,
 };
 
-/** Each module's colour, from its `--module-<id>` token in globals.css. */
-const MODULE_BG: Record<ModuleId, string> = {
-  masters: 'bg-[var(--module-masters)]',
-  transactions: 'bg-[var(--module-transactions)]',
-  accounts: 'bg-[var(--module-accounts)]',
-  books: 'bg-[var(--module-books)]',
-  gst: 'bg-[var(--module-gst)]',
-  stocks: 'bg-[var(--module-stocks)]',
-  reports: 'bg-[var(--module-reports)]',
-};
-
 const MODULE_TEXT: Record<ModuleId, string> = {
   masters: 'text-[var(--module-masters)]',
   transactions: 'text-[var(--module-transactions)]',
@@ -106,20 +95,20 @@ export default function TwachaTopNav() {
   const roleLabel = useMemo(() => (currentUser?.role ?? '').replace(/_/g, ' ') || 'STAFF', [currentUser]);
 
   return (
-    <header className="pharmacy-topbar h-14 fixed top-0 inset-x-0 bg-card border-b border-border flex items-center justify-between gap-3 px-3 z-40 shadow-md select-none">
+    <header className="pharmacy-topbar h-14 fixed top-0 inset-x-0 bg-card/85 backdrop-blur-md border-b border-border flex items-center justify-between gap-3 px-3 z-40 select-none">
       <div className="flex items-center gap-3 shrink-0">
         <button
           type="button"
           onClick={toggleSidebar}
           title={isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           aria-label={isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors shrink-0"
+          className="p-1.5 rounded-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors shrink-0"
         >
           <PanelLeft className="w-4 h-4" />
         </button>
 
         <Link href="/" className="flex items-center gap-2 pr-1 shrink-0" title={identity.appName}>
-          <span className="w-8 h-8 rounded-lg bg-brand-secondary flex items-center justify-center shadow-md overflow-hidden">
+          <span className="w-8 h-8 rounded-sm bg-brand-secondary flex items-center justify-center overflow-hidden">
             {identity.logoUrl && !logoFailed ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -132,13 +121,11 @@ export default function TwachaTopNav() {
               <Cross className="w-5 h-5 text-white stroke-[2.5]" />
             )}
           </span>
-          <span className="hidden sm:block leading-none max-w-40">
-            <span className="block font-extrabold text-sm tracking-wider text-foreground uppercase truncate">
+          <span className="hidden sm:block leading-none max-w-44 border-l border-border pl-2.5">
+            <span className="block font-display font-medium text-sm text-foreground truncate">
               {identity.appName}
             </span>
-            <span className="block text-[9px] font-bold tracking-widest uppercase text-brand-secondary mt-0.5">
-              Pharmacy
-            </span>
+            <span className="block text-[10px] uppercase text-muted-foreground mt-1">Pharmacy</span>
           </span>
         </Link>
 
@@ -151,6 +138,16 @@ export default function TwachaTopNav() {
 
       <div className="flex items-center justify-end gap-3 flex-1 min-w-0">
         <GlobalSearch />
+
+        <button
+          type="button"
+          onClick={toggleTheme}
+          title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          className="p-2 rounded-sm border border-border text-muted-foreground hover:text-foreground hover:bg-muted transition-colors shrink-0"
+        >
+          {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+        </button>
 
         <NotificationTray />
 
@@ -175,10 +172,10 @@ export default function TwachaTopNav() {
           </button>
 
           {isRoleDropdownOpen && (
-            <div className="pharmacy-popup absolute right-0 top-11 w-80 bg-card border border-border rounded-2xl shadow-2xl p-2.5 z-50">
+            <div className="pharmacy-popup absolute right-0 top-11 w-80 bg-card border border-border rounded-sm shadow-2xl p-2.5 z-50">
               <div className="px-3 py-2 border-b border-border">
                 <div className="flex items-center justify-between">
-                  <div className="text-[11px] font-bold text-muted-foreground tracking-wider">Active session</div>
+                  <div className="text-[11px] uppercase text-muted-foreground">Active session</div>
                   <HoverInfo
                     width={260}
                     className="no-underline"
@@ -212,12 +209,12 @@ export default function TwachaTopNav() {
               </div>
 
               <div className="px-1 pt-1.5">
-                <div className="text-[11px] font-bold text-muted-foreground tracking-wider px-2 py-1">Quick actions</div>
+                <div className="text-[11px] uppercase text-muted-foreground px-2 py-1">Quick actions</div>
 
                 <Link
                   href="/settings"
                   onClick={() => setIsRoleDropdownOpen(false)}
-                  className="w-full px-3 py-2 rounded-xl flex items-center gap-2.5 text-xs text-foreground hover:bg-muted transition-all font-medium"
+                  className="w-full px-3 py-2 rounded-sm flex items-center gap-2.5 text-xs text-foreground hover:bg-muted transition-all font-medium"
                 >
                   <ShieldCheck className="w-4 h-4 text-info-emphasis" />
                   <span>Pharmacy settings &amp; access</span>
@@ -228,7 +225,7 @@ export default function TwachaTopNav() {
                     toggleTheme();
                     setIsRoleDropdownOpen(false);
                   }}
-                  className="w-full px-3 py-2 rounded-xl flex items-center justify-between text-xs text-warning-emphasis hover:bg-muted transition-all font-bold text-left"
+                  className="w-full px-3 py-2 rounded-sm flex items-center justify-between text-xs text-warning-emphasis hover:bg-muted transition-all font-bold text-left"
                 >
                   <div className="flex items-center gap-2.5">
                     {theme === 'dark' ? (
@@ -248,7 +245,7 @@ export default function TwachaTopNav() {
                     setIsRoleDropdownOpen(false);
                     void logout();
                   }}
-                  className="w-full px-3 py-2 rounded-xl flex items-center gap-2.5 text-xs text-danger-emphasis hover:bg-danger/10 transition-all font-medium text-left"
+                  className="w-full px-3 py-2 rounded-sm flex items-center gap-2.5 text-xs text-danger-emphasis hover:bg-danger/10 transition-all font-medium text-left"
                 >
                   <Lock className="w-4 h-4 text-danger-emphasis" />
                   <span>Sign out</span>
@@ -279,7 +276,7 @@ function ModuleBar({ search }: { search: string }) {
   const activeModule = moduleOfHref(activeHref, modules);
 
   return (
-    <nav aria-label="Modules" className="hidden md:flex items-center gap-1.5 text-xs font-semibold min-w-0">
+    <nav aria-label="Modules" className="hidden md:flex items-center gap-0.5 text-xs min-w-0">
       {modules.map((module) => (
         <ModuleButton
           key={module.id}
@@ -345,11 +342,12 @@ function ModuleButton({
         aria-expanded={open}
         aria-haspopup="menu"
         title={module.label}
-        className={`${MODULE_BG[module.id]} px-2.5 xl:px-3 py-1.5 text-xs font-semibold text-white rounded-md flex items-center gap-1.5 transition-all hover:brightness-110 ${
-          active ? 'shadow-[inset_0_-3px_0_0_white] font-bold' : ''
+        style={active ? { boxShadow: `inset 0 -2px 0 0 var(--module-${module.id})` } : undefined}
+        className={`px-2.5 xl:px-3 py-1.5 text-[13px] rounded-sm flex items-center gap-1.5 transition-colors hover:bg-muted ${
+          active ? 'text-foreground font-medium' : 'text-muted-foreground hover:text-foreground font-normal'
         }`}
       >
-        <Icon className="w-3.5 h-3.5 shrink-0" />
+        <Icon className={`w-3.5 h-3.5 shrink-0 ${MODULE_TEXT[module.id]}`} />
         <span className="hidden xl:inline whitespace-nowrap">{module.label}</span>
         <ChevronDown className="w-3 h-3 opacity-70 shrink-0" />
       </button>
@@ -360,7 +358,7 @@ function ModuleButton({
         <div className="absolute left-0 top-full pt-1 z-50">
           <div
             role="menu"
-            className={`pharmacy-popup bg-card border border-border rounded-lg shadow-xl py-2 text-xs grid gap-x-2 ${
+            className={`pharmacy-popup bg-card border border-border rounded-sm shadow-xl py-2 text-xs grid gap-x-2 ${
               columns >= 3 ? 'grid-cols-3 w-[38rem]' : columns === 2 ? 'grid-cols-2 w-[26rem]' : 'grid-cols-1 w-56'
             } max-w-[calc(100vw-2rem)] max-h-[75vh] overflow-y-auto`}
           >
@@ -368,7 +366,7 @@ function ModuleButton({
               <div key={section.label} className="px-1.5 pb-1.5">
                 {columns > 1 && (
                   <div
-                    className={`px-2 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider ${MODULE_TEXT[module.id]}`}
+                    className={`px-2 pt-1 pb-1 text-[10px] uppercase ${MODULE_TEXT[module.id]}`}
                   >
                     {section.label}
                   </div>
@@ -382,8 +380,8 @@ function ModuleButton({
                       role="menuitem"
                       aria-current={isActive ? 'page' : undefined}
                       onClick={() => setOpen(false)}
-                      className={`block px-2 py-1.5 rounded-md truncate transition-colors ${
-                        isActive ? `bg-muted font-bold ${MODULE_TEXT[module.id]}` : 'text-foreground hover:bg-muted'
+                      className={`block px-2 py-1.5 rounded-sm truncate transition-colors ${
+                        isActive ? `bg-muted font-medium ${MODULE_TEXT[module.id]}` : 'text-foreground hover:bg-muted'
                       }`}
                     >
                       {leaf.label}

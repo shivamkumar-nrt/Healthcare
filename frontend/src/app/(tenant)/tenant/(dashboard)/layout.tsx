@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { RenderApp } from "@/components/shared/RenderApp";
 import { TenantDashboardClientProviders } from "./TenantDashboardClientProviders";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +14,8 @@ export default function DashboardLayout({
   children: ReactNode;
 }) {
   return (
-    <TenantDashboardClientProviders>{children}</TenantDashboardClientProviders>
+    <RenderApp>
+      <TenantDashboardClientProviders>{children}</TenantDashboardClientProviders>
+    </RenderApp>
   );
 }

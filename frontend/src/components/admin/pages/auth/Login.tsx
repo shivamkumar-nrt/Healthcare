@@ -6,13 +6,14 @@ import {
   PHARMACY_ACCESS_DENIED_MESSAGE,
 } from "@/lib/pharmacy-access";
 
+import { AuthHero } from "@/components/shared/AuthHero";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Lock, Mail, Shield, Zap, BarChart3, Eye, EyeOff } from "lucide-react";
+import { Lock, Mail, Eye, EyeOff, ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import JSEncrypt from "jsencrypt";
@@ -314,91 +315,9 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen w-full flex bg-white dark:bg-black">
+    <div className="auth-screen min-h-screen w-full flex bg-white dark:bg-black">
       {/* Left Side - Branding */}
-      <div className="hidden lg:flex lg:w-1/2 xl:w-3/5 relative overflow-hidden p-12 flex-col justify-between bg-primary">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full translate-x-1/2 translate-y-1/2"></div>
-        </div>
-
-        {/* Content */}
-        <div className="relative z-10">
-          {/* Logo */}
-          <div className="flex items-center gap-3 mb-12">
-            <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
-              <Lock className="w-6 h-6 text-white" />
-            </div>
-            <span className="text-2xl font-bold text-white">
-              {appName} Admin
-            </span>
-          </div>
-
-          {/* Hero Text */}
-          <div className="max-w-lg">
-            <h1 className="text-4xl xl:text-5xl font-bold text-white mb-6 leading-tight">
-              Manage Your Platform with Confidence
-            </h1>
-            <p className="text-lg text-white/90 mb-12 leading-relaxed">
-              Powerful admin tools to streamline your workflow, monitor
-              performance, and drive growth.
-            </p>
-
-            {/* Features */}
-            <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center shrink-0">
-                  <Shield className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-white font-semibold mb-1">
-                    Enterprise Security
-                  </h3>
-                  <p className="text-white/80 text-sm">
-                    Bank-level encryption and multi-factor authentication
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center shrink-0">
-                  <Zap className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-white font-semibold mb-1">
-                    Lightning Fast
-                  </h3>
-                  <p className="text-white/80 text-sm">
-                    Optimized performance for seamless management
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center shrink-0">
-                  <BarChart3 className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-white font-semibold mb-1">
-                    Real-time Analytics
-                  </h3>
-                  <p className="text-white/80 text-sm">
-                    Monitor your platform with comprehensive insights
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Footer */}
-        <div className="relative z-10">
-          <p className="text-white/70 text-sm">
-            © {new Date().getFullYear()} {appName}. All rights reserved.
-          </p>
-        </div>
-      </div>
+      <AuthHero eyebrow="Admin console" headline="Manage your platform with confidence" body={"Powerful admin tools to streamline your workflow, monitor performance, and drive growth."} bullets={["Bank-level encryption and multi-factor authentication", "Optimized performance for seamless management", "Real-time analytics across your platform"]} />
 
       {/* Right Side - Login Form */}
       <div className="flex-1 flex items-center justify-center p-6 md:p-12 bg-white dark:bg-black relative overflow-hidden">
@@ -432,10 +351,10 @@ export default function Login() {
           </div>
 
           {/* Form Card */}
-          <div className="bg-white dark:bg-black rounded-2xl p-6 md:p-8">
-            {/* Form Header - Desktop Only */}
-            <div className="mb-8 hidden lg:block">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
+          <div className="bg-white dark:bg-black rounded-none p-2 md:p-4">
+            {/* Form Header */}
+            <div className="mb-6">
+              <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white mb-2">
                 Welcome back
               </h2>
               <p className="text-gray-600 dark:text-zinc-400">
@@ -443,20 +362,29 @@ export default function Login() {
               </p>
             </div>
 
-            {/* Form Header - Mobile */}
-            <div className="mb-6 lg:hidden">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
-                Sign In
-              </h2>
-              <p className="text-sm text-gray-600 dark:text-zinc-400">
-                Enter your credentials to continue
-              </p>
+            <div className="auth-tabs" role="tablist">
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                className="auth-tab"
+              >
+                Sign in
+              </button>
+              <Link
+                href={Routes.Register}
+                role="tab"
+                aria-selected="false"
+                className="auth-tab"
+              >
+                Sign up
+              </Link>
             </div>
 
             {/* Login Form */}
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
               {error && (
-                <div className="p-3 text-sm text-red-500 bg-red-50 dark:bg-red-900/20 rounded-lg">
+                <div className="p-3 text-sm text-red-500 bg-red-50 dark:bg-red-900/20 rounded-sm border border-red-200 dark:border-red-900/40">
                   {error}
                 </div>
               )}
@@ -465,7 +393,7 @@ export default function Login() {
               <div className="space-y-2">
                 <Label
                   htmlFor="email"
-                  className="text-xs font-medium text-gray-900 dark:text-white"
+                  className="auth-label text-gray-900 dark:text-white"
                 >
                   Email Address <span className="text-red-500">*</span>
                 </Label>
@@ -476,7 +404,7 @@ export default function Login() {
                     type="email"
                     {...register("email")}
                     placeholder="admin@example.com"
-                    className="pl-10 h-11 bg-white dark:bg-zinc-900"
+                    className="pl-10 h-10 bg-white dark:bg-zinc-900"
                     aria-invalid={!!errors.email}
                     disabled={isSubmitting || isThrottled}
                   />
@@ -490,7 +418,7 @@ export default function Login() {
               <div className="space-y-2">
                 <Label
                   htmlFor="password"
-                  className="text-xs font-medium text-gray-900 dark:text-white"
+                  className="auth-label text-gray-900 dark:text-white"
                 >
                   Password <span className="text-red-500">*</span>
                 </Label>
@@ -501,7 +429,7 @@ export default function Login() {
                     type={showPassword ? "text" : "password"}
                     {...register("password")}
                     placeholder="Enter your password"
-                    className="pl-10 pr-10 h-11 bg-white dark:bg-zinc-900"
+                    className="pl-10 pr-10 h-10 bg-white dark:bg-zinc-900"
                     aria-invalid={!!errors.password}
                     disabled={isSubmitting || isThrottled}
                   />
@@ -559,14 +487,17 @@ export default function Login() {
               <Button
                 type="submit"
                 disabled={isSubmitting || isThrottled}
-                className="w-full text-white h-12 text-sm font-semibold shadow-lg bg-primary hover:bg-primary-hover"
+                className="w-full h-10 text-sm font-semibold"
               >
                 {isSubmitting ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
                 ) : isThrottled ? (
                   `Try again in ${Math.ceil(throttleSecondsRemaining / 60)}m`
                 ) : (
-                  "Sign In"
+                  <span className="auth-btn-row">
+                    <span>Sign in</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </span>
                 )}
               </Button>
 

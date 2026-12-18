@@ -120,7 +120,7 @@ const statusConfig: Record<string, { bg: string; text: string; icon: typeof Chec
   Completed: { bg: "bg-green-100 dark:bg-green-900/20", text: "text-green-700 dark:text-green-400", icon: CheckCircle2 },
   "In Progress": { bg: "bg-blue-100 dark:bg-blue-900/20", text: "text-blue-700 dark:text-blue-400", icon: Activity },
   Waiting: { bg: "bg-amber-100 dark:bg-amber-900/20", text: "text-amber-700 dark:text-amber-400", icon: Clock },
-  Upcoming: { bg: "bg-gray-100 dark:bg-zinc-800", text: "text-gray-600 dark:text-zinc-400", icon: CalendarClock },
+  Upcoming: { bg: "bg-gray-100 dark:bg-zinc-800", text: "text-stone-600", icon: CalendarClock },
 };
 
 // ── Custom tooltip ──
@@ -129,7 +129,7 @@ const ChartTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null;
   return (
     <div className="rounded-lg border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 shadow-lg">
-      <p className="text-xs text-gray-500 dark:text-zinc-400 mb-1" style={{ fontWeight: 500 }}>{label}</p>
+      <p className="text-xs text-stone-500 mb-1" style={{ fontWeight: 500 }}>{label}</p>
       {payload.map((p: any, i: number) => (
         <p key={i} className="text-xs" style={{ color: p.color, fontWeight: 600 }}>
           {p.name}: {typeof p.value === "number" && p.name.toLowerCase().includes("revenue") ? formatINR(p.value) : p.value}
@@ -179,95 +179,96 @@ export function TenantDashboardHome() {
 
       <div className={`px-4 pb-6 space-y-4 ${isHeaderPinned ? "pt-4" : ""}`}>
         {/* ── Greeting Banner ── */}
-        <div className="rounded-lg border border-gray-200 dark:border-zinc-800 bg-gradient-to-r from-[var(--brand-primary)]/10 to-transparent dark:from-[var(--brand-primary)]/5 px-5 py-4">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-            <div>
-              <h2 className="text-lg text-gray-900 dark:text-white" style={{ fontWeight: 600 }}>
-                {greeting}, Dr. Admin 👋
-              </h2>
-              <p className="text-sm text-gray-500 dark:text-zinc-400">{dateStr}</p>
-            </div>
-            <div className="flex items-center gap-2">
-              <Badge className="bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-400 border-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5 animate-pulse" />
-                Clinic Open
-              </Badge>
-              <span className="text-xs text-gray-500 dark:text-zinc-500">
-                {completedToday} done · {inProgressToday} in progress · {upcomingToday} upcoming
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 border-b border-stone-200 pb-4">
+          <div>
+            <div className="text-[11px] uppercase font-mono text-stone-500">{dateStr}</div>
+            <h2 className="font-display text-2xl text-stone-900 mt-1" style={{ fontWeight: 600 }}>
+              {greeting}, Dr. Admin
+            </h2>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="inline-flex items-center gap-1.5 px-2 py-1 border border-stone-200 rounded-sm text-[11px] uppercase font-mono text-stone-500">
+              <span className="relative flex w-2 h-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-60 animate-ping" />
+                <span className="relative inline-flex w-2 h-2 rounded-full bg-green-500" />
               </span>
-            </div>
+              Clinic Open
+            </span>
+            <span className="text-xs text-stone-500">
+              {completedToday} done · {inProgressToday} in progress · {upcomingToday} upcoming
+            </span>
           </div>
         </div>
 
         {/* ── KPI Cards ── */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {/* Today's Appointments */}
-          <div className="rounded-lg border border-gray-200 dark:border-zinc-800 bg-white dark:bg-black px-4 py-3.5">
+          <div className="rounded-sm border border-stone-200 bg-ink-850 px-4 py-3.5">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs text-gray-500 dark:text-zinc-400" style={{ fontWeight: 500 }}>Today&apos;s Appointments</span>
-              <div className="w-8 h-8 rounded-lg bg-[var(--brand-primary)]/10 flex items-center justify-center">
+              <span className="text-[11px] uppercase font-mono text-stone-500">Today&apos;s Appointments</span>
+              <div className="w-8 h-8 rounded-sm bg-[var(--brand-primary)]/10 flex items-center justify-center">
                 <CalendarCheck className="w-4 h-4 text-[var(--brand-primary)]" />
               </div>
             </div>
-            <div className="text-2xl text-gray-900 dark:text-white" style={{ fontWeight: 700 }}>
+            <div className="text-2xl font-display text-stone-900" style={{ fontWeight: 600 }}>
               {todayAppointments.length}
             </div>
             <div className="flex items-center gap-1 mt-1">
               <TrendingUp className="w-3 h-3 text-green-500" />
               <span className="text-xs text-green-600 dark:text-green-400" style={{ fontWeight: 500 }}>+12%</span>
-              <span className="text-xs text-gray-400 dark:text-zinc-500">vs last week</span>
+              <span className="text-xs text-stone-400">vs last week</span>
             </div>
           </div>
 
           {/* Total Patients */}
-          <div className="rounded-lg border border-gray-200 dark:border-zinc-800 bg-white dark:bg-black px-4 py-3.5">
+          <div className="rounded-sm border border-stone-200 bg-ink-850 px-4 py-3.5">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs text-gray-500 dark:text-zinc-400" style={{ fontWeight: 500 }}>Total Patients</span>
-              <div className="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center">
+              <span className="text-[11px] uppercase font-mono text-stone-500">Total Patients</span>
+              <div className="w-8 h-8 rounded-sm bg-purple-500/10 flex items-center justify-center">
                 <Users className="w-4 h-4 text-purple-500" />
               </div>
             </div>
-            <div className="text-2xl text-gray-900 dark:text-white" style={{ fontWeight: 700 }}>
+            <div className="text-2xl font-display text-stone-900" style={{ fontWeight: 600 }}>
               {totalPatients.toLocaleString("en-IN")}
             </div>
             <div className="flex items-center gap-1 mt-1">
               <TrendingUp className="w-3 h-3 text-green-500" />
               <span className="text-xs text-green-600 dark:text-green-400" style={{ fontWeight: 500 }}>+8 new</span>
-              <span className="text-xs text-gray-400 dark:text-zinc-500">this month</span>
+              <span className="text-xs text-stone-400">this month</span>
             </div>
           </div>
 
           {/* Monthly Revenue */}
-          <div className="rounded-lg border border-gray-200 dark:border-zinc-800 bg-white dark:bg-black px-4 py-3.5">
+          <div className="rounded-sm border border-stone-200 bg-ink-850 px-4 py-3.5">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs text-gray-500 dark:text-zinc-400" style={{ fontWeight: 500 }}>Monthly Revenue</span>
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+              <span className="text-[11px] uppercase font-mono text-stone-500">Monthly Revenue</span>
+              <div className="w-8 h-8 rounded-sm bg-emerald-500/10 flex items-center justify-center">
                 <IndianRupee className="w-4 h-4 text-emerald-500" />
               </div>
             </div>
-            <div className="text-2xl text-gray-900 dark:text-white" style={{ fontWeight: 700 }}>
+            <div className="text-2xl font-display text-stone-900" style={{ fontWeight: 600 }}>
               ₹2.65L
             </div>
             <div className="flex items-center gap-1 mt-1">
               <TrendingUp className="w-3 h-3 text-green-500" />
               <span className="text-xs text-green-600 dark:text-green-400" style={{ fontWeight: 500 }}>+6.9%</span>
-              <span className="text-xs text-gray-400 dark:text-zinc-500">vs last month</span>
+              <span className="text-xs text-stone-400">vs last month</span>
             </div>
           </div>
 
           {/* Active Doctors */}
-          <div className="rounded-lg border border-gray-200 dark:border-zinc-800 bg-white dark:bg-black px-4 py-3.5">
+          <div className="rounded-sm border border-stone-200 bg-ink-850 px-4 py-3.5">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs text-gray-500 dark:text-zinc-400" style={{ fontWeight: 500 }}>Active Doctors</span>
-              <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
+              <span className="text-[11px] uppercase font-mono text-stone-500">Active Doctors</span>
+              <div className="w-8 h-8 rounded-sm bg-amber-500/10 flex items-center justify-center">
                 <Stethoscope className="w-4 h-4 text-amber-500" />
               </div>
             </div>
-            <div className="text-2xl text-gray-900 dark:text-white" style={{ fontWeight: 700 }}>
+            <div className="text-2xl font-display text-stone-900" style={{ fontWeight: 600 }}>
               {totalDoctors}
             </div>
             <div className="flex items-center gap-1 mt-1">
-              <span className="text-xs text-gray-400 dark:text-zinc-500">{totalStaff} total staff</span>
+              <span className="text-xs text-stone-400">{totalStaff} total staff</span>
             </div>
           </div>
         </div>
@@ -275,16 +276,16 @@ export function TenantDashboardHome() {
         {/* ── Charts Row ── */}
         <div className="grid lg:grid-cols-[1fr_340px] gap-4">
           {/* Revenue Trend */}
-          <div className="rounded-lg border border-gray-200 dark:border-zinc-800 bg-white dark:bg-black">
-            <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-zinc-800">
-              <h3 className="text-sm text-gray-900 dark:text-white" style={{ fontWeight: 600 }}>Revenue Trend</h3>
-              <div className="flex items-center gap-1 bg-gray-100 dark:bg-zinc-900 rounded-md p-0.5">
+          <div className="rounded-sm border border-stone-200 bg-ink-850">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-stone-200">
+              <h3 className="text-sm text-stone-900" style={{ fontWeight: 600 }}>Revenue Trend</h3>
+              <div className="flex items-center gap-1 bg-stone-100 rounded-sm p-0.5">
                 <button
                   onClick={() => setRevenuePeriod("3m")}
-                  className={`px-2.5 py-1 rounded text-xs transition-colors ${
+                  className={`px-2.5 py-1 rounded-sm text-xs transition-colors ${
                     revenuePeriod === "3m"
-                      ? "bg-white dark:bg-zinc-800 text-gray-900 dark:text-white shadow-sm"
-                      : "text-gray-500 dark:text-zinc-400 hover:text-gray-700 dark:hover:text-zinc-300"
+                      ? "bg-ink-850 text-stone-900 border border-stone-200"
+                      : "text-stone-500 hover:text-gray-700 dark:hover:text-zinc-300"
                   }`}
                   style={{ fontWeight: 500 }}
                 >
@@ -292,10 +293,10 @@ export function TenantDashboardHome() {
                 </button>
                 <button
                   onClick={() => setRevenuePeriod("6m")}
-                  className={`px-2.5 py-1 rounded text-xs transition-colors ${
+                  className={`px-2.5 py-1 rounded-sm text-xs transition-colors ${
                     revenuePeriod === "6m"
-                      ? "bg-white dark:bg-zinc-800 text-gray-900 dark:text-white shadow-sm"
-                      : "text-gray-500 dark:text-zinc-400 hover:text-gray-700 dark:hover:text-zinc-300"
+                      ? "bg-ink-850 text-stone-900 border border-stone-200"
+                      : "text-stone-500 hover:text-gray-700 dark:hover:text-zinc-300"
                   }`}
                   style={{ fontWeight: 500 }}
                 >
@@ -335,9 +336,9 @@ export function TenantDashboardHome() {
           </div>
 
           {/* Department Distribution */}
-          <div className="rounded-lg border border-gray-200 dark:border-zinc-800 bg-white dark:bg-black">
-            <div className="px-4 py-3 border-b border-gray-200 dark:border-zinc-800">
-              <h3 className="text-sm text-gray-900 dark:text-white" style={{ fontWeight: 600 }}>
+          <div className="rounded-sm border border-stone-200 bg-ink-850">
+            <div className="px-4 py-3 border-b border-stone-200">
+              <h3 className="text-sm text-stone-900" style={{ fontWeight: 600 }}>
                 Patient Distribution
               </h3>
             </div>
@@ -365,8 +366,8 @@ export function TenantDashboardHome() {
                 {departmentDistribution.map((dept) => (
                   <div key={dept.name} className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: dept.color }} />
-                    <span className="text-xs text-gray-600 dark:text-zinc-400 truncate">{dept.name}</span>
-                    <span className="text-xs text-gray-900 dark:text-white ml-auto" style={{ fontWeight: 600 }}>{dept.value}%</span>
+                    <span className="text-xs text-stone-600 truncate">{dept.name}</span>
+                    <span className="text-xs text-stone-900 ml-auto" style={{ fontWeight: 600 }}>{dept.value}%</span>
                   </div>
                 ))}
               </div>
@@ -375,23 +376,23 @@ export function TenantDashboardHome() {
         </div>
 
         {/* ── Weekly Appointments Chart ── */}
-        <div className="rounded-lg border border-gray-200 dark:border-zinc-800 bg-white dark:bg-black">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-zinc-800">
-            <h3 className="text-sm text-gray-900 dark:text-white" style={{ fontWeight: 600 }}>
+        <div className="rounded-sm border border-stone-200 bg-ink-850">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-stone-200">
+            <h3 className="text-sm text-stone-900" style={{ fontWeight: 600 }}>
               This Week&apos;s Appointments
             </h3>
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-sm bg-[var(--brand-primary)]" />
-                <span className="text-xs text-gray-500 dark:text-zinc-400">Booked</span>
+                <span className="text-xs text-stone-500">Booked</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500" />
-                <span className="text-xs text-gray-500 dark:text-zinc-400">Completed</span>
+                <span className="text-xs text-stone-500">Completed</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-sm bg-red-400" />
-                <span className="text-xs text-gray-500 dark:text-zinc-400">Cancelled</span>
+                <span className="text-xs text-stone-500">Cancelled</span>
               </div>
             </div>
           </div>
@@ -413,9 +414,9 @@ export function TenantDashboardHome() {
         {/* ── Bottom Grid: Today's Appointments + Activity + Tasks ── */}
         <div className="grid lg:grid-cols-3 gap-4">
           {/* Today's Appointments Table */}
-          <div className="lg:col-span-2 rounded-lg border border-gray-200 dark:border-zinc-800 bg-white dark:bg-black">
-            <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-zinc-800">
-              <h3 className="text-sm text-gray-900 dark:text-white" style={{ fontWeight: 600 }}>
+          <div className="lg:col-span-2 rounded-sm border border-stone-200 bg-ink-850">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-stone-200">
+              <h3 className="text-sm text-stone-900" style={{ fontWeight: 600 }}>
                 Today&apos;s Schedule
               </h3>
               <Button
@@ -430,12 +431,12 @@ export function TenantDashboardHome() {
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="border-b border-gray-200 dark:border-zinc-800">
-                    <th className="text-left text-xs text-gray-500 dark:text-zinc-400 px-4 py-2.5 whitespace-nowrap" style={{ fontWeight: 500 }}>Time</th>
-                    <th className="text-left text-xs text-gray-500 dark:text-zinc-400 px-4 py-2.5 whitespace-nowrap" style={{ fontWeight: 500 }}>Patient</th>
-                    <th className="text-left text-xs text-gray-500 dark:text-zinc-400 px-4 py-2.5 whitespace-nowrap" style={{ fontWeight: 500 }}>Doctor</th>
-                    <th className="text-left text-xs text-gray-500 dark:text-zinc-400 px-4 py-2.5 whitespace-nowrap" style={{ fontWeight: 500 }}>Type</th>
-                    <th className="text-left text-xs text-gray-500 dark:text-zinc-400 px-4 py-2.5 whitespace-nowrap" style={{ fontWeight: 500 }}>Status</th>
+                  <tr className="border-b border-stone-200">
+                    <th className="text-left text-[11px] uppercase font-mono font-normal text-stone-500 px-4 py-2.5 whitespace-nowrap">Time</th>
+                    <th className="text-left text-[11px] uppercase font-mono font-normal text-stone-500 px-4 py-2.5 whitespace-nowrap">Patient</th>
+                    <th className="text-left text-[11px] uppercase font-mono font-normal text-stone-500 px-4 py-2.5 whitespace-nowrap">Doctor</th>
+                    <th className="text-left text-[11px] uppercase font-mono font-normal text-stone-500 px-4 py-2.5 whitespace-nowrap">Type</th>
+                    <th className="text-left text-[11px] uppercase font-mono font-normal text-stone-500 px-4 py-2.5 whitespace-nowrap">Status</th>
                     <th className="w-10" />
                   </tr>
                 </thead>
@@ -446,22 +447,22 @@ export function TenantDashboardHome() {
                     return (
                       <tr
                         key={apt.id}
-                        className="border-b border-gray-100 dark:border-zinc-800/60 last:border-0 hover:bg-gray-50 dark:hover:bg-zinc-900/50 transition-colors"
+                        className="border-b border-stone-200 last:border-0 hover:bg-stone-100/60 transition-colors"
                       >
-                        <td className="px-4 py-2.5 text-sm text-gray-900 dark:text-white whitespace-nowrap" style={{ fontWeight: 500 }}>
+                        <td className="px-4 py-2.5 text-sm text-stone-900 whitespace-nowrap" style={{ fontWeight: 500 }}>
                           <div className="flex items-center gap-1.5">
-                            <Clock className="w-3.5 h-3.5 text-gray-400 dark:text-zinc-500" />
+                            <Clock className="w-3.5 h-3.5 text-stone-400" />
                             {apt.time}
                           </div>
                         </td>
-                        <td className="px-4 py-2.5 text-sm text-gray-900 dark:text-white whitespace-nowrap">
+                        <td className="px-4 py-2.5 text-sm text-stone-900 whitespace-nowrap">
                           {apt.patient}
                         </td>
-                        <td className="px-4 py-2.5 text-sm text-gray-600 dark:text-zinc-400 whitespace-nowrap">
+                        <td className="px-4 py-2.5 text-sm text-stone-600 whitespace-nowrap">
                           {apt.doctor}
                         </td>
                         <td className="px-4 py-2.5 whitespace-nowrap">
-                          <span className="text-xs text-gray-500 dark:text-zinc-400">{apt.type}</span>
+                          <span className="text-xs text-stone-500">{apt.type}</span>
                         </td>
                         <td className="px-4 py-2.5 whitespace-nowrap">
                           <Badge className={`${sc.bg} ${sc.text} border-0 text-xs gap-1`}>
@@ -476,11 +477,11 @@ export function TenantDashboardHome() {
                                 <MoreHorizontal className="w-4 h-4 text-gray-400" />
                               </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="w-40 bg-white dark:bg-black border-gray-200 dark:border-zinc-800">
-                              <DropdownMenuItem className="text-sm text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-zinc-900 cursor-pointer">
+                            <DropdownMenuContent align="end" className="w-40 bg-white dark:bg-black border-stone-200">
+                              <DropdownMenuItem className="text-sm text-stone-900 hover:bg-gray-100 dark:hover:bg-zinc-900 cursor-pointer">
                                 <Eye className="w-3.5 h-3.5 mr-2" /> View Details
                               </DropdownMenuItem>
-                              <DropdownMenuItem className="text-sm text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-zinc-900 cursor-pointer">
+                              <DropdownMenuItem className="text-sm text-stone-900 hover:bg-gray-100 dark:hover:bg-zinc-900 cursor-pointer">
                                 <CheckCircle2 className="w-3.5 h-3.5 mr-2" /> Mark Complete
                               </DropdownMenuItem>
                               <DropdownMenuItem className="text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-zinc-900 cursor-pointer">
@@ -498,26 +499,26 @@ export function TenantDashboardHome() {
           </div>
 
           {/* Recent Activity */}
-          <div className="rounded-lg border border-gray-200 dark:border-zinc-800 bg-white dark:bg-black">
-            <div className="px-4 py-3 border-b border-gray-200 dark:border-zinc-800">
-              <h3 className="text-sm text-gray-900 dark:text-white" style={{ fontWeight: 600 }}>
+          <div className="rounded-sm border border-stone-200 bg-ink-850">
+            <div className="px-4 py-3 border-b border-stone-200">
+              <h3 className="text-sm text-stone-900" style={{ fontWeight: 600 }}>
                 Recent Activity
               </h3>
             </div>
-            <div className="divide-y divide-gray-100 dark:divide-zinc-800/60 max-h-[380px] overflow-y-auto">
+            <div className="divide-y divide-stone-200 max-h-[380px] overflow-y-auto">
               {recentActivities.map((activity) => {
                 const Icon = activity.icon;
                 return (
-                  <div key={activity.id} className="px-4 py-3 flex gap-3 hover:bg-gray-50 dark:hover:bg-zinc-900/50 transition-colors">
-                    <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 bg-gray-100 dark:bg-zinc-800 ${activity.color}`}>
+                  <div key={activity.id} className="px-4 py-3 flex gap-3 hover:bg-stone-100/60 transition-colors">
+                    <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 bg-stone-100 ${activity.color}`}>
                       <Icon className="w-3.5 h-3.5" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs text-gray-900 dark:text-white" style={{ fontWeight: 500 }}>
+                      <p className="text-xs text-stone-900" style={{ fontWeight: 500 }}>
                         {activity.action}
                       </p>
-                      <p className="text-xs text-gray-500 dark:text-zinc-500 truncate">{activity.detail}</p>
-                      <p className="text-[0.625rem] text-gray-400 dark:text-zinc-600 mt-0.5">{activity.time}</p>
+                      <p className="text-xs text-stone-500 truncate">{activity.detail}</p>
+                      <p className="text-[0.625rem] text-stone-400 mt-0.5">{activity.time}</p>
                     </div>
                   </div>
                 );
@@ -529,9 +530,9 @@ export function TenantDashboardHome() {
         {/* ── Bottom Row: Top Doctors ── */}
         <div>
           {/* Top Doctors */}
-          <div className="rounded-lg border border-gray-200 dark:border-zinc-800 bg-white dark:bg-black">
-            <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-zinc-800">
-              <h3 className="text-sm text-gray-900 dark:text-white" style={{ fontWeight: 600 }}>
+          <div className="rounded-sm border border-stone-200 bg-ink-850">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-stone-200">
+              <h3 className="text-sm text-stone-900" style={{ fontWeight: 600 }}>
                 Top Doctors — This Month
               </h3>
               <Button
@@ -543,13 +544,13 @@ export function TenantDashboardHome() {
                 View All <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
               </Button>
             </div>
-            <div className="divide-y divide-gray-100 dark:divide-zinc-800/60">
+            <div className="divide-y divide-stone-200">
               {topDoctors.map((doc, idx) => (
                 <div
                   key={doc.name}
-                  className="px-4 py-3 flex items-center gap-3 hover:bg-gray-50 dark:hover:bg-zinc-900/50 transition-colors"
+                  className="px-4 py-3 flex items-center gap-3 hover:bg-stone-100/60 transition-colors"
                 >
-                  <span className="text-xs text-gray-400 dark:text-zinc-500 w-4 text-center" style={{ fontWeight: 600 }}>
+                  <span className="text-xs text-stone-400 w-4 text-center" style={{ fontWeight: 600 }}>
                     {idx + 1}
                   </span>
                   <Avatar className="w-8 h-8">
@@ -561,20 +562,20 @@ export function TenantDashboardHome() {
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm text-gray-900 dark:text-white truncate" style={{ fontWeight: 500 }}>
+                    <p className="text-sm text-stone-900 truncate" style={{ fontWeight: 500 }}>
                       {doc.name}
                     </p>
-                    <p className="text-xs text-gray-500 dark:text-zinc-400">{doc.department}</p>
+                    <p className="text-xs text-stone-500">{doc.department}</p>
                   </div>
                   <div className="text-right flex-shrink-0">
-                    <p className="text-sm text-gray-900 dark:text-white" style={{ fontWeight: 600 }}>
+                    <p className="text-sm text-stone-900" style={{ fontWeight: 600 }}>
                       {formatINR(doc.revenue)}
                     </p>
                     <div className="flex items-center gap-1 justify-end">
                       <Users className="w-3 h-3 text-gray-400" />
-                      <span className="text-xs text-gray-500 dark:text-zinc-400">{doc.patients}</span>
+                      <span className="text-xs text-stone-500">{doc.patients}</span>
                       <Star className="w-3 h-3 text-amber-400 ml-1" />
-                      <span className="text-xs text-gray-500 dark:text-zinc-400">{doc.rating}</span>
+                      <span className="text-xs text-stone-500">{doc.rating}</span>
                     </div>
                   </div>
                 </div>
@@ -587,40 +588,40 @@ export function TenantDashboardHome() {
 
         {/* ── Quick Stats Footer ── */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="rounded-lg border border-gray-200 dark:border-zinc-800 bg-white dark:bg-black px-4 py-3 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-blue-500/10 flex items-center justify-center">
+          <div className="rounded-sm border border-stone-200 bg-ink-850 px-4 py-3 flex items-center gap-3">
+            <div className="w-9 h-9 rounded-sm bg-blue-500/10 flex items-center justify-center">
               <Wallet className="w-4.5 h-4.5 text-blue-500" />
             </div>
             <div>
-              <p className="text-xs text-gray-500 dark:text-zinc-400">Outstanding</p>
-              <p className="text-sm text-gray-900 dark:text-white" style={{ fontWeight: 600 }}>₹45,200</p>
+              <p className="text-xs text-stone-500">Outstanding</p>
+              <p className="text-sm text-stone-900" style={{ fontWeight: 600 }}>₹45,200</p>
             </div>
           </div>
-          <div className="rounded-lg border border-gray-200 dark:border-zinc-800 bg-white dark:bg-black px-4 py-3 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-green-500/10 flex items-center justify-center">
+          <div className="rounded-sm border border-stone-200 bg-ink-850 px-4 py-3 flex items-center gap-3">
+            <div className="w-9 h-9 rounded-sm bg-green-500/10 flex items-center justify-center">
               <UserPlus className="w-4.5 h-4.5 text-green-500" />
             </div>
             <div>
-              <p className="text-xs text-gray-500 dark:text-zinc-400">New This Week</p>
-              <p className="text-sm text-gray-900 dark:text-white" style={{ fontWeight: 600 }}>12 patients</p>
+              <p className="text-xs text-stone-500">New This Week</p>
+              <p className="text-sm text-stone-900" style={{ fontWeight: 600 }}>12 patients</p>
             </div>
           </div>
-          <div className="rounded-lg border border-gray-200 dark:border-zinc-800 bg-white dark:bg-black px-4 py-3 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-amber-500/10 flex items-center justify-center">
+          <div className="rounded-sm border border-stone-200 bg-ink-850 px-4 py-3 flex items-center gap-3">
+            <div className="w-9 h-9 rounded-sm bg-amber-500/10 flex items-center justify-center">
               <AlertCircle className="w-4.5 h-4.5 text-amber-500" />
             </div>
             <div>
-              <p className="text-xs text-gray-500 dark:text-zinc-400">Cancellation Rate</p>
-              <p className="text-sm text-gray-900 dark:text-white" style={{ fontWeight: 600 }}>7.8%</p>
+              <p className="text-xs text-stone-500">Cancellation Rate</p>
+              <p className="text-sm text-stone-900" style={{ fontWeight: 600 }}>7.8%</p>
             </div>
           </div>
-          <div className="rounded-lg border border-gray-200 dark:border-zinc-800 bg-white dark:bg-black px-4 py-3 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-purple-500/10 flex items-center justify-center">
+          <div className="rounded-sm border border-stone-200 bg-ink-850 px-4 py-3 flex items-center gap-3">
+            <div className="w-9 h-9 rounded-sm bg-purple-500/10 flex items-center justify-center">
               <Star className="w-4.5 h-4.5 text-purple-500" />
             </div>
             <div>
-              <p className="text-xs text-gray-500 dark:text-zinc-400">Avg. Rating</p>
-              <p className="text-sm text-gray-900 dark:text-white" style={{ fontWeight: 600 }}>4.8 / 5.0</p>
+              <p className="text-xs text-stone-500">Avg. Rating</p>
+              <p className="text-sm text-stone-900" style={{ fontWeight: 600 }}>4.8 / 5.0</p>
             </div>
           </div>
         </div>

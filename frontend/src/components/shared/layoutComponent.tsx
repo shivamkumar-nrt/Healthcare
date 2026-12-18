@@ -28,6 +28,8 @@ import {
   Bell,
   Bookmark,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Loader2,
   LogOut,
   Menu,
@@ -50,6 +52,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { canAccessPath, normalizeAppPath } from "@/lib/route-permissions";
 import { notificationsService } from "@/services/notifications.service";
+import "@/styles/admin-shell.css";
 
 export function DashboardLayoutContent({
   sidebarModules,
@@ -73,6 +76,7 @@ export function DashboardLayoutContent({
   } = useAuth();
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [railExpanded, setRailExpanded] = useState(true);
   const [isMobileMoreOpen, setIsMobileMoreOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
@@ -271,11 +275,11 @@ export function DashboardLayoutContent({
   }
 
   return (
-    <div className="h-screen w-full bg-white dark:bg-black text-gray-900 dark:text-white flex flex-col overflow-hidden relative">
+    <div className="as-shell h-screen w-full bg-white dark:bg-black text-gray-900 dark:text-white flex flex-col overflow-hidden relative">
       {/* Top Bar: Logo | Team Name | Active Module | Tabs | Icons | User Dropdown */}
-      <header className="h-12 bg-gray-100 dark:bg-zinc-900 border-b border-gray-300 dark:border-zinc-800 flex items-center shrink-0">
+      <header className="as-header h-12 flex items-center shrink-0">
         {/* Logo / Hamburger Menu - Aligned with sidebar width */}
-        <div className="w-12 flex items-center justify-center shrink-0 border-r border-gray-300 dark:border-zinc-800 h-full">
+        <div className={`as-hair ${railExpanded ? "md:w-60" : "md:w-16"} w-12 flex items-center justify-center shrink-0 border-r h-full transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]`}>
           {/* Mobile: Hamburger Menu */}
           <Button
             variant="ghost"
@@ -293,18 +297,18 @@ export function DashboardLayoutContent({
 
         {/* Brand Name & Active Module Name with Dropdown */}
         <div className="ml-3 mr-3 flex items-center gap-1.5">
-          <span className="text-sm whitespace-nowrap text-gray-600 dark:text-zinc-400">
+          <span className="as-mono whitespace-nowrap text-gray-500 dark:text-zinc-400">
             {appName}
           </span>
           {hasVisibleSidebar && (
             <>
-              <span className="text-sm whitespace-nowrap text-gray-600 dark:text-zinc-400">
+              <span className="as-mono whitespace-nowrap text-gray-400 dark:text-zinc-600">
                 /
               </span>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button className="flex items-center gap-0.5">
-                    <span className="text-sm font-bold whitespace-nowrap text-gray-900 dark:text-white">
+                  <button className="as-slide flex items-center gap-0.5 px-1.5 py-1">
+                    <span className="as-mono text-[11px]! font-semibold whitespace-nowrap text-gray-900 dark:text-white">
                       {currentModule?.label ?? "Dashboard"}
                     </span>
                     <ChevronDown className="w-3 h-3 text-gray-600 dark:text-zinc-400" />
@@ -360,7 +364,7 @@ export function DashboardLayoutContent({
               return (
                 <DropdownMenu key={`${tab.id}-${index}`}>
                   <DropdownMenuTrigger asChild>
-                    <button className="px-2.5 py-1 text-xs whitespace-nowrap text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white transition-colors h-12 flex items-center gap-1">
+                    <button className="as-tab flex items-center gap-1">
                       <MoreHorizontal className="w-3.5 h-3.5" />
                       <span>{tab.label}</span>
                     </button>
@@ -388,27 +392,8 @@ export function DashboardLayoutContent({
               <button
                 key={`${tab.id}-${index}`}
                 onClick={() => handleTabChange(tab)}
-                className={`px-2.5 py-1 text-xs whitespace-nowrap transition-colors relative ${
-                  isTabActive
-                    ? ""
-                    : "text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white"
-                }`}
-                style={
-                  isTabActive
-                    ? {
-                        color: "var(--brand-primary)",
-                        fontWeight: "bold",
-                        borderTop: "2px solid var(--brand-primary)",
-                        borderLeft: `1px solid ${theme === "dark" ? "rgb(39 39 42)" : "rgb(209 213 219)"}`,
-                        borderRight: `1px solid ${theme === "dark" ? "rgb(39 39 42)" : "rgb(209 213 219)"}`,
-                        borderBottom: `2px solid ${theme === "dark" ? "black" : "white"}`,
-                        backgroundColor: theme === "dark" ? "black" : "white",
-                        height: "calc(3rem + 1px)",
-                        marginBottom: "-1px",
-                        zIndex: 10,
-                      }
-                    : { height: "3rem" }
-                }
+                className="as-tab"
+                data-active={isTabActive ? "true" : "false"}
               >
                 {tab.label}
               </button>
@@ -477,7 +462,7 @@ export function DashboardLayoutContent({
           <DropdownMenu>
             {/* ... User Dropdown Content ... */}
             <DropdownMenuTrigger asChild>
-              <button className="flex items-center gap-0.5 text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-zinc-800 rounded-md px-1 py-1">
+              <button className="as-slide flex items-center gap-0.5 text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white px-1 py-1">
                 <Avatar className="w-6 h-6">
                   <AvatarFallback
                     className="text-white text-xs"
@@ -530,7 +515,7 @@ export function DashboardLayoutContent({
 
       {/* Mobile Tabs Bar - Separate row below header */}
       {hasVisibleSidebar && (
-        <div className="md:hidden h-12 bg-gray-100 dark:bg-zinc-900 flex items-center overflow-x-auto flex-shrink-0">
+        <div className="as-hair md:hidden h-12 border-b flex items-center overflow-x-auto flex-shrink-0">
         {currentModule?.tabs?.map((tab: any, index: number) => {
           // Handle dropdown tabs
           if (tab.isDropdown && tab.items) {
@@ -606,17 +591,17 @@ export function DashboardLayoutContent({
         {/* Mobile Drawer Sidebar */}
         {hasVisibleSidebar && (
         <aside
-          className={`fixed top-0 left-0 h-full w-64 bg-gray-100 dark:bg-zinc-900 border-r border-gray-300 dark:border-zinc-800 z-50 transform transition-transform duration-300 ease-in-out md:hidden ${
+          className={`as-hair fixed top-0 left-0 h-full w-64 bg-white dark:bg-black border-r z-50 transform transition-transform duration-300 ease-in-out md:hidden ${
             isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >
           {/* ... Drawer Content ... */}
-          <div className="h-12 flex items-center justify-between px-4 border-b border-gray-300 dark:border-zinc-800">
+          <div className="as-hair h-12 flex items-center justify-between px-4 border-b">
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-md">
                 <BrandMark className="w-full h-full" />
               </div>
-              <span className="text-sm font-semibold text-gray-900 dark:text-white">
+              <span className="as-mono text-[11px]! font-semibold text-gray-900 dark:text-white">
                 {appName}
               </span>
             </div>
@@ -636,19 +621,12 @@ export function DashboardLayoutContent({
                 <button
                   key={module.id}
                   onClick={() => handleModuleChange(module)}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-md transition-colors hover:bg-gray-200 dark:hover:bg-zinc-800"
-                  style={
-                    isModuleActive
-                      ? {
-                          backgroundColor:
-                            "color-mix(in srgb, var(--brand-primary) 20%, transparent)",
-                          color: "var(--brand-primary)",
-                        }
-                      : undefined
-                  }
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 ${
+                    isModuleActive ? "as-active" : "as-slide"
+                  }`}
                 >
-                  <Icon className="w-4 h-4" />
-                  <span className="text-sm font-medium">{module.label}</span>
+                  <Icon className="w-4 h-4" strokeWidth={1.75} />
+                  <span className="text-[13px] font-medium">{module.label}</span>
                 </button>
               );
             })}
@@ -658,9 +636,27 @@ export function DashboardLayoutContent({
 
         {/* Desktop Sidebar */}
         {hasVisibleSidebar && (
-        <aside className="hidden md:block w-12 bg-gray-100 dark:bg-zinc-900 flex-shrink-0 border-r border-gray-300 dark:border-zinc-800">
+        <aside
+          className={`as-hair hidden md:flex flex-col shrink-0 border-r transition-[width,padding] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-y-auto ${
+            railExpanded ? "w-60 p-3" : "w-16 p-2"
+          }`}
+        >
+          <div className={`flex items-center pt-1 mb-3 ${railExpanded ? "justify-between px-2" : "justify-center"}`}>
+            {railExpanded && (
+              <span className="as-mono text-stone-400">Administration</span>
+            )}
+            <button
+              type="button"
+              onClick={() => setRailExpanded((v) => !v)}
+              title={railExpanded ? "Collapse sidebar" : "Expand sidebar"}
+              aria-label={railExpanded ? "Collapse sidebar" : "Expand sidebar"}
+              className="p-1.5 rounded-sm text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-white/10 transition-colors"
+            >
+              {railExpanded ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+            </button>
+          </div>
           <TooltipProvider>
-            <nav className="space-y-0">
+            <nav className="space-y-0.5">
               {effectiveSidebarModules.map((module) => {
                 const Icon = module.icon;
                 const isModuleActive = currentModule?.id === module.id;
@@ -669,37 +665,47 @@ export function DashboardLayoutContent({
                     <TooltipTrigger asChild>
                       <button
                         onClick={() => handleModuleChange(module)}
-                        className="w-full h-11 flex items-center justify-center transition-colors relative hover:bg-gray-200 dark:hover:bg-zinc-800"
-                        style={
+                        className={`group w-full flex items-center rounded-sm text-[13px] relative ${
+                          railExpanded ? "gap-2.5 px-3 py-2 text-left" : "justify-center p-2.5"
+                        } ${
                           isModuleActive
-                            ? {
-                                backgroundColor:
-                                  "color-mix(in srgb, var(--brand-primary) 20%, transparent)",
-                              }
-                            : undefined
-                        }
+                            ? "as-active font-medium"
+                            : "as-slide text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white"
+                        }`}
                       >
-                        <Icon
-                          className="w-4 h-4"
-                          style={
-                            isModuleActive
-                              ? { color: "var(--brand-primary)" }
-                              : undefined
-                          }
-                        />
+                        <Icon className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                        {railExpanded && <span className="truncate">{module.label}</span>}
                       </button>
                     </TooltipTrigger>
-                    <TooltipContent side="right">{module.label}</TooltipContent>
+                    {!railExpanded && <TooltipContent side="right">{module.label}</TooltipContent>}
                   </Tooltip>
                 );
               })}
             </nav>
           </TooltipProvider>
+          <div className="mt-auto pt-3 border-t as-hair">
+            {railExpanded ? (
+              <div className="px-3 py-2 text-xs text-stone-500">
+                <div className="flex items-center gap-2 text-stone-900 dark:text-white font-medium mb-1">
+                  <span className="relative flex w-2 h-2">
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-60 animate-ping" />
+                    <span className="relative inline-flex w-2 h-2 rounded-full bg-green-500" />
+                  </span>
+                  <span>All systems operational</span>
+                </div>
+                <p className="as-mono text-stone-400">{appName || "Admin"}</p>
+              </div>
+            ) : (
+              <div className="flex justify-center py-2" title="All systems operational">
+                <span className="w-2 h-2 rounded-full bg-green-500" />
+              </div>
+            )}
+          </div>
         </aside>
         )}
 
         {/* Main Content Area */}
-        <main className="flex-1 overflow-y-auto bg-white dark:bg-black">
+        <main className="flex-1 min-w-0 overflow-y-auto bg-white dark:bg-black">
           {children}
         </main>
       </div>

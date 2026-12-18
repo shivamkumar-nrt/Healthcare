@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -16,8 +16,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { ArrowRight, Building2, Check, Loader2 } from "lucide-react";
-import { BrandMark } from "@/components/shared/BrandMark";
+import { ArrowRight, Check, Loader2 } from "lucide-react";
+import { AuthHero } from "@/components/shared/AuthHero";
 import { useTheme } from "@/contexts/ThemeContext";
 import {
   buildOnboardingPath,
@@ -370,62 +370,50 @@ export default function Register() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-white to-gray-50 dark:from-black dark:to-zinc-950">
-      <div className="border-b border-gray-200 dark:border-zinc-800 bg-white dark:bg-black">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <BrandMark className="w-8 h-8" />
-              <span className="text-xl font-bold text-gray-900 dark:text-white">{appName}</span>
-            </div>
-            <div className="text-sm text-gray-600 dark:text-zinc-400">
-              Already have an account?{" "}
-              <button
-                onClick={() => router.push("/login")}
-                className="text-primary hover:underline font-medium"
-              >
-                Sign in
-              </button>
-            </div>
+    <div className="auth-screen auth-onboarding-split bg-white dark:bg-black">
+      <AuthHero
+        eyebrow="Create your account"
+        headline={`Set up ${appName} for your hospital`}
+        body="Start your journey with a hospital management system built for clinics and hospitals of every size."
+        bullets={[
+          "AI-powered prescription recommendations",
+          "Complete patient management system",
+          "HIPAA compliant & secure",
+          "24/7 customer support",
+          "Real-time analytics & insights",
+        ]}
+      />
+      <div className="flex-1 flex items-center justify-center p-6 md:p-12 bg-white dark:bg-black">
+        <div className="w-full max-w-xl">
+          <div className="auth-tabs" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              className="auth-tab"
+              onClick={() => router.push("/login")}
+            >
+              Sign in
+            </button>
+            <button type="button" role="tab" aria-selected="true" className="auth-tab">
+              Sign up
+            </button>
           </div>
-        </div>
-      </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex items-center justify-between mb-12">
-          <div className="flex items-center gap-2 flex-1">
-            <div className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-semibold">
-              1
-            </div>
-            <div className="flex-1 h-1 bg-gray-200 dark:bg-zinc-800"></div>
+          <div className="auth-stepper" aria-label="Step 1 of 5">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <React.Fragment key={n}>
+                <span className="auth-stepper__item" data-active={n === 1}>
+                  {n}
+                </span>
+                {n < 5 ? <span className="auth-stepper__bar" /> : null}
+              </React.Fragment>
+            ))}
           </div>
-          <div className="flex items-center gap-2 flex-1">
-            <div className="w-10 h-10 rounded-full bg-gray-200 dark:bg-zinc-800 text-gray-500 dark:text-zinc-500 flex items-center justify-center font-semibold">
-              2
-            </div>
-            <div className="flex-1 h-1 bg-gray-200 dark:bg-zinc-800"></div>
-          </div>
-          <div className="flex items-center gap-2 flex-1">
-            <div className="w-10 h-10 rounded-full bg-gray-200 dark:bg-zinc-800 text-gray-500 dark:text-zinc-500 flex items-center justify-center font-semibold">
-              3
-            </div>
-            <div className="flex-1 h-1 bg-gray-200 dark:bg-zinc-800"></div>
-          </div>
-          <div className="flex items-center gap-2 flex-1">
-            <div className="w-10 h-10 rounded-full bg-gray-200 dark:bg-zinc-800 text-gray-500 dark:text-zinc-500 flex items-center justify-center font-semibold">
-              4
-            </div>
-            <div className="flex-1 h-1 bg-gray-200 dark:bg-zinc-800"></div>
-          </div>
-          <div className="w-10 h-10 rounded-full bg-gray-200 dark:bg-zinc-800 text-gray-500 dark:text-zinc-500 flex items-center justify-center font-semibold">
-            5
-          </div>
-        </div>
+          <p className="font-mono text-[11px] uppercase tracking-widest text-stone-500 mb-4">Step 1 of 5</p>
 
-        <div className="text-right text-sm text-gray-600 dark:text-zinc-400 mb-4">Step 1 of 5</div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2">
+          <div>
+            <div>
             <Card className="bg-white dark:bg-zinc-900 border-gray-200 dark:border-zinc-800">
               <CardHeader>
                 <CardTitle className="text-2xl text-gray-900 dark:text-white">Create Your Account</CardTitle>
@@ -617,7 +605,7 @@ export default function Register() {
                     <Button
                       type="submit"
                       disabled={slugStatus !== "available" || isSubmitting}
-                      className="w-full bg-primary hover:bg-primary-hover text-white py-6 text-lg font-semibold"
+                      className="w-full h-10 text-sm font-semibold"
                     >
                       Continue to Email Verification
                       <ArrowRight className="ml-2 w-5 h-5" />
@@ -629,53 +617,14 @@ export default function Register() {
                 </form>
               </CardContent>
             </Card>
+            </div>
           </div>
-
-          <div className="space-y-6">
-            <Card className="bg-gradient-to-br from-primary/10 to-purple-500/10 border-primary/20">
-              <CardHeader>
-                <Building2 className="w-12 h-12 text-primary mb-2" />
-                <CardTitle className="text-gray-900 dark:text-white">Why {appName}?</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-3">
-                  <li className="flex items-start gap-2">
-                    <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-sm text-gray-700 dark:text-zinc-300">AI-powered prescription recommendations</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-sm text-gray-700 dark:text-zinc-300">Complete patient management system</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-sm text-gray-700 dark:text-zinc-300">HIPAA compliant & secure</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-sm text-gray-700 dark:text-zinc-300">24/7 customer support</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-sm text-gray-700 dark:text-zinc-300">Real-time analytics & insights</span>
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-white dark:bg-zinc-900 border-gray-200 dark:border-zinc-800">
-              <CardContent className="pt-6">
-                <p className="text-sm text-gray-600 dark:text-zinc-400 mb-4">Need help getting started?</p>
-                <Button
-                  variant="outline"
-                  className="w-full border-gray-300 dark:border-zinc-700"
-                  onClick={() => window.open("mailto:support@klinivate.com")}
-                >
-                  Contact Support
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
+          <p className="mt-6 text-center text-sm text-gray-600 dark:text-zinc-400">
+            Need help getting started?{" "}
+            <a href="mailto:support@klinivate.com" className="font-medium text-primary hover:underline">
+              Contact Support
+            </a>
+          </p>
         </div>
       </div>
     </div>

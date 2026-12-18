@@ -11,8 +11,10 @@ import {
   Phone,
   X,
 } from "lucide-react";
+import { PublicReveal } from "@/components/marketing/PublicReveal";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import "@/styles/clinic-site.css";
 import { useTheme } from "@/contexts/ThemeContext";
 import { brandInitials, isCustomBrandLogo } from "@/lib/brand-assets";
 import {
@@ -70,13 +72,13 @@ function ClinicMark({ name, size }: { name: string; size: "sm" | "md" }) {
   if (logo) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={logo} alt={name} className={`${box} rounded-xl object-contain`} />
+      <img src={logo} alt={name} className={`${box} rounded-sm object-contain`} />
     );
   }
   return (
     <span
       aria-hidden
-      className={`${box} inline-flex shrink-0 items-center justify-center rounded-xl font-bold text-white`}
+      className={`${box} inline-flex shrink-0 items-center justify-center rounded-sm font-bold text-white`}
       style={{ backgroundColor: "var(--brand-primary)" }}
     >
       {brandInitials(name)}
@@ -150,7 +152,7 @@ export function TenantFrontendLayout({
   const hasTopBar = Boolean(clinicInfo.phone || clinicInfo.email || clinicInfo.hours);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-gray-950">
+    <div className="clinic-site min-h-screen flex flex-col bg-white dark:bg-gray-950">
       {/* Top bar: only what the clinic has actually filled in */}
       {hasTopBar && (
         <div className="text-xs" style={{ backgroundColor: TINT_SOFT, color: TINT_TEXT }}>
@@ -180,7 +182,7 @@ export function TenantFrontendLayout({
       )}
 
       {/* Main Nav */}
-      <nav className="sticky top-0 z-50 border-b border-gray-100 bg-white/90 backdrop-blur-md dark:bg-gray-950 dark:border-zinc-800">
+      <nav className="ps-header sticky top-0 z-50 border-b border-gray-100 bg-white/90 backdrop-blur-md dark:bg-gray-950 dark:border-zinc-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-[4.5rem]">
           <Link href="/" className="flex min-w-0 items-center gap-3">
             <ClinicMark name={clinicInfo.name} size="md" />
@@ -201,7 +203,7 @@ export function TenantFrontendLayout({
             {navLinks.map((link) =>
               renderPublicLink(
                 link,
-                "rounded-full px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-[color-mix(in_srgb,var(--brand-primary)_8%,transparent)] hover:text-[var(--brand-primary)] dark:text-zinc-400",
+                "cs-navlink px-3 py-2 text-[13px] font-medium text-gray-600 transition-colors hover:text-gray-900 dark:text-zinc-400 dark:hover:text-white",
               ),
             )}
           </div>
@@ -211,7 +213,7 @@ export function TenantFrontendLayout({
               size="sm"
               variant="ghost"
               onClick={openPatientLogin}
-              className="rounded-full text-gray-700 dark:text-zinc-200"
+              className="rounded-sm text-gray-700 dark:text-zinc-200"
             >
               Patient Login
             </Button>
@@ -219,14 +221,14 @@ export function TenantFrontendLayout({
               size="sm"
               variant="ghost"
               onClick={() => router.push("/login")}
-              className="rounded-full text-gray-500 dark:text-zinc-400"
+              className="rounded-sm text-gray-500 dark:text-zinc-400"
             >
               Staff
             </Button>
             <Button
               size="sm"
               onClick={bookAppointment}
-              className="rounded-full bg-[var(--brand-primary)] px-5 text-white shadow-md shadow-[color-mix(in_srgb,var(--brand-primary)_30%,transparent)] hover:bg-[var(--brand-primary)]/90"
+              className="rounded-sm bg-stone-900 px-5 text-white hover:bg-[var(--brand-primary)]"
             >
               <CalendarHeart className="mr-1.5 h-4 w-4" />
               Book Appointment
@@ -258,7 +260,7 @@ export function TenantFrontendLayout({
               <Button
                 size="sm"
                 variant="outline"
-                className="rounded-full"
+                className="rounded-sm"
                 onClick={() => {
                   openPatientLogin();
                   setMobileMenu(false);
@@ -269,7 +271,7 @@ export function TenantFrontendLayout({
               <Button
                 size="sm"
                 variant="outline"
-                className="rounded-full"
+                className="rounded-sm"
                 onClick={() => {
                   router.push("/login");
                   setMobileMenu(false);
@@ -279,7 +281,7 @@ export function TenantFrontendLayout({
               </Button>
               <Button
                 size="sm"
-                className="col-span-2 rounded-full bg-[var(--brand-primary)] text-white"
+                className="col-span-2 rounded-sm bg-stone-900 text-white hover:bg-[var(--brand-primary)]"
                 onClick={() => {
                   bookAppointment();
                   setMobileMenu(false);
@@ -294,6 +296,7 @@ export function TenantFrontendLayout({
 
       {/* Page Content */}
       <main className="flex-1">{children}</main>
+      <PublicReveal />
 
       {/* Footer */}
       <footer style={{ backgroundColor: TINT_SOFT }} className="text-gray-700 dark:bg-gray-950">
@@ -310,7 +313,7 @@ export function TenantFrontendLayout({
               <Button
                 size="sm"
                 onClick={bookAppointment}
-                className="mt-5 rounded-full bg-[var(--brand-primary)] text-white hover:bg-[var(--brand-primary)]/90"
+                className="mt-5 rounded-sm bg-stone-900 text-white hover:bg-[var(--brand-primary)]"
               >
                 Book Appointment
               </Button>
@@ -318,7 +321,7 @@ export function TenantFrontendLayout({
 
             {footerQuickLinks.length > 0 && (
               <div>
-                <h4 className="mb-4 text-sm font-semibold text-gray-900">Quick Links</h4>
+                <h4 className="mb-4 font-mono text-[11px] font-medium uppercase tracking-wider text-gray-500">Quick Links</h4>
                 <ul className="space-y-2.5">
                   {footerQuickLinks.map((link) => (
                     <li key={link.id || `${link.area}-${link.url}-${link.label}`}>
@@ -334,7 +337,7 @@ export function TenantFrontendLayout({
 
             {footerDepartmentLinks.length > 0 && (
               <div>
-                <h4 className="mb-4 text-sm font-semibold text-gray-900">Departments</h4>
+                <h4 className="mb-4 font-mono text-[11px] font-medium uppercase tracking-wider text-gray-500">Departments</h4>
                 <ul className="space-y-2.5">
                   {footerDepartmentLinks.map((link) => (
                     <li key={link.id || `${link.area}-${link.url}-${link.label}`}>
@@ -350,7 +353,7 @@ export function TenantFrontendLayout({
 
             {(clinicInfo.address || clinicInfo.phone || clinicInfo.email || clinicInfo.hours) && (
               <div>
-                <h4 className="mb-4 text-sm font-semibold text-gray-900">Visit Us</h4>
+                <h4 className="mb-4 font-mono text-[11px] font-medium uppercase tracking-wider text-gray-500">Visit Us</h4>
                 <div className="space-y-3 text-sm text-gray-600">
                   {clinicInfo.address && (
                     <div className="flex items-start gap-2.5">
@@ -381,7 +384,7 @@ export function TenantFrontendLayout({
             )}
           </div>
 
-          <div className="mt-12 border-t border-gray-900/10 pt-6 text-center text-xs text-gray-500 md:text-left">
+          <div className="mt-12 border-t border-[var(--cs-line)] pt-6 text-center text-xs text-gray-500 md:text-left">
             &copy; {new Date().getFullYear()} {clinicInfo.name}. All rights reserved.
           </div>
         </div>

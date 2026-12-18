@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { AuthHero } from "@/components/shared/AuthHero";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Routes } from "@/config/routes";
 import { Label } from "@/components/ui/label";
@@ -182,40 +183,8 @@ export default function AuthenticatorSetup({
   };
 
   return (
-    <div className="min-h-screen w-full flex bg-white dark:bg-black">
-      <div className="hidden lg:flex lg:w-1/2 xl:w-3/5 relative overflow-hidden p-12 flex-col justify-between bg-primary">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full -translate-x-1/2 -translate-y-1/2" />
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full translate-x-1/2 translate-y-1/2" />
-        </div>
-
-        <div className="relative z-10">
-          <div className="flex items-center gap-3 mb-12">
-            <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
-              <Lock className="w-6 h-6 text-white" />
-            </div>
-            <span className="text-2xl font-bold text-white">
-              {appName} Admin
-            </span>
-          </div>
-
-          <div className="max-w-lg">
-            <h1 className="text-4xl xl:text-5xl font-bold text-white mb-6 leading-tight">
-              Complete Your 2FA Setup
-            </h1>
-            <p className="text-lg text-white/90 leading-relaxed">
-              Your tenant policy requires authenticator app verification. Scan
-              the QR code and enter your 6-digit code to continue.
-            </p>
-          </div>
-        </div>
-
-        <div className="relative z-10">
-          <p className="text-white/70 text-sm">
-            © {new Date().getFullYear()} {appName}. All rights reserved.
-          </p>
-        </div>
-      </div>
+    <div className="auth-screen min-h-screen w-full flex bg-white dark:bg-black">
+      <AuthHero eyebrow="Two-factor setup" headline="Complete your 2FA setup" body={"Your tenant policy requires authenticator app verification. Scan the QR code and enter your 6-digit code to continue."} />
 
       <div className="flex-1 flex items-center justify-center p-6 md:p-12 bg-white dark:bg-black relative overflow-hidden">
         <div className="lg:hidden absolute top-0 left-0 right-0 h-1/2 overflow-hidden bg-primary">
@@ -226,7 +195,7 @@ export default function AuthenticatorSetup({
         </div>
 
         <div className="w-full max-w-md relative z-10">
-          <div className="bg-white dark:bg-black rounded-2xl p-6 md:p-8">
+          <div className="bg-white dark:bg-black rounded-none p-2 md:p-4">
             <button
               onClick={() =>
                 router.push(managed ? managedReturnPath : Routes.Login)
@@ -241,7 +210,7 @@ export default function AuthenticatorSetup({
             </button>
 
             <div className="mb-6">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
+              <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white mb-2">
                 {managed
                   ? "Change Authenticator App"
                   : "Set Up Authenticator App"}
@@ -341,7 +310,7 @@ export default function AuthenticatorSetup({
                 <Button
                   type="submit"
                   disabled={submitting || loading}
-                  className="w-full text-white h-12 text-sm font-semibold shadow-lg bg-primary hover:bg-primary-hover"
+                  className="w-full h-10 text-sm font-semibold"
                 >
                   {loading ? (
                     <Loader2 className="w-5 h-5 animate-spin" />

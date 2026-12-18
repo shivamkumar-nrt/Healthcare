@@ -202,7 +202,7 @@ export function DataTable<TData, TValue>({
                   return (
                     <th
                       key={header.id}
-                      className={`text-left py-2.5 px-3 text-[0.6875rem] font-medium text-gray-600 dark:text-zinc-400 tracking-wider whitespace-nowrap ${meta?.headerClassName || ""} ${stickyClass}`}
+                      className={`ts-th text-left py-2.5 px-3 text-[0.6875rem] font-medium text-gray-600 dark:text-zinc-400 tracking-wider whitespace-nowrap ${meta?.headerClassName || ""} ${stickyClass}`}
                     >
                       {header.isPlaceholder ? null : (
                         <div className="flex items-center gap-2">

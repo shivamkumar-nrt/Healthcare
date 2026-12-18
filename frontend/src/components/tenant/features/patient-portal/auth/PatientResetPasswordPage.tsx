@@ -226,19 +226,19 @@ export function PatientResetPasswordPage() {
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         {errors.root?.message ? (
-          <div className="p-3 text-sm text-red-500 bg-red-50 dark:bg-red-900/20 rounded-lg">
+          <div className="p-3 text-sm text-red-500 bg-red-50 dark:bg-red-900/20 rounded-sm">
             {errors.root.message}
           </div>
         ) : null}
 
         {deliveryNote ? (
-          <div className="rounded-lg bg-gray-50 dark:bg-zinc-900 px-4 py-3 text-sm text-gray-600 dark:text-zinc-300">
+          <div className="rounded-sm bg-gray-50 dark:bg-zinc-900 px-4 py-3 text-sm text-gray-600 dark:text-zinc-300">
             {deliveryNote}
           </div>
         ) : null}
 
         <div className="space-y-2">
-          <label className="text-sm font-medium text-gray-700 dark:text-zinc-300">
+          <label className="auth-label text-gray-900 dark:text-white">
             Verification Code <span className="text-red-500">*</span>
           </label>
           <Input
@@ -248,7 +248,7 @@ export function PatientResetPasswordPage() {
             readOnly={verification !== null}
             {...register("code")}
             autoComplete="one-time-code"
-            className="h-12 bg-gray-50 dark:bg-zinc-900 border-gray-200 dark:border-zinc-800 tracking-[0.4em] text-center"
+            className="h-10 tracking-[0.4em] text-center"
             placeholder="••••••"
             aria-invalid={!!errors.code}
           />
@@ -277,13 +277,13 @@ export function PatientResetPasswordPage() {
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium text-gray-700 dark:text-zinc-300">
+          <label className="auth-label text-gray-900 dark:text-white">
             New Password <span className="text-red-500">*</span>
           </label>
           <PasswordInput
             {...register("newPassword")}
             autoComplete="new-password"
-            className="h-12 bg-gray-50 dark:bg-zinc-900 border-gray-200 dark:border-zinc-800"
+            className="h-10"
             placeholder="At least 8 characters"
             aria-invalid={!!errors.newPassword}
           />
@@ -293,13 +293,13 @@ export function PatientResetPasswordPage() {
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium text-gray-700 dark:text-zinc-300">
+          <label className="auth-label text-gray-900 dark:text-white">
             Confirm Password <span className="text-red-500">*</span>
           </label>
           <PasswordInput
             {...register("confirmPassword")}
             autoComplete="new-password"
-            className="h-12 bg-gray-50 dark:bg-zinc-900 border-gray-200 dark:border-zinc-800"
+            className="h-10"
             placeholder="Re-enter your password"
             aria-invalid={!!errors.confirmPassword}
           />
@@ -325,8 +325,7 @@ export function PatientResetPasswordPage() {
         <Button
           type="submit"
           disabled={isSubmitting || (needsProfileChoice && !chosenProfileId)}
-          className="w-full text-white h-12 text-sm font-semibold shadow-lg"
-          style={{ backgroundColor: "var(--brand-primary)" }}
+          className="w-full h-10 text-sm font-medium"
         >
           {isSubmitting ? (
             <Loader2 className="w-5 h-5 animate-spin" />

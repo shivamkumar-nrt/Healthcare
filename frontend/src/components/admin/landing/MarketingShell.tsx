@@ -35,8 +35,6 @@ import {
 const THEME_KEY = "rt-theme";
 type ThemeMode = "system" | "light" | "dark";
 
-const THEME_BOOT = `(function(){try{var m=localStorage.getItem("${THEME_KEY}");var d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("rt-dark",d)}catch(e){}})()`;
-
 function applyThemeMode(mode: ThemeMode) {
   const dark =
     mode === "dark" ||
@@ -122,11 +120,6 @@ export function MarketingShell({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="render-theme min-h-screen bg-white text-gray-900">
-        <script
-          // Sets the saved colour mode before first paint, so there is no flash.
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: THEME_BOOT }}
-        />
         <MarketingHeader />
         <ScrollReveal />
         <main id="top" className="marketing-main">
@@ -169,20 +162,29 @@ function MarketingHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b bg-white transition-colors duration-300 ${
-        scrolled || menuOpen ? "border-gray-100" : "border-gray-100/0"
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-white/90 backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${
+        scrolled || menuOpen
+          ? "border-gray-200 shadow-[0_1px_0_0_rgb(0_0_0/0.02)]"
+          : "border-gray-100"
       }`}
     >
       <PromoBar />
-      <div className="mx-auto flex h-[60px] max-w-screen-2xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5">
+      <div className="mx-auto flex h-16 max-w-screen-2xl items-center gap-6 px-4 sm:px-6 lg:px-8">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-2.5"
+          style={{ marginRight: 8 }}
+        >
           <BrandMark className="h-8 w-8" />
-          <span className="text-lg font-semibold tracking-tight">{appName}</span>
+          <span className="font-display text-lg font-medium tracking-tight">
+            {appName}
+          </span>
         </Link>
 
         <nav
           aria-label="Main"
-          className="mr-auto ml-12 hidden items-center gap-12 lg:flex"
+          className="hidden items-center gap-1 lg:flex"
+          style={{ marginLeft: 32, marginRight: "auto" }}
         >
           {MARKETING_NAV.map((link) => {
             const active = isActive(pathname, link.href);
@@ -191,23 +193,22 @@ function MarketingHeader() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`group relative text-sm font-medium transition-colors hover:text-gray-900 ${
+                className={`rd-slide relative rounded-[2px] px-3.5 py-2 text-sm font-medium transition-colors hover:text-gray-900 ${
                   active ? "text-gray-900" : "text-gray-600"
                 }`}
               >
+                {link.label}
                 <span
-                  className={`bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat transition-[background-size] duration-300 ease-[cubic-bezier(0.8,0.01,0.11,0.98)] group-hover:bg-[length:100%_1px] ${
-                    active ? "bg-[length:100%_1px]" : ""
-                  }`}
-                >
-                  {link.label}
-                </span>
+                  aria-hidden
+                  className="absolute inset-x-3.5 -bottom-[13px] h-[2px] origin-left bg-[var(--brand-primary)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                  style={{ transform: active ? "scaleX(1)" : "scaleX(0)" }}
+                />
               </Link>
             );
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="ml-auto hidden items-center gap-2.5 lg:ml-0 lg:flex">
           <ThemeToggle />
           <Link href={Routes.Login} className="rbtn rbtn--outline">
             <span>Sign in</span>
@@ -219,7 +220,7 @@ function MarketingHeader() {
 
         <button
           type="button"
-          className="rounded-md p-2 text-gray-700 lg:hidden"
+          className="ml-auto rounded-[2px] p-2 text-gray-700 lg:hidden"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}

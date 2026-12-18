@@ -56,7 +56,7 @@ const buttonBase =
  * There is deliberately no green or blue button: a confirmation is primary.
  */
 export const buttonClass = {
-  primary: `${buttonBase} bg-primary font-semibold text-primary-foreground shadow-sm hover:shadow-md hover:brightness-110`,
+  primary: `${buttonBase} rd-btn bg-primary font-medium text-primary-foreground`,
   secondary: `${buttonBase} border border-border bg-card font-medium text-foreground hover:bg-muted`,
   ghost: `${buttonBase} font-medium text-muted-foreground hover:bg-muted hover:text-foreground`,
   danger: `${buttonBase} bg-danger font-semibold text-danger-foreground shadow-sm hover:brightness-110`,
@@ -65,7 +65,7 @@ export const buttonClass = {
 /** A smaller button for toolbars and table rows. */
 export const smallButtonClass = {
   primary:
-    'inline-flex h-8 items-center justify-center gap-1.5 rounded-md bg-primary px-3 text-[13px] font-semibold text-primary-foreground shadow-xs transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60',
+    'rd-btn inline-flex h-8 items-center justify-center gap-1.5 rounded-sm bg-primary px-3 text-[13px] font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60',
   secondary:
     'inline-flex h-8 items-center justify-center gap-1.5 rounded-md border border-border bg-card px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60',
 } as const;
@@ -489,7 +489,7 @@ export function Modal({
       <div
         role="dialog"
         aria-modal="true"
-        className={`flex max-h-[94vh] w-full ${MODAL_WIDTHS[size]} flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl`}
+        className={`flex max-h-[94vh] w-full ${MODAL_WIDTHS[size]} flex-col overflow-hidden rounded-sm border border-border bg-card shadow-2xl animate-in fade-in zoom-in-95 duration-150`}
       >
         <ModalHeader title={title} description={description} icon={Icon} tone={tone} onClose={onClose} />
         <div className={`min-h-0 flex-1 overflow-y-auto px-6 py-5 text-sm ${bodyClassName}`}>{children}</div>
@@ -516,12 +516,12 @@ export function ModalHeader({
     <header className="flex items-center justify-between gap-4 border-b border-border px-6 py-4">
       <div className="flex min-w-0 items-center gap-3.5">
         {Icon && (
-          <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 ${ICON_TONES[tone]}`}>
+          <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-sm ring-1 ${ICON_TONES[tone]}`}>
             <Icon className="h-5 w-5" />
           </span>
         )}
         <div className="min-w-0">
-          <h3 className="truncate text-lg font-semibold leading-tight tracking-tight text-foreground">{title}</h3>
+          <h3 className="truncate font-display text-lg font-medium leading-tight text-foreground">{title}</h3>
           {description && (
             <p className="mt-0.5 text-[13px] leading-snug text-muted-foreground">{description}</p>
           )}

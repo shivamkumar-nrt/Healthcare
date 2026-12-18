@@ -1,6 +1,7 @@
 "use client";
 
 import { Routes } from "@/config/routes";
+import { AuthHero } from "@/components/shared/AuthHero";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -62,44 +63,9 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-screen w-full flex bg-white dark:bg-black">
+    <div className="auth-screen min-h-screen w-full flex bg-white dark:bg-black">
       {/* Left Side - Branding */}
-      <div
-        className="hidden lg:flex lg:w-1/2 xl:w-3/5 relative overflow-hidden p-12 flex-col justify-between"
-        style={{ backgroundColor: "var(--brand-primary)" }}
-      >
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full translate-x-1/2 translate-y-1/2"></div>
-        </div>
-
-        <div className="relative z-10">
-          <div className="flex items-center gap-3 mb-12">
-            <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
-              <Lock className="w-6 h-6 text-white" />
-            </div>
-            <span className="text-2xl font-bold text-white">
-              {appName} Admin
-            </span>
-          </div>
-
-          <div className="max-w-lg">
-            <h1 className="text-4xl xl:text-5xl font-bold text-white mb-6 leading-tight">
-              Password Recovery
-            </h1>
-            <p className="text-lg text-white/90 leading-relaxed">
-              Don&apos;t worry, it happens to the best of us. Enter your email
-              and we&apos;ll send you a recovery code.
-            </p>
-          </div>
-        </div>
-
-        <div className="relative z-10">
-          <p className="text-white/70 text-sm">
-            © {new Date().getFullYear()} {appName}. All rights reserved.
-          </p>
-        </div>
-      </div>
+      <AuthHero eyebrow="Account recovery" headline="Password recovery" body={"Don't worry, it happens to the best of us. Enter your email and we'll send you a recovery code."} />
 
       {/* Right Side - Form */}
       <div className="flex-1 flex items-center justify-center p-6 md:p-12 bg-white dark:bg-black relative overflow-hidden">
@@ -129,7 +95,7 @@ export default function ForgotPassword() {
           </div>
 
           {/* Form Card */}
-          <div className="bg-white dark:bg-black rounded-2xl p-6 md:p-8">
+          <div className="bg-white dark:bg-black rounded-none p-2 md:p-4">
             <button
               onClick={() => router.push(Routes.Login)}
               className="flex items-center gap-2 text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white mb-6 transition-colors"
@@ -140,7 +106,7 @@ export default function ForgotPassword() {
             </button>
 
             <div className="mb-8 hidden lg:block">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
+              <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white mb-2">
                 Forgot Password
               </h2>
               <p className="text-gray-600 dark:text-zinc-400">
@@ -150,12 +116,12 @@ export default function ForgotPassword() {
 
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
               {error && (
-                <div className="p-3 text-sm text-red-500 bg-red-50 dark:bg-red-900/20 rounded-lg">
+                <div className="p-3 text-sm text-red-500 bg-red-50 dark:bg-red-900/20 rounded-sm border border-red-200 dark:border-red-900/40">
                   {error}
                 </div>
               )}
               {success && (
-                <div className="p-3 text-sm text-green-600 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                <div className="p-3 text-sm text-green-600 bg-green-50 dark:bg-green-900/20 rounded-sm border border-red-200 dark:border-red-900/40">
                   {success}
                 </div>
               )}
@@ -184,7 +150,7 @@ export default function ForgotPassword() {
               <Button
                 type="submit"
                 disabled={isSubmitting || !!success}
-                className="w-full text-white h-12 text-sm font-semibold shadow-lg"
+                className="w-full h-10 text-sm font-semibold"
                 style={{ backgroundColor: "var(--brand-primary)" }}
               >
                 {isSubmitting ? (

@@ -3,6 +3,8 @@ import {
   Geist_Mono,
   IBM_Plex_Sans,
   Inter,
+  Inter_Tight,
+  JetBrains_Mono,
   Nunito_Sans,
   Open_Sans,
   Poppins,
@@ -60,6 +62,22 @@ const geistMono = Geist_Mono({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-app-inter",
+  display: "swap",
+  preload: false,
+});
+
+// Display face for headlines on the render-style pages (login, signup, site).
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+  preload: false,
+});
+
+// Mono face for the small uppercase labels, as in the reference UI.
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono-label",
   display: "swap",
   preload: false,
 });
@@ -123,6 +141,8 @@ export const appearanceFontClass = [
   geist.variable,
   geistMono.variable,
   inter.variable,
+  interTight.variable,
+  jetbrainsMono.variable,
   poppins.variable,
   ibmPlexSans.variable,
   roboto.variable,

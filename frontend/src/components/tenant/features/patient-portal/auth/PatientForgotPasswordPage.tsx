@@ -103,7 +103,7 @@ export function PatientForgotPasswordPage() {
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <div className="space-y-2">
-          <label className="text-sm font-medium text-gray-700 dark:text-zinc-300">
+          <label className="auth-label text-gray-900 dark:text-white">
             Mobile Number or Email <span className="text-red-500">*</span>
           </label>
           <div className="relative">
@@ -114,7 +114,7 @@ export function PatientForgotPasswordPage() {
               type="text"
               autoComplete="username"
               {...register("identifier")}
-              className="pl-10 h-12 bg-gray-50 dark:bg-zinc-900 border-gray-200 dark:border-zinc-800"
+              className="pl-10 h-10"
               placeholder="Mobile number or email address"
               aria-invalid={!!errors.identifier}
             />
@@ -127,8 +127,7 @@ export function PatientForgotPasswordPage() {
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="w-full text-white h-12 text-sm font-semibold shadow-lg"
-          style={{ backgroundColor: "var(--brand-primary)" }}
+          className="w-full h-10 text-sm font-medium"
         >
           {isSubmitting ? (
             <Loader2 className="w-5 h-5 animate-spin" />

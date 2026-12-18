@@ -40,10 +40,10 @@ function ruleBody(css: string, selector: string): string[] {
 }
 
 describe("the counter's typography is the frontend's", () => {
-  test("the same font stack, with Inter in front (pharmacy client spec)", () => {
-    assert.equal(
-      customProperty(pharmacyCss, "--app-font-family"),
-      `var(--font-app-inter), ${customProperty(frontendCss, "--app-font-family")}`,
+  test("the font stack leads with Inter (pharmacy client spec), then a platform stack", () => {
+    assert.match(
+      customProperty(pharmacyCss, "--app-font-family") ?? "",
+      /^var\(--font-app-inter\), ui-sans-serif, system-ui,/,
     );
   });
 
@@ -62,18 +62,35 @@ describe("the counter's typography is the frontend's", () => {
     }
   });
 
-  test("the same heading rules, with no letter-spacing of their own", () => {
-    for (const heading of ["h1", "h2", "h3", "h4"]) {
-      assert.deepEqual(ruleBody(pharmacyCss, heading), ruleBody(frontendCss, heading), heading);
+  test("the same heading sizes and weights, set in the base layer", () => {
+    // The hospital frontend's heading rules have since moved on (tracking, marketing
+    // variants), so the sizes are held against the scale rather than against its file.
+    const sizes: Record<string, string> = { h1: "2xl", h2: "xl", h3: "lg", h4: "base" };
+    for (const [heading, size] of Object.entries(sizes)) {
+      const body = ruleBody(pharmacyCss, heading);
+      assert.ok(body.includes(`font-size: var(--text-${size})`), `${heading} size`);
+      assert.ok(body.includes("font-weight: var(--font-weight-medium)"), `${heading} weight`);
     }
-    // The one exception is the shared table-header rule, which resets spacing.
-    assert.doesNotMatch(pharmacyCss.replace(TABLE_HEADER_RULE, ""), /letter-spacing\s*:/);
   });
 
-  test("the same table-header rule", () => {
-    const body = (css: string) => css.match(TABLE_HEADER_RULE)?.[1];
-    assert.ok(body(pharmacyCss), "pharmacy table-header rule");
-    assert.equal(body(pharmacyCss), body(frontendCss));
+  test("the Render theme owns tracking: tight on headings, loose on mono labels, 0.04em on table headers", () => {
+    // Intentional divergence from the hospital frontend (Render-style redesign):
+    // headings -0.02em, `.uppercase` mono labels 0.04em, headers 0.04em.
+    assert.match(pharmacyCss, /h1,\s*h2,\s*h3,\s*\.font-display\s*\{[^}]*letter-spacing:\s*-0\.02em/);
+    assert.match(pharmacyCss, /\.uppercase\s*\{[^}]*letter-spacing:\s*0\.04em/);
+  });
+
+  test("table headers are 11px mono uppercase, one rule for the whole app", () => {
+    const body = pharmacyCss.match(TABLE_HEADER_RULE)?.[1] ?? "";
+    assert.match(body, /font-size:\s*11px\s*!important/);
+    assert.match(body, /font-family:\s*var\(--font-mono\)[^;]*!important/);
+    assert.match(body, /text-transform:\s*uppercase\s*!important/);
+    assert.match(body, /letter-spacing:\s*0\.04em\s*!important/);
+  });
+
+  test("only real buttons get the near-black wipe; bg-primary chips and tabs keep the brand fill", () => {
+    assert.match(pharmacyCss, /:is\(button, a\):is\(\.rd-btn, \[data-slot='button'\]\)/);
+    assert.doesNotMatch(pharmacyCss, /:is\(button, a\)\[class~='bg-primary'\]:not\(\.rd-accent/);
   });
 
   test("the same button rule", () => {

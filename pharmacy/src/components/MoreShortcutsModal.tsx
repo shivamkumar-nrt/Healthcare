@@ -449,7 +449,7 @@ export default function MoreShortcutsModal({ open, onClose }: { open: boolean; o
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 bg-primary text-primary-foreground hover:bg-primary-hover rounded-lg text-xs font-bold transition-all shrink-0"
+            className="rd-btn px-4 py-2 bg-primary text-primary-foreground rounded-sm text-xs font-medium shrink-0"
           >
             Close Shortcuts (Esc)
           </button>

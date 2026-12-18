@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import "@/styles/tenant-shell.css";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -1206,17 +1207,17 @@ export function TenantDashboardLayout({
   }
 
   return (
-    <div className="h-screen w-full bg-white dark:bg-black text-gray-900 dark:text-white flex flex-col overflow-hidden">
+    <div className="ts-shell h-screen w-full bg-white dark:bg-black text-stone-900 flex flex-col overflow-hidden">
       {/* Top Bar: Logo | Team Name | Active Module | Tabs | Icons | User Dropdown */}
-      <header className="h-12 bg-gray-100 dark:bg-zinc-900 border-b border-gray-300 dark:border-zinc-800 flex items-center flex-shrink-0">
+      <header className="ts-header h-12 bg-ink-900/85 backdrop-blur-md border-b border-stone-200 flex items-center flex-shrink-0">
         {/* Logo / Hamburger Menu - Aligned with sidebar width */}
-        <div className="w-12 flex items-center justify-center flex-shrink-0 border-r border-gray-300 dark:border-zinc-800 h-full">
+        <div className="w-12 flex items-center justify-center flex-shrink-0 border-r border-stone-200 h-full">
           {/* Mobile: Hamburger Menu */}
           <Button
             variant="ghost"
             size="icon"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-zinc-800 h-7 w-7"
+            className="lg:hidden text-stone-500 hover:text-stone-900 hover:bg-stone-100 h-7 w-7"
           >
             <Menu className="w-4 h-4" />
           </Button>
@@ -1240,12 +1241,12 @@ export function TenantDashboardLayout({
           */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button className="flex items-center gap-1 hover:bg-gray-200 dark:hover:bg-zinc-800 rounded-md px-2 py-1 transition-colors cursor-pointer">
-                <MapPin className="w-3.5 h-3.5 text-gray-500 dark:text-zinc-500 flex-shrink-0" />
-                <span className="text-sm whitespace-nowrap text-gray-600 dark:text-zinc-400 hidden lg:inline">
+              <button className="flex items-center gap-1 hover:bg-stone-100 rounded-sm px-2 py-1 transition-colors cursor-pointer">
+                <MapPin className="w-3.5 h-3.5 text-stone-500 flex-shrink-0" />
+                <span className="text-sm whitespace-nowrap text-stone-500 hidden lg:inline">
                   {activeClinic.name}
                 </span>
-                <span className="text-sm whitespace-nowrap text-gray-600 dark:text-zinc-400 lg:hidden max-w-[100px] truncate">
+                <span className="text-sm whitespace-nowrap text-stone-500 lg:hidden max-w-[100px] truncate">
                   {activeClinic.name}
                 </span>
                 <ChevronDown className="w-3 h-3 text-gray-400 dark:text-zinc-500 flex-shrink-0" />
@@ -1253,17 +1254,17 @@ export function TenantDashboardLayout({
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="start"
-              className="w-72 bg-white dark:bg-black border-gray-300 dark:border-zinc-800"
+              className="w-72 bg-ink-850 border-stone-200 rounded-sm"
             >
-              <DropdownMenuLabel className="text-gray-900 dark:text-white flex items-center gap-2">
+              <DropdownMenuLabel className="text-stone-900 flex items-center gap-2">
                 <MapPin className="w-3.5 h-3.5" />
                 Switch Branch
               </DropdownMenuLabel>
-              <DropdownMenuSeparator className="border-gray-300 dark:border-zinc-800" />
+              <DropdownMenuSeparator className="border-stone-200" />
               {!branchLocations.length && !isBranchLoading && (
                 <DropdownMenuItem
                   disabled
-                  className="text-gray-500 dark:text-zinc-500 cursor-default"
+                  className="text-stone-500 cursor-default"
                 >
                   No branch
                 </DropdownMenuItem>
@@ -1274,7 +1275,7 @@ export function TenantDashboardLayout({
                   <DropdownMenuItem
                     key={clinic.id}
                     onClick={() => setActiveBranchId(clinic.id)}
-                    className="text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-zinc-800 cursor-pointer flex items-start gap-2.5 py-2"
+                    className="text-stone-900 hover:bg-stone-100 cursor-pointer flex items-start gap-2.5 py-2"
                     style={
                       isSelected
                         ? {
@@ -1333,7 +1334,7 @@ export function TenantDashboardLayout({
                           </span>
                         )}
                       </div>
-                      <div className="text-xs text-gray-500 dark:text-zinc-500 truncate">
+                      <div className="text-xs text-stone-500 truncate">
                         {clinic.address}
                       </div>
                       {clinic.manager && (
@@ -1354,7 +1355,7 @@ export function TenantDashboardLayout({
               {isBranchLoading && (
                 <DropdownMenuItem
                   disabled
-                  className="text-gray-500 dark:text-zinc-500 cursor-default"
+                  className="text-stone-500 cursor-default"
                 >
                   Loading branches...
                 </DropdownMenuItem>
@@ -1387,7 +1388,7 @@ export function TenantDashboardLayout({
               variant="ghost"
               size="icon"
               aria-label="Search"
-              className="text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-zinc-800 h-7 w-7"
+              className="text-stone-500 hover:text-stone-900 hover:bg-stone-100 h-7 w-7"
               onClick={() => setIsSearchModalOpen(true)}
             >
               <Search className="w-4 h-4" aria-hidden="true" />
@@ -1399,7 +1400,7 @@ export function TenantDashboardLayout({
               variant="ghost"
               size="icon"
               aria-label="Open bookmarks"
-              className="hidden lg:inline-flex text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-zinc-800 h-7 w-7"
+              className="hidden lg:inline-flex text-stone-500 hover:text-stone-900 hover:bg-stone-100 h-7 w-7"
               onClick={() => {
                 setIsBookmarkOpen(!isBookmarkOpen);
                 setIsPatientQuickOpen(false);
@@ -1414,7 +1415,7 @@ export function TenantDashboardLayout({
               variant="ghost"
               size="icon"
               aria-label="Open patient quick list"
-              className="hidden lg:inline-flex text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-zinc-800 h-7 w-7"
+              className="hidden lg:inline-flex text-stone-500 hover:text-stone-900 hover:bg-stone-100 h-7 w-7"
               onClick={() => {
                 setIsPatientQuickOpen(!isPatientQuickOpen);
                 setIsBookmarkOpen(false);
@@ -1438,7 +1439,7 @@ export function TenantDashboardLayout({
                 variant="ghost"
                 size="icon"
                 aria-label="Open OPD appointment calendar"
-                className="hidden lg:inline-flex text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-zinc-800 h-7 w-7"
+                className="hidden lg:inline-flex text-stone-500 hover:text-stone-900 hover:bg-stone-100 h-7 w-7"
                 onClick={() => {
                   setIsPatientQuickOpen(false);
                   setIsBookmarkOpen(false);
@@ -1467,7 +1468,7 @@ export function TenantDashboardLayout({
                     : "Notifications"
                 }
                 aria-expanded={isNotificationOpen}
-                className="text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-zinc-800 relative h-7 w-7"
+                className="text-stone-500 hover:text-stone-900 hover:bg-stone-100 relative h-7 w-7"
                 onClick={() => setIsNotificationOpen(!isNotificationOpen)}
               >
                 <Bell className="w-4 h-4" aria-hidden="true" />
@@ -1497,7 +1498,7 @@ export function TenantDashboardLayout({
               aria-label="Live chat support"
             >
               <MessageCircle
-                className={`w-4 h-4 ${!isLiveChatOpen ? "text-gray-600 dark:text-zinc-400" : ""}`}
+                className={`w-4 h-4 ${!isLiveChatOpen ? "text-stone-500" : ""}`}
               />
               {unreadChatCount > 0 ? (
                 <span
@@ -1518,7 +1519,7 @@ export function TenantDashboardLayout({
             <DropdownMenuTrigger asChild>
               <button
                 aria-label="Account menu"
-                className="flex items-center gap-0.5 text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-zinc-800 rounded-md px-1 py-1 cursor-pointer"
+                className="flex items-center gap-0.5 text-stone-500 hover:text-stone-900 hover:bg-stone-100 rounded-sm px-1 py-1 cursor-pointer"
               >
                 <Avatar className="w-6 h-6">
                   {userAvatarUrl ? (
@@ -1541,15 +1542,15 @@ export function TenantDashboardLayout({
             </HeaderTooltip>
             <DropdownMenuContent
               align="end"
-              className="w-56 bg-white dark:bg-black border-gray-300 dark:border-zinc-800"
+              className="w-56 bg-ink-850 border-stone-200 rounded-sm"
             >
-              <DropdownMenuLabel className="text-gray-900 dark:text-white">
+              <DropdownMenuLabel className="text-stone-900">
                 {userDisplayName}
               </DropdownMenuLabel>
-              <DropdownMenuSeparator className="border-gray-300 dark:border-zinc-800" />
+              <DropdownMenuSeparator className="border-stone-200" />
               <DropdownMenuItem
                 onClick={() => navigate("/account/profile")}
-                className="text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-zinc-800 cursor-pointer"
+                className="text-stone-900 hover:bg-stone-100 cursor-pointer"
               >
                 <User className="mr-2 h-4 w-4" />
                 Profile
@@ -1562,13 +1563,13 @@ export function TenantDashboardLayout({
               ) && (
                 <DropdownMenuItem
                   onClick={() => navigate("/administration/general")}
-                  className="text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-zinc-800 cursor-pointer"
+                  className="text-stone-900 hover:bg-stone-100 cursor-pointer"
                 >
                   <Settings className="mr-2 h-4 w-4" />
                   Settings
                 </DropdownMenuItem>
               )}
-              <DropdownMenuSeparator className="border-gray-300 dark:border-zinc-800" />
+              <DropdownMenuSeparator className="border-stone-200" />
               {canShowTenantAction(
                 access,
                 "tenant.header.support",
@@ -1576,12 +1577,12 @@ export function TenantDashboardLayout({
                 planFeatureSlugs,
               ) && (
                 <>
-                  <DropdownMenuLabel className="text-gray-500 dark:text-zinc-500 text-xs">
+                  <DropdownMenuLabel className="text-stone-500 text-xs">
                     Support
                   </DropdownMenuLabel>
                   <DropdownMenuItem
                     onClick={() => navigate("/communications/tickets")}
-                    className="text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-zinc-800 cursor-pointer"
+                    className="text-stone-900 hover:bg-stone-100 cursor-pointer"
                   >
                     <MessageCircle className="mr-2 h-4 w-4" />
                     Tickets

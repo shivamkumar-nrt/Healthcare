@@ -2,6 +2,8 @@
 
 import { Suspense } from "react";
 import { usePathname } from "next/navigation";
+import { RenderApp } from "@/components/shared/RenderApp";
+import { RenderAuthShell } from "@/components/shared/RenderAuthShell";
 import { PatientLayout } from "@/components/tenant/features/patient-portal/PatientLayout";
 import { PatientPortalProvider } from "@/components/tenant/features/patient-portal/patient-portal-context";
 import {
@@ -20,10 +22,11 @@ export default function PatientPortalLayout({
   // Legal pages are open to everyone, so they render without the portal
   // shell (which needs a signed-in patient).
   if (isPatientAuthRoute || isPatientPublicPortalPath(pathname)) {
-    return <>{children}</>;
+    return <RenderAuthShell>{children}</RenderAuthShell>;
   }
 
   return (
+    <RenderApp>
     <PatientPortalProvider>
       {/* Every portal page now renders the shared desktop shell, which reads
           `?tenantSlug` through useSearchParams() — that needs a suspense
@@ -32,5 +35,6 @@ export default function PatientPortalLayout({
         <PatientLayout>{children}</PatientLayout>
       </Suspense>
     </PatientPortalProvider>
+    </RenderApp>
   );
 }

@@ -110,8 +110,8 @@ function StatementWord({
   const opacity = useTransform(progress, range, [0.14, 1]);
   return (
     <motion.span
-      className="mr-[0.25em]"
-      style={{ opacity, color: accent ? BRAND : "rgb(17 24 39)" }}
+      className={accent ? "mr-[0.25em]" : "mr-[0.25em] text-gray-900"}
+      style={accent ? { opacity, color: BRAND } : { opacity }}
     >
       {word}
     </motion.span>
@@ -247,9 +247,29 @@ export function RolesScroller() {
           {ROLES.map((role, i) => (
             <div
               key={role.title}
-              className="flex w-[80vw] shrink-0 flex-col justify-center border-l border-gray-200 px-8 py-6 sm:w-[400px] sm:px-12"
+              className="relative flex w-[80vw] shrink-0 flex-col justify-center overflow-hidden border-l border-gray-200 px-8 py-6 sm:w-[400px] sm:px-12"
             >
-              <div className="flex items-center gap-3">
+              {/* illustration tinted with the brand colour (mask) */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-[0.16]"
+                style={{
+                  backgroundColor: BRAND,
+                  WebkitMaskImage: `url(/marketing/roles/${role.title.toLowerCase().replace(/\s+/g, "-")}.svg)`,
+                  maskImage: `url(/marketing/roles/${role.title.toLowerCase().replace(/\s+/g, "-")}.svg)`,
+                  WebkitMaskRepeat: "no-repeat",
+                  maskRepeat: "no-repeat",
+                  WebkitMaskPosition: "right center",
+                  maskPosition: "right center",
+                  WebkitMaskSize: "auto 85%",
+                  maskSize: "auto 85%",
+                }}
+              />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white via-white/75 to-transparent"
+              />
+              <div className="relative flex items-center gap-3">
                 <span
                   className="flex h-11 w-11 items-center justify-center rounded-xl text-white"
                   style={{ backgroundColor: BRAND }}
@@ -260,13 +280,13 @@ export function RolesScroller() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
-              <h3 className="mt-8 text-3xl font-semibold tracking-tight text-gray-900">
+              <h3 className="relative mt-8 text-3xl font-semibold tracking-tight text-gray-900">
                 {role.title}
               </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-gray-600">
+              <p className="relative mt-3 text-[15px] leading-relaxed text-gray-600">
                 {role.summary}
               </p>
-              <ul className="mt-8 space-y-3">
+              <ul className="relative mt-8 space-y-3">
                 {role.uses.map((use) => (
                   <li
                     key={use}

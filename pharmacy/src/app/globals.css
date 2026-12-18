@@ -670,16 +670,319 @@ html {
 }
 
 /*
- * Table headers: one size, weight, case and family across the app. Header
+ * Table headers: one size, weight, case and family across the app (the Render look: 11px mono uppercase). Header
  * cells set their own type in hundreds of places (and sortable ones inherit
  * the button size), so this sits outside the layers and wins over all of
  * them, inline weights included. Calendars and printed sheets keep their own.
  */
 th:not(.inv-paper *, [data-print-sheet] *, [data-slot="calendar"] *, .rdp-root *),
 th:not(.inv-paper *, [data-print-sheet] *, [data-slot="calendar"] *, .rdp-root *) * {
-  font-size: var(--text-base) !important;
+  font-size: 11px !important;
   font-weight: var(--font-weight-medium) !important;
-  font-family: inherit !important;
-  text-transform: none !important;
-  letter-spacing: normal !important;
+  font-family: var(--font-mono), ui-monospace, monospace !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+ * Render-style theme (flat surfaces, hairlines, 2px corners, near-black
+ * primary buttons with an accent wipe, mono labels, faint grid backdrop).
+ *
+ * Ported from the reference frontend's stylesheet but expressed on this app's
+ * own tokens: the accent is the clinic's `--brand-primary`, text and surfaces
+ * are `--foreground` / `--background` / `--border`, so light, dark and a
+ * rebrand all keep working. Everything below is appended after the base
+ * system, so it only restyles - no markup, route or behaviour depends on it.
+ * ══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-wipe: cubic-bezier(0.8, 0.01, 0.11, 0.98);
+  --font-heading: var(--font-app-inter-tight), var(--app-font-family);
+}
+
+/* Near-square corners: the scale the reference tailwind config uses. */
+@theme inline {
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 6px;
+}
+
+/* Flat surfaces: small shadows off, large ones softened. */
+.shadow,
+.shadow-xs,
+.shadow-sm,
+.shadow-md,
+.shadow-lg {
+  --tw-shadow: 0 0 #0000;
+}
+.shadow-xl,
+.shadow-2xl {
+  --tw-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.18);
+}
+
+/* Headings: Inter Tight, medium weight, tight tracking. */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+h1[class],
+h2[class],
+h3[class],
+.font-display[class] {
+  font-weight: 500;
+}
+
+/* Small uppercase labels and badges: the mono face (Render's eyebrow labels). */
+.uppercase {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+/* ---------- Backdrop (see <AppBackdrop />) ---------- */
+.rd-backdrop-grid {
+  opacity: 0.6;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--foreground) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--foreground) 8%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+.rd-backdrop-glow {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--brand-primary) 9%, transparent), transparent);
+}
+@media print {
+  .rd-backdrop {
+    display: none;
+  }
+}
+
+/* ---------- Primary buttons ----------
+ * Only real buttons (`.rd-btn` / `[data-slot=button]`, set by buttonClass in
+ * ui/form.tsx and the few hand-rolled CTAs). Tabs, chips and toggles that merely
+ * use `bg-primary` as their active state keep the plain brand fill.
+ * Near-black (inverted in dark), square corners, and the accent colour wipes
+ * in from the left on hover. Add `.rd-accent` to keep a solid accent button. */
+:is(button, a):is(.rd-btn, [data-slot='button']):not(.rd-accent) {
+  background-color: var(--foreground);
+  background-image: linear-gradient(var(--brand-primary), var(--brand-primary));
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 0% 100%;
+  color: var(--background);
+  border-color: transparent;
+  border-radius: 2px;
+  font-weight: 500;
+  transition:
+    background-size 300ms var(--ease-wipe),
+    color 150ms,
+    transform 150ms var(--ease-std);
+}
+:is(button, a):is(.rd-btn, [data-slot='button']):not(.rd-accent):hover:not(:disabled) {
+  background-color: var(--foreground);
+  background-size: 100% 100%;
+  color: var(--primary-foreground);
+}
+:is(button, a):is(.rd-btn, [data-slot='button']):not(.rd-accent):active:not(:disabled) {
+  transform: scale(0.97);
+}
+:is(button, a):is(.rd-btn, [data-slot='button']):not(.rd-accent) * {
+  color: inherit;
+}
+
+/* Sidebar items keep the accent as a quiet tint rather than a black slab. */
+aside :is(button, a)[class~='bg-primary']:not([role='switch'], .rd-btn) {
+  background-color: color-mix(in srgb, var(--brand-primary) 12%, transparent);
+  background-image: none;
+  color: var(--primary-emphasis);
+  box-shadow: inset 2px 0 0 var(--brand-primary);
+  transition: background-color 150ms var(--ease-std);
+}
+aside :is(button, a)[class~='bg-primary']:not([role='switch'], .rd-btn):hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--brand-primary) 18%, transparent);
+  color: var(--primary-emphasis);
+}
+
+/* ---------- Inputs: square, hairline, firm focus ---------- */
+:is(input, select, textarea)[class] {
+  border-radius: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-primary) 22%, transparent);
+  color: inherit;
+}
+
+/* ---------- Motion ---------- */
+@keyframes rd-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rd-burn {
+  from { opacity: 0; filter: blur(10px); transform: translateY(0.4em); }
+  to { opacity: 1; filter: none; transform: none; }
+}
+@keyframes rd-rise {
+  from { opacity: 0; transform: translateY(16px); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes rd-card {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rd-row {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rd-kenburns {
+  from { transform: scale(1.12); opacity: 0.4; }
+  to { transform: none; opacity: 0.7; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page enter: headings burn in, then sections rise in turn. */
+  .rd-page h1,
+  .rd-hero h1 {
+    animation: rd-burn 0.9s var(--ease-out-expo) backwards;
+  }
+  .rd-page > * > * {
+    animation: rd-rise 0.7s var(--ease-out-expo) backwards;
+  }
+  .rd-page > * > *:nth-child(1) { animation-delay: 0ms; }
+  .rd-page > * > *:nth-child(2) { animation-delay: 80ms; }
+  .rd-page > * > *:nth-child(3) { animation-delay: 160ms; }
+  .rd-page > * > *:nth-child(4) { animation-delay: 240ms; }
+  .rd-page > * > *:nth-child(n + 5) { animation-delay: 320ms; }
+
+  /* KPI cards in grids pop in one by one. */
+  .rd-page .grid > * {
+    animation: rd-card 0.6s var(--ease-out-expo) backwards;
+  }
+  .rd-page .grid > *:nth-child(1) { animation-delay: 100ms; }
+  .rd-page .grid > *:nth-child(2) { animation-delay: 160ms; }
+  .rd-page .grid > *:nth-child(3) { animation-delay: 220ms; }
+  .rd-page .grid > *:nth-child(4) { animation-delay: 280ms; }
+  .rd-page .grid > *:nth-child(5) { animation-delay: 340ms; }
+  .rd-page .grid > *:nth-child(n + 6) { animation-delay: 400ms; }
+
+  /* The first rows of a table sweep in; later rows (scrolled in, virtualised,
+     re-rendered) never animate, so a long list cannot flicker. */
+  .rd-page tbody tr:nth-child(-n + 8) { animation: rd-row 0.45s var(--ease-out-expo) backwards; }
+  .rd-page tbody tr:nth-child(1) { animation-delay: 120ms; }
+  .rd-page tbody tr:nth-child(2) { animation-delay: 150ms; }
+  .rd-page tbody tr:nth-child(3) { animation-delay: 180ms; }
+  .rd-page tbody tr:nth-child(4) { animation-delay: 210ms; }
+  .rd-page tbody tr:nth-child(5) { animation-delay: 240ms; }
+  .rd-page tbody tr:nth-child(6) { animation-delay: 270ms; }
+  .rd-page tbody tr:nth-child(7) { animation-delay: 300ms; }
+  .rd-page tbody tr:nth-child(8) { animation-delay: 330ms; }
+
+  /* Word-by-word headline burn (see <BurnText />). */
+  .rd-burn-word { display: inline-block; animation: rd-burn 0.9s var(--ease-out-expo) backwards; }
+
+  /* Forms and lists: children rise one after another. */
+  .rd-stagger > * { animation: rd-fade-up 0.6s var(--ease-out-expo) backwards; }
+  .rd-stagger > *:nth-child(1) { animation-delay: 80ms; }
+  .rd-stagger > *:nth-child(2) { animation-delay: 140ms; }
+  .rd-stagger > *:nth-child(3) { animation-delay: 200ms; }
+  .rd-stagger > *:nth-child(4) { animation-delay: 260ms; }
+  .rd-stagger > *:nth-child(5) { animation-delay: 320ms; }
+  .rd-stagger > *:nth-child(n + 6) { animation-delay: 380ms; }
+
+  /* Slow settle-in zoom for the login photo. */
+  .rd-kenburns { animation: rd-kenburns 2.4s var(--ease-out-expo) backwards; }
+}
+
+/* Table rows: hairline dividers and a quiet hover tint. */
+tbody tr {
+  transition: background-color 150ms var(--ease-std);
+}
+
+/* Cards: hairline border that firms up on hover, plus the pointer spotlight
+   set by <MotionEffects /> (background layer only, so layout is untouched). */
+.rd-spot-on {
+  background-image: radial-gradient(
+    260px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--brand-primary) 9%, transparent),
+    transparent 70%
+  ) !important;
+  border-color: color-mix(in srgb, var(--foreground) 22%, var(--border)) !important;
+  transition: border-color 150ms var(--ease-std);
+}
+
+/* Nothing of this prints. */
+@media print {
+  .rd-spot-on {
+    background-image: none !important;
+  }
+}
+
+/* ---------- Active chips / tabs / toggles: brand fill, square, no wipe ---------- */
+:is(button, a, span, div, label)[class~='bg-primary']:not(.rd-btn, [data-slot='button'], [role='switch']) {
+  box-shadow: none;
+}
+/* Header icon tile beside a page title: quiet square, not a purple slab. */
+.rd-page span[class~='p-2'][class~='bg-primary'][class~='text-primary-foreground'] {
+  background-color: var(--muted);
+  color: var(--primary-emphasis);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+/* ---------- Hero panel (dashboard banner): near-black with accent glow ---------- */
+.rd-hero-panel {
+  background-color: #0d0d0d;
+  background-image:
+    radial-gradient(520px 220px at 100% 0%, color-mix(in srgb, var(--brand-primary) 40%, transparent), transparent 70%),
+    radial-gradient(380px 180px at 0% 120%, color-mix(in srgb, var(--brand-primary) 18%, transparent), transparent 70%),
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+  border-color: #272727;
+  color: #fff;
+}
+.dark .rd-hero-panel {
+  background-color: #141414;
+}
+
+/* ---------- Render's sliding link highlight (sidebar items) ---------- */
+.rd-slide {
+  background-image: linear-gradient(var(--muted), var(--muted));
+  background-repeat: no-repeat;
+  background-position: 100% 0;
+  background-size: 0% 100%;
+  transition:
+    background-size 300ms var(--ease-wipe),
+    color 150ms var(--ease-std);
+}
+.rd-slide:hover {
+  background-position: 0 0;
+  background-size: 100% 100%;
+}
+
+/* ---------- Page title row: tight display type; section lede in muted 12px ---------- */
+.rd-page h1 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+/* Cards: a hairline that firms up on hover; no lift. */
+.rd-page [class*='border-border'][class*='rounded'] {
+  transition:
+    border-color 150ms var(--ease-std),
+    background-color 150ms var(--ease-std);
+}
+
+/* Modals and side panels: flat hairline sheet over a blurred scrim. */
+[role='dialog'] {
+  border-radius: 4px;
 }

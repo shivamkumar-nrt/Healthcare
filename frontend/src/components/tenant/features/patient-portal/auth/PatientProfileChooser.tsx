@@ -24,7 +24,7 @@ export function PatientProfileChooser({
 }) {
   return (
     <div className="space-y-2">
-      <p className="text-sm font-medium text-gray-700 dark:text-zinc-300">
+      <p className="auth-label text-gray-900 dark:text-white">
         Who is this for? <span className="text-red-500">*</span>
       </p>
       <p className="text-xs text-gray-500 dark:text-zinc-400">
@@ -42,7 +42,7 @@ export function PatientProfileChooser({
               aria-checked={chosen}
               disabled={!selectable}
               onClick={() => onSelect(profile.patientId)}
-              className={`flex w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors ${
+              className={`flex w-full items-center gap-3 rounded-sm border px-3 py-2.5 text-left transition-colors ${
                 chosen
                   ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 ring-1 ring-[var(--brand-primary)]/30"
                   : selectable
@@ -50,7 +50,7 @@ export function PatientProfileChooser({
                     : "cursor-not-allowed border-gray-100 bg-gray-50 opacity-60 dark:border-zinc-800 dark:bg-zinc-900/50"
               }`}
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)]/10 text-[var(--brand-primary)]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[var(--brand-primary)]/10 text-[var(--brand-primary)]">
                 <UserRound className="h-4 w-4" />
               </span>
               <span className="min-w-0 flex-1">

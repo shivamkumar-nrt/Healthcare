@@ -58,17 +58,17 @@ const CLOSE_DELAY = 150;
 const SINGLE_COLUMN_MAX = 10;
 
 const ITEM_CLASS =
-  "h-9 px-2.5 flex-shrink-0 flex items-center justify-center gap-1 rounded-md text-sm font-medium whitespace-nowrap transition-colors cursor-pointer";
+  "ts-nav h-9 px-2.5 flex-shrink-0 flex items-center justify-center gap-1 rounded-sm text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer";
 const IDLE_CLASS =
-  "text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-zinc-200 hover:bg-gray-200 dark:hover:bg-zinc-800";
+  "text-stone-500 hover:text-stone-900";
 const ACTIVE_STYLE = {
   backgroundColor: "color-mix(in srgb, var(--brand-primary) 20%, transparent)",
   color: "var(--brand-primary)",
 };
 const SUBMENU_ITEM_CLASS =
-  "w-full flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-sm text-left whitespace-nowrap transition-colors cursor-pointer";
+  "w-full flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-[13px] text-left whitespace-nowrap transition-colors cursor-pointer";
 const SUBMENU_IDLE_CLASS =
-  "text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-zinc-800 hover:text-gray-900 dark:hover:text-white";
+  "text-stone-500 hover:bg-stone-100 hover:text-stone-900";
 // The open tab inside the dropdown: same tint as the open module on the bar.
 const SUBMENU_ACTIVE_STYLE = { ...ACTIVE_STYLE, fontWeight: 600 };
 
@@ -200,7 +200,7 @@ export function TopBarModuleNav<
         {sections.map((section) => (
           <div key={section.id} className="min-w-40">
             {section.label && (
-              <div className="px-2.5 pt-1 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-500">
+              <div className="px-2.5 pt-1 pb-1.5 text-[11px] font-mono uppercase text-stone-500">
                 {section.label}
               </div>
             )}
@@ -230,7 +230,7 @@ export function TopBarModuleNav<
   return (
     <nav
       aria-label="Modules"
-      className="hidden lg:flex relative flex-1 min-w-0 h-full items-center pl-2 border-l border-gray-300 dark:border-zinc-800 overflow-hidden"
+      className="hidden lg:flex relative flex-1 min-w-0 h-full items-center pl-2 border-l border-stone-200 overflow-hidden"
     >
       <div ref={rowRef} className="flex flex-1 min-w-0 items-center gap-0.5">
         {modules.map((module, index) => {
@@ -253,7 +253,7 @@ export function TopBarModuleNav<
               aria-expanded={hasSubmenu(submenu) ? isMenuOpen : undefined}
               className={`${ITEM_CLASS} ${isModuleActive ? "" : IDLE_CLASS} ${
                 isMenuOpen && !isModuleActive
-                  ? "bg-gray-200 dark:bg-zinc-800 text-gray-900 dark:text-zinc-200"
+                  ? "bg-stone-100 text-stone-900"
                   : ""
               }`}
               style={isModuleActive ? ACTIVE_STYLE : undefined}
@@ -319,7 +319,7 @@ export function TopBarModuleNav<
                       {submenuSections(submenu).map((section) => (
                         <div key={section.id}>
                           {section.label && (
-                            <DropdownMenuLabel className="text-xs text-gray-500 dark:text-zinc-500">
+                            <DropdownMenuLabel className="text-[11px] font-mono uppercase text-stone-500">
                               {section.label}
                             </DropdownMenuLabel>
                           )}

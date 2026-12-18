@@ -1,5 +1,6 @@
 "use client";
 
+import { RenderApp } from "@/components/shared/RenderApp";
 import { DashboardLayoutContent } from "@/components/shared/layoutComponent";
 import { DashboardProvider } from "@/contexts/DashboardContext";
 import sidebarData from "@/data/sidebar.json";
@@ -48,10 +49,12 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
+    <RenderApp>
     <DashboardProvider>
       <DashboardLayoutContent sidebarModules={sidebarModules}>
         {children}
       </DashboardLayoutContent>
     </DashboardProvider>
+    </RenderApp>
   );
 }

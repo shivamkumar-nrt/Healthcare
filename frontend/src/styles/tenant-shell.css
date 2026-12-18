@@ -1,0 +1,53 @@
+/* Tenant (EMR) dashboard shell — Render.com-style: flat, hairline, 2px corners. */
+.ts-shell { --ts-line: #e3e3e3; --ts-muted: #6b6b6b; --ts-hover: #f4f4f5; }
+.dark .ts-shell { --ts-line: rgb(255 255 255 / 0.09); --ts-muted: #9a9a9a; --ts-hover: rgb(255 255 255 / 0.06); }
+
+.ts-shell .ts-header {
+  position: sticky; top: 0; z-index: 40;
+  background-color: color-mix(in srgb, #fff 85%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--ts-line);
+}
+.dark .ts-shell .ts-header { background-color: rgb(13 13 13 / 0.85); }
+.ts-shell .ts-header [data-slot="avatar"] { border-radius: 9999px; }
+.ts-shell .ts-header button:focus-visible { outline: 1px solid var(--brand-primary); outline-offset: 1px; }
+.ts-shell .ts-header .border-r, .ts-shell .ts-header .border-l { border-color: var(--ts-line); }
+
+/* Nav items: sliding hover highlight + active accent bar */
+.ts-nav { position: relative; border-radius: 2px !important; }
+.ts-nav:not([aria-current="page"]):hover { background-color: transparent !important; }
+.ts-nav:not([aria-current="page"]) {
+  background-image: linear-gradient(var(--ts-hover), var(--ts-hover));
+  background-repeat: no-repeat; background-position: 100% 0; background-size: 0% 100%;
+  transition: background-size 0.28s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease;
+}
+.ts-nav:not([aria-current="page"]):hover { background-position: 0 0; background-size: 100% 100%; }
+.ts-nav[aria-current="page"]::before {
+  content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px;
+  background: var(--brand-primary); border-radius: 2px;
+}
+.ts-nav[aria-current="page"] { background-color: color-mix(in srgb, var(--brand-primary) 10%, transparent) !important; }
+
+/* Page header: hairline, flat */
+.ts-shell [data-page-header]:not([data-in-route-modal]) {
+  border-bottom-color: var(--ts-line);
+  background-color: color-mix(in srgb, #fff 85%, transparent);
+  backdrop-filter: blur(12px);
+}
+.dark .ts-shell [data-page-header]:not([data-in-route-modal]) { background-color: rgb(0 0 0 / 0.85); }
+.ts-shell [data-page-header] button { border-radius: 2px; }
+
+/* Tables: mono uppercase headers, hairline rows */
+.ts-shell .ts-th {
+  font-family: var(--font-mono-label, var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace));
+  font-size: 10px !important; letter-spacing: 0.08em !important; text-transform: uppercase;
+  color: var(--ts-muted);
+}
+.ts-shell table { border-color: var(--ts-line); }
+.ts-shell tbody tr { border-color: var(--ts-line); }
+
+/* Stat / metric cards: big number, mono label, flat */
+.ts-shell [data-slot="card"] { border-color: var(--ts-line); box-shadow: none; border-radius: 2px; }
+
+/* Dashboard home: mono eyebrow, display numerals, hairline rows */
+.ts-shell [data-slot="card"] .font-display, .ts-shell .font-display { letter-spacing: -0.01em; }

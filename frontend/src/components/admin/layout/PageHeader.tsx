@@ -110,7 +110,7 @@ export function PageHeader({
                 size="sm"
                 disabled={action.disabled}
                 className={cn(
-                  "flex items-center justify-center uppercase text-xs",
+                  "flex items-center justify-center uppercase text-[11px] font-mono tracking-wide rounded-sm",
                   isPrimary && "bg-primary hover:bg-primary-hover text-white",
                 )}
               >
@@ -134,7 +134,7 @@ export function PageHeader({
             variant="default"
             size="sm"
             disabled={primaryAction.disabled}
-            className="flex items-center justify-center uppercase text-xs bg-primary hover:bg-primary-hover text-white"
+            className="flex items-center justify-center uppercase text-[11px] font-mono rounded-sm bg-primary hover:bg-primary-hover text-white"
           >
             {primaryAction.icon && (
               <primaryAction.icon className="w-3.5 h-3.5" />
@@ -193,13 +193,13 @@ export function PageHeader({
                   <ChevronRight className="w-3.5 h-3.5 text-gray-600 dark:text-zinc-400" />
                 )}
                 {isLast ? (
-                  <span className="text-sm text-gray-900 dark:text-white font-medium">
+                  <span className="text-[11px] uppercase font-mono text-stone-900 dark:text-white">
                     {item.label}
                   </span>
                 ) : (
                   <button
                     onClick={item.onClick}
-                    className="text-sm text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white px-1.5 py-0.5 rounded hover:bg-gray-200 dark:hover:bg-zinc-800 transition-colors"
+                    className="text-[11px] uppercase font-mono text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white px-1.5 py-0.5 rounded-sm hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors"
                   >
                     {item.label}
                   </button>
@@ -219,7 +219,7 @@ export function PageHeader({
       <div className="flex items-center gap-1.5">
         <button
           onClick={firstItem.onClick}
-          className="text-sm text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white px-1.5 py-0.5 rounded hover:bg-gray-200 dark:hover:bg-zinc-800 transition-colors"
+          className="text-[11px] uppercase font-mono text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white px-1.5 py-0.5 rounded-sm hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors"
         >
           {firstItem.label}
         </button>
@@ -258,13 +258,13 @@ export function PageHeader({
             <div key={index} className="flex items-center gap-1.5">
               <ChevronRight className="w-3.5 h-3.5 text-gray-600 dark:text-zinc-400" />
               {isLast ? (
-                <span className="text-sm text-gray-900 dark:text-white font-medium">
+                <span className="text-[11px] uppercase font-mono text-stone-900 dark:text-white">
                   {item.label}
                 </span>
               ) : (
                 <button
                   onClick={item.onClick}
-                  className="text-sm text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white px-1.5 py-0.5 rounded hover:bg-gray-200 dark:hover:bg-zinc-800 transition-colors"
+                  className="text-[11px] uppercase font-mono text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white px-1.5 py-0.5 rounded-sm hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors"
                 >
                   {item.label}
                 </button>
@@ -278,7 +278,7 @@ export function PageHeader({
 
   return (
     <div
-      className={`${isPinned ? "sticky top-0 border-b border-gray-200 dark:border-zinc-800" : "relative"} z-10 bg-white dark:bg-black py-4`}
+      className={`${isPinned ? "sticky top-0 border-b border-stone-200 dark:border-white/10" : "relative"} z-10 bg-white/90 dark:bg-black/90 backdrop-blur py-4`}
     >
       {/* Desktop Layout */}
       <div className="hidden md:flex items-center justify-between px-4">
@@ -302,7 +302,7 @@ export function PageHeader({
             )}
           </Button>
 
-          <h1 className="text-xl font-bold text-gray-900 dark:text-white">
+          <h1 className="font-display text-xl font-medium tracking-tight text-stone-900 dark:text-white">
             {title}
           </h1>
           {breadcrumbs.length > 0 && (
@@ -357,7 +357,7 @@ export function PageHeader({
               )}
             </Button>
 
-            <h1 className="text-lg font-bold text-gray-900 dark:text-white">
+            <h1 className="font-display text-lg font-medium tracking-tight text-stone-900 dark:text-white">
               {title}
             </h1>
             {/* Breadcrumb Menu */}

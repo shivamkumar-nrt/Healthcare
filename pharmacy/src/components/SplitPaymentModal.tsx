@@ -321,7 +321,7 @@ export default function SplitPaymentModal({
             disabled={isSubmitting}
             // A credit bill has no amount to type: the window opens here.
             autoFocus={plan.isCredit}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 text-base font-semibold shadow-sm transition-all hover:shadow-md hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 mt-3 h-12 bg-primary text-primary-foreground"
+            className="inline-flex w-full rd-btn items-center justify-center gap-2 rounded-sm px-4 text-base font-medium transition-all disabled:cursor-not-allowed disabled:opacity-60 mt-3 h-12 bg-primary text-primary-foreground"
           >
             {isSubmitting ? (
               <>

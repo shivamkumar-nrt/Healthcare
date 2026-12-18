@@ -78,7 +78,7 @@ function PatientAccountMenu({
   onSignOut: () => void;
 }) {
   return (
-    <div className="absolute right-0 mt-1.5 w-52 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-lg shadow-lg shadow-black/10 z-50 py-1 overflow-hidden animate-in fade-in slide-in-from-top-1 duration-150">
+    <div className="absolute right-0 mt-1.5 w-52 bg-ink-900 border border-stone-200 rounded-sm z-50 py-1 overflow-hidden animate-in fade-in slide-in-from-top-1 duration-150">
       <div className="px-3 py-2.5 border-b border-gray-100 dark:border-zinc-800">
         <p
           className="text-[0.75rem] text-gray-900 dark:text-white"
@@ -235,7 +235,7 @@ export function PatientLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      className={`${isChatPage ? "h-screen overflow-hidden" : "min-h-screen"} bg-[#f8f9fb] dark:bg-zinc-950 flex flex-col`}
+      className={`${isChatPage ? "h-screen overflow-hidden" : "min-h-screen"} bg-stone-50 flex flex-col`}
       style={
         { "--portal-chrome-h": `${chromeHeight}px` } as React.CSSProperties
       }
@@ -246,7 +246,7 @@ export function PatientLayout({ children }: { children: React.ReactNode }) {
         className={`${isChatPage ? "" : "sticky top-0"} z-50 shrink-0`}
       >
         {/* ── Top Bar: Logo + Actions (ALWAYS visible) ── */}
-        <header className="bg-white dark:bg-[#161b22] border-b border-gray-100 dark:border-zinc-800/60 lg:bg-white lg:dark:bg-[#161b22]">
+        <header className="bg-ink-900/85 backdrop-blur-md border-b border-stone-200">
           {/* ── Mobile greeting bar (mockup .top) ──
               Greeting + name on the left, clinic context and the two account
               affordances on the right. Replaces the logo row below `lg`, where
@@ -266,7 +266,7 @@ export function PatientLayout({ children }: { children: React.ReactNode }) {
 
             <div className="ml-auto flex items-center gap-1.5">
               {activeClinic && (
-                <span className="flex max-w-[132px] items-center gap-1.5 rounded-[24px] border border-[var(--journey-line)] bg-white px-2.5 py-1.5 text-[0.75rem] dark:bg-zinc-900">
+                <span className="flex max-w-[132px] items-center gap-1.5 rounded-sm border border-[var(--journey-line)] bg-white px-2.5 py-1.5 text-[0.75rem] dark:bg-zinc-900">
                   <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--brand-primary)]" />
                   <span
                     className="truncate text-[var(--journey-ink)]"
@@ -278,13 +278,13 @@ export function PatientLayout({ children }: { children: React.ReactNode }) {
               )}
 
               <button
-                className="relative flex h-8 w-8 items-center justify-center rounded-md text-gray-400 dark:text-zinc-500"
+                className="relative flex h-8 w-8 items-center justify-center rounded-sm text-gray-400 dark:text-zinc-500"
                 onClick={() => setIsNotificationOpen(true)}
                 aria-label="Notifications"
               >
                 <Bell className="w-4 h-4" />
                 {hasUnreadNotifications && (
-                  <span className="absolute top-1 right-1 w-[7px] h-[7px] bg-[var(--brand-primary)] rounded-full ring-[1.5px] ring-white dark:ring-[#161b22]" />
+                  <span className="absolute top-1 right-1 w-[7px] h-[7px] bg-[var(--brand-primary)] rounded-full ring-[1.5px] ring-ink-900" />
                 )}
               </button>
 
@@ -328,7 +328,7 @@ export function PatientLayout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="hidden lg:flex items-center justify-between h-13">
+            <div className="hidden lg:flex items-center justify-between h-14">
               {/* Left: Logo */}
               <div className="flex items-center gap-3">
                 <Link
@@ -348,7 +348,7 @@ export function PatientLayout({ children }: { children: React.ReactNode }) {
                       {brandName}
                     </span>
                     <span
-                      className="text-[0.5625rem] text-[var(--brand-primary)] tracking-wider uppercase leading-none mt-0.5"
+                      className="font-mono text-[10px] text-stone-500 tracking-wider uppercase leading-none mt-0.5"
                       style={{ fontWeight: 600 }}
                     >
                       Patient Portal
@@ -361,12 +361,12 @@ export function PatientLayout({ children }: { children: React.ReactNode }) {
               <div className="flex items-center gap-1.5">
                 {/* Notification */}
                 <button
-                  className="relative w-8 h-8 rounded-md flex items-center justify-center text-gray-400 dark:text-zinc-500 hover:text-gray-600 dark:hover:text-zinc-300 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors"
+                  className="relative w-8 h-8 rounded-sm flex items-center justify-center text-gray-400 dark:text-zinc-500 hover:text-gray-600 dark:hover:text-zinc-300 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors"
                   onClick={() => setIsNotificationOpen(true)}
                 >
                   <Bell className="w-4 h-4" />
                   {hasUnreadNotifications && (
-                    <span className="absolute top-1 right-1 w-[7px] h-[7px] bg-[var(--brand-primary)] rounded-full ring-[1.5px] ring-white dark:ring-[#161b22]" />
+                    <span className="absolute top-1 right-1 w-[7px] h-[7px] bg-[var(--brand-primary)] rounded-full ring-[1.5px] ring-ink-900" />
                   )}
                 </button>
 
@@ -376,7 +376,7 @@ export function PatientLayout({ children }: { children: React.ReactNode }) {
                 {/* Profile */}
                 <div className="relative" ref={profileRef}>
                   <button
-                    className="flex items-center gap-2 px-1.5 py-1 rounded-md hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors"
+                    className="flex items-center gap-2 px-1.5 py-1 rounded-sm hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors"
                     onClick={() => setProfileOpen(!profileOpen)}
                   >
                     <Avatar className="w-7 h-7">
@@ -442,7 +442,7 @@ export function PatientLayout({ children }: { children: React.ReactNode }) {
 
       {/* ── Footer (desktop, hidden on chat) ── */}
       {!isChatPage && (
-        <footer className="hidden lg:block border-t border-gray-200 dark:border-zinc-800 bg-white dark:bg-[#161b22] py-4">
+        <footer className="hidden lg:block border-t border-stone-200 bg-ink-900 py-4">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
             <span className="text-[0.6875rem] text-gray-400 dark:text-zinc-500">
               &copy; {new Date().getFullYear()} Klinivate Healthcare. All rights
@@ -474,7 +474,7 @@ export function PatientLayout({ children }: { children: React.ReactNode }) {
 
       {/* ── Mobile Bottom Nav (hidden on chat) ── */}
       {!isChatPage && (
-        <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-[var(--journey-line)] bg-white dark:bg-[#161b22]">
+        <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-stone-200 bg-ink-900/95 backdrop-blur-md">
           <div className="mx-auto flex max-w-md justify-around px-1.5 pt-2.5 pb-[calc(12px+env(safe-area-inset-bottom))]">
             {bottomNavItems.map((item) => {
               const group = bottomNavGroups[item.path] ?? [item.path];

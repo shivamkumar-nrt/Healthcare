@@ -112,15 +112,29 @@ export function PatientLoginPage() {
       title="Patient Login"
       description="Access your appointments, invoices, and medical records with your patient account."
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      <div className="auth-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" className="auth-tab">
+          Sign in
+        </button>
+        <Link
+          href={`${patientPortalRoutes.setupPassword}${query}`}
+          role="tab"
+          aria-selected="false"
+          className="auth-tab"
+        >
+          First-time setup
+        </Link>
+      </div>
+
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {errors.root?.message ? (
-          <div className="p-3 text-sm text-red-500 bg-red-50 dark:bg-red-900/20 rounded-lg">
+          <div className="p-3 text-sm text-red-500 bg-red-50 dark:bg-red-900/20 rounded-sm">
             {errors.root.message}
           </div>
         ) : null}
 
         <div className="space-y-2">
-          <label className="text-sm font-medium text-gray-700 dark:text-zinc-300">
+          <label className="auth-label text-gray-900 dark:text-white">
             Mobile Number or Email <span className="text-red-500">*</span>
           </label>
           <div className="relative">
@@ -131,7 +145,7 @@ export function PatientLoginPage() {
               type="text"
               autoComplete="username"
               {...register("identifier")}
-              className="pl-10 h-12 bg-gray-50 dark:bg-zinc-900 border-gray-200 dark:border-zinc-800"
+              className="pl-10 h-10"
               placeholder="Mobile number or email address"
               aria-invalid={!!errors.identifier}
             />
@@ -142,14 +156,14 @@ export function PatientLoginPage() {
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium text-gray-700 dark:text-zinc-300">
+          <label className="auth-label text-gray-900 dark:text-white">
             Password <span className="text-red-500">*</span>
           </label>
           <PasswordInput
             {...register("password")}
             autoComplete="current-password"
             leftIcon={<Lock className="h-5 w-5 text-gray-400" />}
-            className="h-12 bg-gray-50 dark:bg-zinc-900 border-gray-200 dark:border-zinc-800"
+            className="h-10"
             placeholder="Enter your password"
             aria-invalid={!!errors.password}
           />
@@ -161,8 +175,7 @@ export function PatientLoginPage() {
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="w-full text-white h-12 text-sm font-semibold shadow-lg"
-          style={{ backgroundColor: "var(--brand-primary)" }}
+          className="w-full h-10 text-sm font-medium"
         >
           {isSubmitting ? (
             <Loader2 className="w-5 h-5 animate-spin" />

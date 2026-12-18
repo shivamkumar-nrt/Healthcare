@@ -51,9 +51,9 @@ export default function AppContentWrapper({ children }: { children: React.ReactN
   if (sessionError || !currentUser) {
     return (
       <div className="min-h-screen flex items-center justify-center p-6">
-        <div className="max-w-md w-full space-y-4 rounded-2xl border border-danger/40 bg-danger/10 p-6 text-center">
+        <div className="max-w-md w-full space-y-4 rounded-sm border border-danger/40 bg-danger/10 p-6 text-center">
           <AlertTriangle className="w-10 h-10 text-danger-emphasis mx-auto" />
-          <h1 className="text-lg font-black text-foreground">Pharmacy session unavailable</h1>
+          <h1 className="font-display text-lg font-medium text-foreground">Pharmacy session unavailable</h1>
           <p className="text-xs text-danger-emphasis">
             {sessionError ?? 'Your session could not be verified.'}
           </p>
@@ -61,13 +61,13 @@ export default function AppContentWrapper({ children }: { children: React.ReactN
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-4 py-2 rounded-xl bg-card border border-border text-xs font-bold text-foreground hover:border-primary"
+              className="px-4 py-2 rounded-sm bg-card border border-border text-xs font-bold text-foreground hover:border-primary"
             >
               Retry
             </button>
             <a
               href={withBasePath('/login')}
-              className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-black hover:bg-primary"
+              className="rd-btn px-4 py-2 rounded-sm bg-primary text-primary-foreground text-xs font-black hover:bg-primary"
             >
               Sign in again
             </a>
@@ -82,14 +82,14 @@ export default function AppContentWrapper({ children }: { children: React.ReactN
       <Sidebar />
       <TwachaTopNav />
       <main
-        className={`${
+        className={`rd-page ${
           isSidebarCollapsed ? 'ml-16' : 'ml-56'
-        } pt-[4.5rem] p-4 min-h-screen transition-all duration-300 ease-in-out`}
+        } pt-[4.5rem] px-4 pb-6 sm:px-6 lg:px-8 min-h-screen transition-[margin] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]`}
       >
         {blocker ? (
-          <div className="max-w-lg mx-auto mt-10 rounded-2xl border border-warning/40 bg-warning/10 p-6 text-center space-y-2">
+          <div className="max-w-lg mx-auto mt-10 rounded-sm border border-warning/40 bg-warning/10 p-6 text-center space-y-2">
             <AlertTriangle className="w-8 h-8 text-warning-emphasis mx-auto" />
-            <h1 className="text-base font-black text-foreground">{blocker.title}</h1>
+            <h1 className="font-display text-base font-medium text-foreground">{blocker.title}</h1>
             <p className="text-xs text-muted-foreground">{blocker.body}</p>
           </div>
         ) : (

@@ -14,6 +14,7 @@ import {
 import { authService, LoginResponse } from '@/lib/authService';
 import { withBasePath } from '@/lib/basePath';
 import { useBrandIdentity } from '@/lib/themeContext';
+import BurnText from '@/components/BurnText';
 import { resolveEmrUrl, resolvePasswordChangeUrl } from '@/lib/emrHome';
 import { apiPost } from '@/lib/http';
 import {
@@ -236,158 +237,229 @@ function LoginScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex items-center justify-center p-4 relative overflow-hidden">
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-info/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-md w-full p-8 rounded-3xl border border-border shadow-2xl relative z-10 space-y-6 bg-card">
-        <div className="text-center space-y-2">
-          <div className="inline-flex p-3 bg-primary rounded-2xl shadow-lg mb-2">
-            <Pill className="w-8 h-8 text-foreground stroke-[2.5]" />
-          </div>
-          <h1 className="text-2xl font-black tracking-tight text-foreground">
-            {identity.appName} <span className="text-primary-emphasis">Pharmacy</span>
+    <div className="min-h-screen bg-background text-foreground grid lg:grid-cols-2 relative">
+      {/* Photo panel: hospital reception, soft dark wash, burn-in headline */}
+      <aside className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-[#0d0d0d] text-white p-10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={withBasePath('/marketing/hospital-reception.jpg')}
+          alt=""
+          className="rd-kenburns absolute inset-0 h-full w-full object-cover opacity-70"
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-black/20" />
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px)',
+            backgroundSize: '64px 64px',
+          }}
+        />
+        <div className="relative flex items-center gap-2">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-white text-black">
+            <Pill className="h-4 w-4 stroke-[2.5]" />
+          </span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/80">
+            {identity.appName} · Pharmacy
+          </span>
+        </div>
+        <div className="relative max-w-lg space-y-4 rd-hero">
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/60">
+            Counter · Stock · Compliance
+          </p>
+          <h1 className="text-4xl xl:text-5xl font-medium leading-[1.05] tracking-[-0.03em] text-white">
+            <BurnText text="Every batch, bill and shelf — in one calm counter." delay={150} />
           </h1>
-          <p className="text-xs text-muted-foreground tabular-nums">
-            Signed in with your {identity.appName} clinic account
+          <p className="text-sm text-white/70 max-w-md">
+            Dispense faster, keep expiry and Schedule H1 records straight, and close the day with
+            figures you can trust.
           </p>
         </div>
+      </aside>
 
-        {error && (
-          <div className="flex gap-2 items-start p-3 rounded-xl border border-danger/40 bg-danger/10 text-danger-emphasis text-xs">
-            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-            <span>{error}</span>
+      {/* Form panel */}
+      <main className="relative flex items-center justify-center p-6 sm:p-10">
+        <div className="w-full max-w-sm space-y-7 rd-stagger">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 lg:hidden">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-foreground text-background">
+                <Pill className="h-4 w-4 stroke-[2.5]" />
+              </span>
+            </div>
+            <h1 className="text-2xl font-medium tracking-[-0.03em] text-foreground">
+              {identity.appName} <span className="text-primary-emphasis">Pharmacy</span>
+            </h1>
+            <p className="text-xs text-muted-foreground tabular-nums">
+              Signed in with your {identity.appName} clinic account
+            </p>
           </div>
-        )}
-        {notice && !error && (
-          <div className="flex gap-2 items-start p-3 rounded-xl border border-primary/40 bg-primary/10 text-primary-emphasis text-xs">
-            <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
-            <span>{notice}</span>
+
+          {/* Underline tabs: show where the sign-in is, not a second way in */}
+          <div role="presentation" className="flex gap-6 border-b border-border text-xs">
+            {[
+              { label: 'Sign in', active: stage === 'CREDENTIALS' },
+              { label: 'Verify', active: stage !== 'CREDENTIALS' },
+            ].map((tab) => (
+              <span
+                key={tab.label}
+                aria-current={tab.active ? 'step' : undefined}
+                className={`-mb-px border-b-2 pb-2 font-mono text-[11px] uppercase tracking-[0.1em] ${
+                  tab.active
+                    ? 'border-foreground text-foreground'
+                    : 'border-transparent text-muted-foreground'
+                }`}
+              >
+                {tab.label}
+              </span>
+            ))}
           </div>
-        )}
 
-        {stage === 'CREDENTIALS' ? (
-          <form onSubmit={onSubmitCredentials} className="space-y-4 text-xs">
-            <div>
-              <label htmlFor="email" className="text-foreground font-bold block mb-1">
-                Work Email
-              </label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-muted-foreground absolute left-3 top-3" />
-                <input
-                  id="email"
-                  type="email"
-                  autoComplete="username"
-                  maxLength={MAX_EMAIL_LENGTH}
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  placeholder="pharmacist@yourclinic.in"
-                  className="w-full bg-background border border-border rounded-xl pl-9 pr-3 py-2.5 text-foreground font-bold focus:border-primary focus:outline-hidden"
-                  required
-                />
+          {error && (
+            <div className="flex gap-2 items-start p-3 rounded-sm border border-danger/40 bg-danger/10 text-danger-emphasis text-xs">
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{error}</span>
+            </div>
+          )}
+          {notice && !error && (
+            <div className="flex gap-2 items-start p-3 rounded-sm border border-primary/40 bg-primary/10 text-primary-emphasis text-xs">
+              <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{notice}</span>
+            </div>
+          )}
+
+          {stage === 'CREDENTIALS' ? (
+            <form onSubmit={onSubmitCredentials} className="space-y-4 text-xs">
+              <div>
+                <label
+                  htmlFor="email"
+                  className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground block mb-1.5"
+                >
+                  Work Email
+                </label>
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-muted-foreground absolute left-3 top-3" />
+                  <input
+                    id="email"
+                    type="email"
+                    autoComplete="username"
+                    maxLength={MAX_EMAIL_LENGTH}
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    placeholder="pharmacist@yourclinic.in"
+                    className="w-full bg-background border border-border rounded-sm pl-9 pr-3 py-2.5 text-foreground focus:border-foreground focus:outline-hidden"
+                    required
+                  />
+                </div>
               </div>
-            </div>
 
-            <div>
-              <label htmlFor="password" className="text-foreground font-bold block mb-1">
-                Password
-              </label>
-              <div className="relative">
-                <KeyRound className="w-4 h-4 text-muted-foreground absolute left-3 top-3" />
-                <input
-                  id="password"
-                  type="password"
-                  autoComplete="current-password"
-                  maxLength={MAX_PASSWORD_LENGTH}
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  placeholder="••••••••"
-                  className="w-full bg-background border border-border rounded-xl pl-9 pr-3 py-2.5 text-foreground tabular-nums focus:border-primary focus:outline-hidden"
-                  required
-                />
+              <div>
+                <label
+                  htmlFor="password"
+                  className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground block mb-1.5"
+                >
+                  Password
+                </label>
+                <div className="relative">
+                  <KeyRound className="w-4 h-4 text-muted-foreground absolute left-3 top-3" />
+                  <input
+                    id="password"
+                    type="password"
+                    autoComplete="current-password"
+                    maxLength={MAX_PASSWORD_LENGTH}
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    placeholder="••••••••"
+                    className="w-full bg-background border border-border rounded-sm pl-9 pr-3 py-2.5 text-foreground tabular-nums focus:border-foreground focus:outline-hidden"
+                    required
+                  />
+                </div>
               </div>
-            </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full py-3 bg-primary disabled:opacity-60 text-primary-foreground font-black rounded-xl text-sm flex items-center justify-center gap-2 shadow-xl transition-all active:scale-95"
-            >
-              {isSubmitting ? 'Authenticating…' : 'Secure Sign In'}
-              {!isSubmitting && <ArrowRight className="w-4 h-4 stroke-3" />}
-            </button>
-
-            <div className="text-center">
               <button
-                type="button"
-                onClick={openForgotPassword}
-                className="text-[11px] font-bold text-muted-foreground hover:text-primary-emphasis"
+                type="submit"
+                disabled={isSubmitting}
+                className="rd-btn w-full py-3 bg-primary disabled:opacity-60 text-primary-foreground font-medium rounded-sm text-sm flex items-center justify-center gap-2"
               >
-                Forgot password?
+                {isSubmitting ? 'Authenticating…' : 'Secure Sign In'}
+                {!isSubmitting && <ArrowRight className="w-4 h-4" />}
               </button>
-            </div>
-          </form>
-        ) : (
-          <form onSubmit={onSubmitOtp} className="space-y-4 text-xs">
-            <div>
-              <label htmlFor="otp" className="text-foreground font-bold block mb-1">
-                {stage === 'AUTH_APP' ? 'Authenticator Code' : 'Verification Code'}
-              </label>
-              <input
-                id="otp"
-                ref={otpInputRef}
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                pattern="[0-9]*"
-                maxLength={6}
-                value={otp}
-                onChange={(event) => setOtp(event.target.value.replace(/\D/g, ''))}
-                placeholder="000000"
-                className="w-full bg-background border border-border rounded-xl px-3 py-3 text-foreground tabular-nums text-center text-2xl tracking-[0.5em] focus:border-primary focus:outline-hidden"
-                required
-              />
-            </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting || !isCompleteOtp(otp)}
-              className="w-full py-3 bg-primary disabled:opacity-60 text-primary-foreground font-black rounded-xl text-sm flex items-center justify-center gap-2 shadow-xl transition-all active:scale-95"
-            >
-              {isSubmitting ? 'Verifying…' : 'Verify & Enter'}
-            </button>
-
-            <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-              <button
-                type="button"
-                onClick={restart}
-                className="hover:text-foreground font-bold flex items-center gap-1"
-              >
-                <RotateCcw className="w-3 h-3" /> Use a different account
-              </button>
-              {stage === 'OTP' && (
+              <div className="text-center">
                 <button
                   type="button"
-                  onClick={onResend}
-                  disabled={isSubmitting || resendCooldown > 0}
-                  className="hover:text-primary-emphasis font-bold disabled:opacity-50"
+                  onClick={openForgotPassword}
+                  className="text-[11px] font-medium text-muted-foreground hover:text-primary-emphasis"
                 >
-                  {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Resend code'}
+                  Forgot password?
                 </button>
-              )}
-            </div>
-          </form>
-        )}
+              </div>
+            </form>
+          ) : (
+            <form onSubmit={onSubmitOtp} className="space-y-4 text-xs">
+              <div>
+                <label
+                  htmlFor="otp"
+                  className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground block mb-1.5"
+                >
+                  {stage === 'AUTH_APP' ? 'Authenticator Code' : 'Verification Code'}
+                </label>
+                <input
+                  id="otp"
+                  ref={otpInputRef}
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="[0-9]*"
+                  maxLength={6}
+                  value={otp}
+                  onChange={(event) => setOtp(event.target.value.replace(/\D/g, ''))}
+                  placeholder="000000"
+                  className="w-full bg-background border border-border rounded-sm px-3 py-3 text-foreground tabular-nums text-center text-2xl tracking-[0.5em] focus:border-foreground focus:outline-hidden"
+                  required
+                />
+              </div>
 
-        <div className="p-3 bg-background rounded-xl border border-border text-[11px] text-muted-foreground space-y-1 tabular-nums">
-          <div className="text-primary-emphasis font-bold flex items-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5" /> ENCRYPTED CREDENTIALS · HTTP-ONLY SESSION
-          </div>
-          <div>
-            Your pharmacy permissions come from your Klinivate role. Ask your clinic admin if a
-            screen is unavailable.
+              <button
+                type="submit"
+                disabled={isSubmitting || !isCompleteOtp(otp)}
+                className="rd-btn w-full py-3 bg-primary disabled:opacity-60 text-primary-foreground font-medium rounded-sm text-sm flex items-center justify-center gap-2"
+              >
+                {isSubmitting ? 'Verifying…' : 'Verify & Enter'}
+              </button>
+
+              <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                <button
+                  type="button"
+                  onClick={restart}
+                  className="hover:text-foreground font-medium flex items-center gap-1"
+                >
+                  <RotateCcw className="w-3 h-3" /> Use a different account
+                </button>
+                {stage === 'OTP' && (
+                  <button
+                    type="button"
+                    onClick={onResend}
+                    disabled={isSubmitting || resendCooldown > 0}
+                    className="hover:text-primary-emphasis font-medium disabled:opacity-50"
+                  >
+                    {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Resend code'}
+                  </button>
+                )}
+              </div>
+            </form>
+          )}
+
+          <div className="p-3 bg-card rounded-sm border border-border text-[11px] text-muted-foreground space-y-1 tabular-nums">
+            <div className="font-mono uppercase tracking-[0.08em] text-primary-emphasis flex items-center gap-1">
+              <ShieldCheck className="w-3.5 h-3.5" /> Encrypted credentials · HTTP-only session
+            </div>
+            <div>
+              Your pharmacy permissions come from your Klinivate role. Ask your clinic admin if a
+              screen is unavailable.
+            </div>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

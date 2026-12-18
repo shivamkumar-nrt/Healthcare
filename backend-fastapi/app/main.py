@@ -8,6 +8,7 @@ from starlette.middleware.cors import CORSMiddleware
 
 from app import modules
 from app.config import Settings, load_settings
+from app.common.interceptors import form_limits
 from app.common.interceptors.body_limit import BodyLimitMiddleware
 from app.common.interceptors.security_headers import SecurityHeadersMiddleware
 from app.common.startup_checks import assert_secure_startup
@@ -35,6 +36,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.engine = make_engine(settings.database_url)
     app.state.throttle = make_throttle(app.state.engine)
     install_error_handlers(app)
+    form_limits.install()
     app.add_middleware(BodyLimitMiddleware)
     app.add_middleware(SecurityHeadersMiddleware)
     # Added last, so outermost: a 413 or a preflight carries the CORS headers too.

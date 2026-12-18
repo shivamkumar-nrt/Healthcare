@@ -35,7 +35,6 @@ import {
   sidebarEntryActive,
   type ResolvedSidebarEntry,
   type ShellIcon,
-  type ShellTint,
 } from '@/lib/moduleNav';
 import LocationSwitcher from './LocationSwitcher';
 import MoreShortcutsModal from './MoreShortcutsModal';
@@ -64,20 +63,6 @@ const ICONS: Partial<Record<ShellIcon, React.ComponentType<{ className?: string 
   settings: Settings,
 };
 
-/** The design's icon tints: the 400 shades, which read on the navy ground. */
-const TINTS: Record<ShellTint, string> = {
-  emerald: 'text-emerald-400',
-  amber: 'text-amber-400',
-  violet: 'text-violet-400',
-  teal: 'text-teal-400',
-  blue: 'text-blue-400',
-  rose: 'text-rose-400',
-  cyan: 'text-cyan-400',
-  indigo: 'text-indigo-400',
-  purple: 'text-purple-400',
-  slate: 'text-muted-foreground',
-};
-
 /**
  * The sidebar of the 23-11-2026 design: the everyday screens in short
  * sections, and the branch, session year and connection at the foot. Every
@@ -91,7 +76,7 @@ export default function Sidebar() {
     <aside
       className={`${
         isSidebarCollapsed ? 'w-16' : 'w-56'
-      } pharmacy-sidebar fixed left-0 top-14 bottom-0 bg-card border-r border-border flex flex-col z-30 select-none transition-all duration-300 ease-in-out`}
+      } pharmacy-sidebar fixed left-0 top-14 bottom-0 bg-card border-r border-border flex flex-col z-30 select-none transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]`}
     >
       {/* `useSearchParams` needs a Suspense boundary in Next 16; the fallback
           is the same menu matched on the path alone. */}
@@ -122,14 +107,26 @@ function SidebarMenu({ search, onShortcuts }: { search: string; onShortcuts: () 
   const dashboardActive = activeHref === DASHBOARD_LEAF.href;
 
   const linkClass = (active: boolean) =>
-    `flex items-center gap-2.5 rounded-lg text-xs transition-colors ${
-      isSidebarCollapsed ? 'justify-center px-2 py-2' : 'px-3 py-1.5'
-    } ${active ? 'bg-primary text-primary-foreground font-bold shadow-sm' : 'font-medium text-foreground hover:bg-muted'}`;
+    `group relative flex items-center gap-2.5 rounded-sm text-[13px] ${
+      isSidebarCollapsed ? 'justify-center px-2 py-2.5' : 'px-3 py-2'
+    } ${active ? 'bg-muted text-foreground font-medium' : 'rd-slide text-muted-foreground hover:text-foreground'}`;
 
   const renderEntry = (entry: ResolvedSidebarEntry) => {
     const Icon = ICONS[entry.icon] ?? Boxes;
     const active = sidebarEntryActive(entry, activeHref, pathname, search);
-    const icon = <Icon className={`w-4 h-4 shrink-0 ${active ? '' : TINTS[entry.tint]}`} />;
+    const icon = (
+      <>
+        {active && (
+          <span aria-hidden className="absolute left-0 top-1.5 bottom-1.5 w-[2px] rounded-full bg-primary" />
+        )}
+        <Icon
+          strokeWidth={1.75}
+          className={`w-4 h-4 shrink-0 transition-colors ${
+            active ? 'text-primary-emphasis' : 'text-muted-foreground group-hover:text-foreground'
+          }`}
+        />
+      </>
+    );
     const label = !isSidebarCollapsed && <span className="truncate">{entry.label}</span>;
     if (entry.action === 'more-shortcuts') {
       return (
@@ -160,23 +157,29 @@ function SidebarMenu({ search, onShortcuts }: { search: string; onShortcuts: () 
   };
 
   return (
-    <nav aria-label="Main menu" className="flex-1 overflow-y-auto overflow-x-hidden py-3 px-2 space-y-1 text-xs">
+    <nav aria-label="Main menu" className="flex-1 overflow-y-auto overflow-x-hidden py-3 px-2 space-y-0.5 text-xs">
       <Link
         href={DASHBOARD_LEAF.href}
         aria-current={dashboardActive ? 'page' : undefined}
         title={isSidebarCollapsed ? DASHBOARD_LEAF.label : undefined}
-        className={`${linkClass(dashboardActive)} py-2`}
+        className={linkClass(dashboardActive)}
       >
-        <LayoutDashboard className="w-4 h-4 shrink-0" />
+        {dashboardActive && (
+          <span aria-hidden className="absolute left-0 top-1.5 bottom-1.5 w-[2px] rounded-full bg-primary" />
+        )}
+        <LayoutDashboard
+          strokeWidth={1.75}
+          className={`w-4 h-4 shrink-0 ${dashboardActive ? 'text-primary-emphasis' : 'text-muted-foreground'}`}
+        />
         {!isSidebarCollapsed && <span>{DASHBOARD_LEAF.label}</span>}
       </Link>
 
       {sections.map((section) => (
-        <div key={section.label} className="space-y-1">
+        <div key={section.label} className="space-y-0.5">
           {isSidebarCollapsed ? (
             <div className="mx-2 my-2 border-t border-border" />
           ) : (
-            <div className="px-3 pt-3 pb-1 text-[10px] font-bold text-muted-foreground uppercase tracking-wider font-mono">
+            <div className="px-3 pt-4 pb-1 text-[10px] uppercase text-muted-foreground">
               {section.label}
             </div>
           )}
@@ -202,13 +205,17 @@ function SidebarFoot() {
   }, []);
 
   return (
-    <div className="p-3 bg-muted border-t border-border space-y-2 text-xs">
+    <div className="p-3 border-t border-border space-y-2 text-xs">
       <LocationSwitcher />
       <div className="flex justify-between items-center text-[10px] text-muted-foreground font-mono">
         <span>
           Session : <strong className="text-foreground">{financialYearLabel()}</strong>
         </span>
-        <span className={`font-bold ${online ? 'text-emerald-400' : 'text-rose-400'}`}>
+        <span className={`flex items-center gap-1.5 ${online ? 'text-success-emphasis' : 'text-danger-emphasis'}`}>
+          <span className="relative flex w-2 h-2">
+            {online && <span className="absolute inline-flex h-full w-full rounded-full bg-success opacity-60 animate-ping" />}
+            <span className={`relative inline-flex w-2 h-2 rounded-full ${online ? 'bg-success' : 'bg-danger'}`} />
+          </span>
           {online ? 'Online' : 'Offline'}
         </span>
       </div>

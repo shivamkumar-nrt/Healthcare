@@ -268,7 +268,7 @@ export function PatientSetupPasswordPage() {
       {!setupRequested ? (
         <form onSubmit={handleRequestSetup} className="space-y-6">
           <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-700 dark:text-zinc-300">
+            <label className="auth-label text-gray-900 dark:text-white">
               Mobile Number or Email <span className="text-red-500">*</span>
             </label>
             <div className="relative">
@@ -279,7 +279,7 @@ export function PatientSetupPasswordPage() {
                 type="text"
                 autoComplete="username"
                 {...requestForm.register("identifier")}
-                className="pl-10 h-12 bg-gray-50 dark:bg-zinc-900 border-gray-200 dark:border-zinc-800"
+                className="pl-10 h-10"
                 placeholder="Mobile number or email address"
                 aria-invalid={!!requestForm.formState.errors.identifier}
               />
@@ -297,8 +297,7 @@ export function PatientSetupPasswordPage() {
           <Button
             type="submit"
             disabled={requestForm.formState.isSubmitting}
-            className="w-full text-white h-12 text-sm font-semibold shadow-lg"
-            style={{ backgroundColor: "var(--brand-primary)" }}
+            className="w-full h-10 text-sm font-medium"
           >
             {requestForm.formState.isSubmitting ? (
               <Loader2 className="w-5 h-5 animate-spin" />
@@ -310,12 +309,12 @@ export function PatientSetupPasswordPage() {
       ) : (
         <form onSubmit={handleCompleteSetup} className="space-y-6">
           {completeForm.formState.errors.root?.message ? (
-            <div className="p-3 text-sm text-red-500 bg-red-50 dark:bg-red-900/20 rounded-lg">
+            <div className="p-3 text-sm text-red-500 bg-red-50 dark:bg-red-900/20 rounded-sm">
               {completeForm.formState.errors.root.message}
             </div>
           ) : null}
 
-          <div className="rounded-lg bg-gray-50 dark:bg-zinc-900 px-4 py-3 text-sm text-gray-600 dark:text-zinc-300">
+          <div className="rounded-sm bg-gray-50 dark:bg-zinc-900 px-4 py-3 text-sm text-gray-600 dark:text-zinc-300">
             {requested
               ? describeCodeDelivery({
                   identifier: requested,
@@ -326,7 +325,7 @@ export function PatientSetupPasswordPage() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-700 dark:text-zinc-300">
+            <label className="auth-label text-gray-900 dark:text-white">
               Verification Code <span className="text-red-500">*</span>
             </label>
             <Controller
@@ -345,7 +344,7 @@ export function PatientSetupPasswordPage() {
                       <InputOTPSlot
                         key={index}
                         index={index}
-                        className="h-12 w-12 rounded-lg border border-gray-200 bg-gray-50 text-base font-semibold text-gray-900 first:rounded-lg first:border last:rounded-lg last:border dark:border-zinc-800 dark:bg-zinc-900 dark:text-white md:h-14 md:w-14 md:text-lg"
+                        className="h-12 w-12 rounded-sm border border-gray-200 bg-gray-50 text-base font-semibold text-gray-900 first:rounded-sm first:border last:rounded-sm last:border dark:border-zinc-800 dark:bg-zinc-900 dark:text-white md:h-14 md:w-14 md:text-lg"
                       />
                     ))}
                   </InputOTPGroup>
@@ -377,7 +376,7 @@ export function PatientSetupPasswordPage() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-700 dark:text-zinc-300">
+            <label className="auth-label text-gray-900 dark:text-white">
               New Password <span className="text-red-500">*</span>
             </label>
             <div className="relative">
@@ -385,7 +384,7 @@ export function PatientSetupPasswordPage() {
                 type={showNewPassword ? "text" : "password"}
                 {...completeForm.register("newPassword")}
                 autoComplete="new-password"
-                className="h-12 bg-gray-50 pr-10 dark:bg-zinc-900 border-gray-200 dark:border-zinc-800"
+                className="h-10 pr-10"
                 placeholder="At least 8 characters"
                 aria-invalid={!!completeForm.formState.errors.newPassword}
               />
@@ -409,7 +408,7 @@ export function PatientSetupPasswordPage() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-700 dark:text-zinc-300">
+            <label className="auth-label text-gray-900 dark:text-white">
               Confirm Password <span className="text-red-500">*</span>
             </label>
             <div className="relative">
@@ -417,7 +416,7 @@ export function PatientSetupPasswordPage() {
                 type={showConfirmPassword ? "text" : "password"}
                 {...completeForm.register("confirmPassword")}
                 autoComplete="new-password"
-                className="h-12 bg-gray-50 pr-10 dark:bg-zinc-900 border-gray-200 dark:border-zinc-800"
+                className="h-10 pr-10"
                 placeholder="Re-enter your password"
                 aria-invalid={!!completeForm.formState.errors.confirmPassword}
               />
@@ -467,8 +466,7 @@ export function PatientSetupPasswordPage() {
                   "password_setup",
                 ))
             }
-            className="w-full text-white h-12 text-sm font-semibold shadow-lg"
-            style={{ backgroundColor: "var(--brand-primary)" }}
+            className="w-full h-10 text-sm font-medium"
           >
             {completeForm.formState.isSubmitting ? (
               <Loader2 className="w-5 h-5 animate-spin" />

@@ -1,6 +1,7 @@
 import {
   IBM_Plex_Sans,
   Inter,
+  Inter_Tight,
   JetBrains_Mono,
   Nunito_Sans,
   Open_Sans,
@@ -41,6 +42,15 @@ const inter = Inter({
   display: 'swap',
   // The pharmacy's default face (globals.css), so it is the one worth preloading.
   preload: true,
+});
+
+/** Headings only (Render-style theme); not a Settings > Appearance choice. */
+const interTight = Inter_Tight({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-app-inter-tight',
+  display: 'swap',
+  preload: false,
 });
 
 const poppins = Poppins({
@@ -118,6 +128,7 @@ const jetBrainsMono = JetBrains_Mono({
  */
 export const appearanceFontClass = [
   inter.variable,
+  interTight.variable,
   poppins.variable,
   ibmPlexSans.variable,
   roboto.variable,

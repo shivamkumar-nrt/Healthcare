@@ -1,0 +1,50 @@
+/* Admin dashboard shell — Render.com-style (flat, hairline, 2px corners). */
+.as-shell { --as-line: #e3e3e3; --as-ink: #0d0d0d; --as-muted: #6b6b6b; --as-hover: #f4f4f5; }
+.dark .as-shell { --as-line: rgb(255 255 255 / 0.09); --as-ink: #fafafa; --as-muted: #9a9a9a; --as-hover: rgb(255 255 255 / 0.06); }
+
+.as-header {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--background, #fff) 85%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--as-line);
+}
+.as-hair { border-color: var(--as-line); }
+.as-mono {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+/* Sliding hover highlight: background wipes in from the left */
+.as-slide {
+  background-image: linear-gradient(var(--as-hover), var(--as-hover));
+  background-repeat: no-repeat; background-position: 0 0; background-size: 0% 100%;
+  transition: background-size 0.28s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease;
+  border-radius: 2px;
+}
+.as-slide:hover { background-size: 100% 100%; }
+
+/* Active nav item: accent tint + left accent bar */
+.as-active {
+  position: relative;
+  background-color: color-mix(in srgb, var(--brand-primary) 10%, transparent);
+  color: var(--brand-primary);
+  border-radius: 2px;
+}
+.as-active::before {
+  content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px;
+  background: var(--brand-primary); border-radius: 2px;
+}
+
+/* Header tabs: flat underline instead of boxed tab */
+.as-tab {
+  position: relative; height: 3rem; padding: 0 12px; font-size: 12px; white-space: nowrap;
+  color: var(--as-muted); transition: color 0.15s ease;
+}
+.as-tab:hover { color: var(--as-ink); }
+.as-tab::after {
+  content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px;
+  background: var(--brand-primary); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.as-tab[data-active="true"] { color: var(--brand-primary); font-weight: 600; }
+.as-tab[data-active="true"]::after { transform: scaleX(1); }

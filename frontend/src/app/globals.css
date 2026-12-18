@@ -1474,11 +1474,11 @@ header.fixed {
 @keyframes topo-spin { to { rotate: 360deg; } }
 .topo-spin { animation: topo-spin 240s linear infinite; }
 
-.mesh-blob { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.22; will-change: transform; }
+.mesh-blob { position: absolute; border-radius: 9999px; opacity: 0.22; will-change: transform; background: radial-gradient(closest-side, var(--mb) , transparent) !important; }
 .rt-dark .mesh-blob { opacity: 0.3; }
-.mesh-blob--a { top: -20%; left: -8%; width: 42%; height: 70%; background: var(--brand-primary); animation: render-aurora-a 24s ease-in-out infinite alternate; }
-.mesh-blob--b { bottom: -25%; right: -6%; width: 40%; height: 65%; background: #ff6b9d; animation: render-aurora-b 28s ease-in-out infinite alternate; }
-.mesh-blob--c { top: 30%; left: 40%; width: 28%; height: 45%; background: #2a6bff; opacity: 0.14; animation: render-aurora-a 32s ease-in-out infinite alternate-reverse; }
+.mesh-blob--a { top: -20%; left: -8%; width: 42%; height: 70%; --mb: var(--brand-primary); animation: render-aurora-a 24s ease-in-out infinite alternate; }
+.mesh-blob--b { bottom: -25%; right: -6%; width: 40%; height: 65%; --mb: #ff6b9d; animation: render-aurora-b 28s ease-in-out infinite alternate; }
+.mesh-blob--c { top: 30%; left: 40%; width: 28%; height: 45%; --mb: #2a6bff; opacity: 0.14; animation: render-aurora-a 32s ease-in-out infinite alternate-reverse; }
 @media (prefers-reduced-motion: reduce) {
   .hills-layer, .topo-spin, .mesh-blob { animation: none; }
 }
@@ -1671,3 +1671,471 @@ header.fixed {
   [data-wm="pending"] .wm-char { opacity: 1; }
   [data-wm="in"] .wm-char { animation: none; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   .auth-render — login, forgot/reset password, OTP and signup, same render.com
+   look as the marketing site: square 2px corners, near-black brand panel with
+   the iris/pink aurora, gradient headline in dark mode, rise-in on load.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.auth-render { letter-spacing: -0.005em; }
+.auth-render [data-slot="input"],
+.auth-render [data-slot="button"],
+.auth-render [data-slot="checkbox"],
+.auth-render [data-slot="card"],
+.auth-render [data-slot="select-trigger"] { border-radius: 2px; }
+.auth-render [data-slot="input"] {
+  height: 40px;
+  border-color: var(--color-gray-300);
+  background: transparent;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.auth-render [data-slot="input"]:focus-visible {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 22%, transparent);
+}
+.auth-render h1, .auth-render h2 { letter-spacing: -0.03em; font-weight: 600; }
+/* split layout: photo panel (Ken Burns) + dark scrim on the left, form on the right */
+.auth-render .hidden.lg\:flex.bg-primary,
+.auth-render [data-auth-hero] {
+  background: #000 !important;
+  isolation: isolate;
+}
+.auth-render .hidden.lg\:flex.bg-primary { width: 58%; }
+.auth-render .hidden.lg\:flex.bg-primary::before,
+.auth-render [data-auth-hero]::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: url(/marketing/photos/hospital-reception.jpg) center / cover no-repeat;
+  animation: auth-kenburns 2.4s var(--ease-render) backwards;
+}
+.auth-render .hidden.lg\:flex.bg-primary::after,
+.auth-render [data-auth-hero]::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.62) 45%, rgb(0 0 0 / 0.38) 100%),
+    linear-gradient(to right, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.2) 60%, transparent),
+    linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 64px 64px;
+}
+@keyframes auth-kenburns {
+  0% { transform: scale(1.12); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes auth-burn {
+  0% { opacity: 0; filter: blur(10px); transform: translateY(0.4em); }
+  100% { opacity: 1; filter: blur(0); transform: none; }
+}
+.auth-render .hidden.lg\:flex.bg-primary h1,
+.auth-render [data-auth-hero] h1 { animation: auth-burn 0.9s var(--ease-render) 0.15s backwards; -webkit-text-fill-color: #fff; background: none; }
+.auth-render .hidden.lg\:flex.bg-primary p,
+.auth-render [data-auth-hero] p { animation: auth-burn 0.9s var(--ease-render) 0.7s backwards; }
+.auth-render .hidden.lg\:flex.bg-primary .space-y-6 > *,
+.auth-render [data-auth-hero] .space-y-6 > * { animation: auth-burn 0.9s var(--ease-render) calc(0.85s + var(--n, 0) * 0.1s) backwards; }
+.auth-render .hidden.lg\:flex.bg-primary .space-y-6 > :nth-child(2) { --n: 1; }
+.auth-render .hidden.lg\:flex.bg-primary .space-y-6 > :nth-child(3) { --n: 2; }
+.auth-render .hidden.lg\:flex.bg-primary h3, .auth-render .hidden.lg\:flex.bg-primary h2 { -webkit-text-fill-color: #fff; background: none; }
+/* display face for headlines, like the reference */
+.auth-render h1, .auth-render h2, .render-app h1, .render-app h2,
+.render-theme h1, .render-theme h2 { font-family: var(--font-display), var(--app-font-family, system-ui), sans-serif; }
+.auth-render .lg\:hidden.absolute {
+  background-image: linear-gradient(180deg, rgb(13 13 13 / 0.6), rgb(13 13 13 / 0.3)), url(/marketing/hospital-skyline.svg);
+  background-size: auto, cover;
+  background-position: center;
+}
+.auth-render .rounded-2xl { border-radius: 2px; }
+/* primary action = render's near-black solid with the iris left-to-right wipe */
+.auth-render [data-slot="button"].bg-primary {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: #0d0d0d; color: #fff; box-shadow: none; border: 1px solid #0d0d0d;
+  height: 40px; font-weight: 500;
+}
+.auth-render [data-slot="button"].bg-primary::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--brand-primary);
+  transform-origin: right; scale: 0 1;
+  transition: scale 0.3s var(--ease-render-wipe);
+}
+.auth-render [data-slot="button"].bg-primary:hover { background: #0d0d0d; border-color: var(--brand-primary); }
+.auth-render [data-slot="button"].bg-primary:hover::before { transform-origin: left; scale: 1 1; }
+.auth-render a { transition: color 0.15s ease; }
+.auth-render form > *,
+.auth-render h1, .auth-render h2 {
+  animation: render-rise 0.7s var(--ease-render) both;
+}
+.auth-render form > *:nth-child(2) { animation-delay: 70ms; }
+.auth-render form > *:nth-child(3) { animation-delay: 140ms; }
+.auth-render form > *:nth-child(4) { animation-delay: 210ms; }
+.auth-render form > *:nth-child(n+5) { animation-delay: 280ms; }
+@media (prefers-reduced-motion: reduce) {
+  .auth-render .bg-primary, .auth-render form > *, .auth-render h1, .auth-render h2 { animation: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   .render-app — the signed-in apps (admin + EMR dashboards, patient portal)
+   in render.com's language: square 2px corners, near-black solid buttons with
+   the left-to-right brand wipe, crisp borders, tight headings, rise-in motion.
+   Applied through a `display: contents` wrapper, so layout is untouched.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.render-app [data-slot="button"],
+.render-app [data-slot="input"],
+.render-app [data-slot="textarea"],
+.render-app [data-slot="select-trigger"],
+.render-app [data-slot="card"],
+.render-app [data-slot="badge"],
+.render-app [data-slot="checkbox"],
+.render-app [data-slot="popover-content"],
+.render-app [data-slot="dropdown-menu-content"],
+.render-app [data-slot="dialog-content"],
+.render-app [data-slot="sheet-content"] { border-radius: 2px; }
+.render-app [data-slot="card"] {
+  border-color: var(--color-gray-200, #e5e5e5);
+  box-shadow: none;
+  transition: border-color 0.2s ease, transform 0.25s var(--ease-render);
+}
+.render-app [data-slot="card"]:hover { border-color: var(--brand-primary); }
+.render-app [data-slot="input"]:focus-visible,
+.render-app [data-slot="textarea"]:focus-visible,
+.render-app [data-slot="select-trigger"]:focus-visible {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 22%, transparent);
+}
+.render-app [data-slot="button"][data-variant="default"]:not(:disabled) {
+  position: relative; overflow: hidden; isolation: isolate;
+  background-color: #0d0d0d; color: #fff;
+  border: 1px solid #0d0d0d; box-shadow: none; font-weight: 500;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.render-app [data-slot="button"][data-variant="default"]:not(:disabled)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--brand-primary);
+  transform-origin: right; scale: 0 1;
+  transition: scale 0.3s var(--ease-render-wipe);
+}
+.render-app [data-slot="button"][data-variant="default"]:not(:disabled):hover { border-color: var(--brand-primary); }
+.render-app [data-slot="button"][data-variant="default"]:not(:disabled):hover::before { transform-origin: left; scale: 1 1; }
+.dark .render-app [data-slot="button"][data-variant="default"]:not(:disabled) { background-color: #fafafa; color: #0d0d0d; border-color: #fafafa; }
+.dark .render-app [data-slot="button"][data-variant="default"]:not(:disabled):hover { color: #fff; }
+.render-app [data-slot="button"][data-variant="outline"] {
+  border-color: #0d0d0d; background: transparent; transition: background-color 0.2s ease, color 0.2s ease;
+}
+.render-app [data-slot="button"][data-variant="outline"]:hover { background: #0d0d0d; color: #fff; }
+.dark .render-app [data-slot="button"][data-variant="outline"] { border-color: #fafafa; }
+.dark .render-app [data-slot="button"][data-variant="outline"]:hover { background: #fafafa; color: #0d0d0d; }
+.render-app h1, .render-app h2 { letter-spacing: -0.03em; font-weight: 600; }
+.render-app main > *, .render-app [data-slot="card"] { animation: render-rise 0.6s var(--ease-render) both; }
+.render-app a { transition: color 0.15s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .render-app main > *, .render-app [data-slot="card"] { animation: none; }
+}
+
+/* dark edition of the auth/signup pages: render.com near-black canvas */
+.auth-dark { color-scheme: dark; background-color: #0d0d0d; color: #fafafa; }
+.auth-dark [data-slot="input"] { border-color: #3a3a3a; }
+.auth-dark [data-slot="button"][data-variant="default"]:not(:disabled),
+.auth-dark [data-slot="button"].bg-primary { background: #fafafa; color: #0d0d0d; border-color: #fafafa; }
+.auth-dark [data-slot="button"][data-variant="default"]:not(:disabled):hover,
+.auth-dark [data-slot="button"].bg-primary:hover { background: #fafafa; color: #fff; }
+.auth-dark [data-slot="button"][data-variant="outline"] { border-color: #fafafa; color: #fafafa; }
+
+/* ── signup / onboarding: livelier backdrop, glowing cards, animated stepper ── */
+.auth-onboarding { position: relative; isolation: isolate; overflow-x: clip; }
+.auth-onboarding::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(55% 45% at 12% 0%, color-mix(in srgb, var(--brand-primary) 26%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 95% 30%, rgb(255 127 163 / 0.16), transparent 70%),
+    radial-gradient(40% 40% at 70% 100%, rgb(143 139 255 / 0.2), transparent 70%),
+    url(/marketing/medical-pattern.svg);
+  background-size: auto, auto, auto, 460px;
+  opacity: 0.9;
+  animation: auth-float 18s ease-in-out infinite alternate;
+}
+.auth-onboarding::after {
+  content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 38vh; z-index: -1; pointer-events: none;
+  background: url(/marketing/hospital-skyline.svg) center bottom / cover no-repeat;
+  opacity: 0.12;
+  mask-image: linear-gradient(to top, #000, transparent);
+  -webkit-mask-image: linear-gradient(to top, #000, transparent);
+}
+@keyframes auth-float {
+  from { background-position: 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 40px 30px, -30px 20px, 20px -30px, 230px 115px; }
+}
+.auth-onboarding header, .auth-onboarding [class*="border-b"]:first-child {
+  backdrop-filter: blur(12px);
+}
+.auth-onboarding [data-slot="card"] {
+  background-color: color-mix(in srgb, var(--color-white, #fff) 82%, transparent);
+  backdrop-filter: blur(10px);
+  border-color: color-mix(in srgb, var(--brand-primary) 18%, #e5e5e5);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 20px 50px -28px color-mix(in srgb, var(--brand-primary) 55%, transparent);
+  transition: border-color 0.25s ease, box-shadow 0.3s ease, transform 0.3s var(--ease-render);
+}
+.auth-onboarding [data-slot="card"]:hover {
+  border-color: var(--brand-primary);
+  box-shadow: 0 24px 60px -26px color-mix(in srgb, var(--brand-primary) 70%, transparent);
+  transform: translateY(-2px);
+}
+.auth-onboarding.auth-dark [data-slot="card"] { background-color: rgb(18 18 18 / 0.72); border-color: rgb(255 255 255 / 0.1); }
+.auth-onboarding [data-slot="card-title"], .auth-onboarding h1, .auth-onboarding h2, .auth-onboarding h3 {
+  background-image: linear-gradient(90deg, currentColor 0%, currentColor 55%, var(--brand-primary) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; padding-bottom: 0.06em;
+}
+.auth-onboarding .rounded-full.bg-primary, .auth-onboarding .rounded-full[class*="bg-primary"] {
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-primary) 55%, transparent);
+  animation: auth-pulse 2.2s ease-out infinite;
+}
+@keyframes auth-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-primary) 55%, transparent); }
+  80%, 100% { box-shadow: 0 0 0 14px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-onboarding::before, .auth-onboarding .rounded-full.bg-primary { animation: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   "nd" pass — the reference UI (tiffin/NetDine) applied across .render-app:
+   flat 2px-corner cards on a 64px grid canvas with a soft violet glow, solid
+   brand buttons, 11px uppercase labels, Inter Tight display headings, 2px
+   underline on active tabs. Comes last so it wins over the passes above.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.render-app { --nd-line: color-mix(in srgb, #e3e3e3 55%, transparent); }
+.render-app.auth-dark { --nd-line: rgb(255 255 255 / 0.07); }
+/* canvas: fading grid + glow (replaces the earlier aurora/photo backdrop) */
+.auth-onboarding::before {
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--brand-primary) 9%, transparent), transparent) 50% -48px / 900px 500px no-repeat,
+    linear-gradient(to right, var(--nd-line) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(to bottom, var(--nd-line) 1px, transparent 1px) 0 0 / 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  opacity: 1; animation: none;
+}
+.auth-onboarding::after { display: none; }
+/* header: sticky, blurred, hairline */
+.render-app header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px); }
+.auth-onboarding header, .auth-onboarding > div > header { background-color: color-mix(in srgb, #fff 85%, transparent); border-bottom: 1px solid #e3e3e3; }
+.auth-dark.auth-onboarding header { background-color: rgb(13 13 13 / 0.85); border-bottom-color: #272727; }
+/* cards: flat, hairline, no lift or glass */
+.auth-onboarding [data-slot="card"],
+.auth-onboarding [data-slot="card"]:hover {
+  background-color: #fff; backdrop-filter: none; transform: none;
+  border: 1px solid #e3e3e3; box-shadow: none; animation: none;
+}
+.auth-onboarding [data-slot="card"]:hover { border-color: #c7c7c7; }
+.auth-onboarding.auth-dark [data-slot="card"] { background-color: #0d0d0d; border-color: #272727; }
+.auth-onboarding.auth-dark [data-slot="card"]:hover { border-color: #3a3a3a; }
+.auth-onboarding [data-slot="card-title"], .auth-onboarding h1, .auth-onboarding h2, .auth-onboarding h3 {
+  background-image: none; -webkit-text-fill-color: currentColor; padding-bottom: 0;
+}
+.auth-onboarding .rounded-full.bg-primary, .auth-onboarding .rounded-full[class*="bg-primary"] { animation: none; box-shadow: none; }
+/* labels: 11px uppercase */
+.render-app [data-slot="label"], .render-app label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  font-weight: 500; color: #6b6b6b;
+}
+.auth-dark [data-slot="label"], .auth-dark label { color: #8f8f8f; }
+/* inputs: h-10, sharp, violet focus */
+.render-app [data-slot="input"], .render-app [data-slot="select-trigger"] {
+  height: 40px; border-radius: 2px; border-color: #c7c7c7; font-size: 14px;
+}
+.auth-dark [data-slot="input"], .auth-dark [data-slot="select-trigger"] { background: #0d0d0d; border-color: #3a3a3a; }
+.render-app [data-slot="input"]:focus-visible, .render-app [data-slot="select-trigger"]:focus-visible {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-primary) 20%, transparent);
+}
+/* primary button: solid brand, no wipe */
+.render-app [data-slot="button"][data-variant="default"]:not(:disabled),
+.render-app [data-slot="button"].bg-primary,
+.auth-dark [data-slot="button"][data-variant="default"]:not(:disabled),
+.auth-dark [data-slot="button"].bg-primary {
+  background: var(--brand-primary); color: #fff; border: 1px solid var(--brand-primary);
+  height: 40px; border-radius: 2px; box-shadow: none; font-size: 14px; font-weight: 500;
+}
+.render-app [data-slot="button"][data-variant="default"]:not(:disabled)::before,
+.render-app [data-slot="button"].bg-primary::before { display: none; }
+.render-app [data-slot="button"][data-variant="default"]:not(:disabled):hover,
+.render-app [data-slot="button"].bg-primary:hover,
+.auth-dark [data-slot="button"][data-variant="default"]:not(:disabled):hover,
+.auth-dark [data-slot="button"].bg-primary:hover {
+  background: color-mix(in srgb, var(--brand-primary) 88%, #000); border-color: transparent; color: #fff;
+}
+/* outline button: hairline, nav-style left-to-right wipe */
+.render-app [data-slot="button"][data-variant="outline"] {
+  height: 40px; border: 1px solid #c7c7c7; color: inherit; background: transparent;
+  background-image: linear-gradient(#f0f0f0, #f0f0f0); background-repeat: no-repeat;
+  background-position: 100% 0; background-size: 0 100%;
+  transition: background-size 0.3s var(--ease-render-wipe), color 0.15s ease;
+}
+.render-app [data-slot="button"][data-variant="outline"]:hover { background-color: transparent; color: inherit; background-position: 0 0; background-size: 100% 100%; }
+.auth-dark [data-slot="button"][data-variant="outline"] { border-color: #3a3a3a; color: #fafafa; background-image: linear-gradient(#1a1a1a, #1a1a1a); }
+.auth-dark [data-slot="button"][data-variant="outline"]:hover { color: #fafafa; }
+/* tabs: 2px underline that scales in */
+.render-app [data-slot="tabs-list"] { background: transparent; border-bottom: 1px solid #e3e3e3; border-radius: 0; padding: 0; height: auto; }
+.render-app [data-slot="tabs-trigger"] { border-radius: 0; background: transparent !important; box-shadow: none !important; position: relative; padding-bottom: 12px; }
+.render-app [data-slot="tabs-trigger"]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--brand-primary); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s var(--ease-render);
+}
+.render-app [data-slot="tabs-trigger"][data-state="active"]::after { transform: scaleX(1); }
+/* stagger like the reference */
+.render-app form > * { animation: render-rise 0.6s var(--ease-render) backwards; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Reference-UI pass (the tiffin frontend's theme, ported): headings medium and
+   tight, small uppercase labels in the mono face, near-black primary buttons
+   (inverted in dark) with the brand-colour wipe, hairline cards with a pointer
+   spotlight, sweeping table rows, popping grid items. Last, so it wins.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.render-app {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-wipe: cubic-bezier(0.8, 0.01, 0.11, 0.98);
+}
+.render-app h1, .render-app h2, .render-app h3 { font-weight: 500; letter-spacing: -0.03em; }
+.render-app .uppercase, .render-app [data-slot="label"], .render-app label {
+  font-family: var(--font-mono-label), ui-monospace, monospace;
+  letter-spacing: 0.04em; font-weight: 500;
+}
+.render-app ::selection { background: #e7dbff; color: #1c0037; }
+.render-app.dark ::selection, .dark .render-app ::selection { background: var(--brand-primary); color: #fff; }
+
+/* primary button: near-black, brand wipe from the left on hover (inverted in dark) */
+.render-app [data-slot="button"][data-variant="default"]:not(:disabled),
+.render-app [data-slot="button"].bg-primary,
+.auth-dark [data-slot="button"][data-variant="default"]:not(:disabled),
+.auth-dark [data-slot="button"].bg-primary {
+  background-color: #0d0d0d;
+  background-image: linear-gradient(var(--brand-primary), var(--brand-primary));
+  background-repeat: no-repeat; background-position: 0 0; background-size: 0% 100%;
+  color: #fff; border: 1px solid transparent; border-radius: 2px;
+  box-shadow: none; font-weight: 500;
+  transition: background-size 300ms var(--ease-wipe), color 150ms, transform 150ms;
+}
+.render-app [data-slot="button"][data-variant="default"]:not(:disabled):hover,
+.render-app [data-slot="button"].bg-primary:hover:not(:disabled),
+.auth-dark [data-slot="button"][data-variant="default"]:not(:disabled):hover,
+.auth-dark [data-slot="button"].bg-primary:hover:not(:disabled) {
+  background-color: #0d0d0d; background-size: 100% 100%; color: #fff; border-color: transparent;
+}
+.render-app [data-slot="button"][data-variant="default"]:not(:disabled):active { transform: scale(0.96); }
+.dark .render-app [data-slot="button"][data-variant="default"]:not(:disabled),
+.dark.render-app [data-slot="button"][data-variant="default"]:not(:disabled),
+.auth-dark [data-slot="button"][data-variant="default"]:not(:disabled),
+.auth-dark [data-slot="button"].bg-primary {
+  background-color: #fafafa; color: #0d0d0d;
+  background-image: linear-gradient(var(--brand-primary), var(--brand-primary));
+  background-repeat: no-repeat; background-position: 0 0; background-size: 0% 100%;
+}
+.dark .render-app [data-slot="button"][data-variant="default"]:not(:disabled):hover,
+.auth-dark [data-slot="button"][data-variant="default"]:not(:disabled):hover,
+.auth-dark [data-slot="button"].bg-primary:hover:not(:disabled) { background-color: #fafafa; color: #fff; background-size: 100% 100%; }
+
+/* sliding highlight on ghost / link buttons, like the nav links */
+.render-app [data-slot="button"][data-variant="ghost"] {
+  background-image: linear-gradient(#f0f0f0, #f0f0f0); background-repeat: no-repeat;
+  background-position: 100% 0; background-size: 0% 100%;
+  transition: background-size 300ms var(--ease-wipe), color 150ms;
+}
+.render-app [data-slot="button"][data-variant="ghost"]:hover { background-position: 0 0; background-size: 100% 100%; background-color: transparent; }
+.dark .render-app [data-slot="button"][data-variant="ghost"] { background-image: linear-gradient(#1a1a1a, #1a1a1a); }
+
+/* cards: hairline that firms up, glow follows the pointer (set by MotionEffects) */
+.render-app [class*="border"][class*="rounded"] { transition: border-color 150ms, background-color 150ms; }
+.rd-spot-on {
+  background-image: radial-gradient(260px circle at var(--mx) var(--my), color-mix(in srgb, var(--brand-primary) 10%, transparent), transparent 70%) !important;
+  border-color: #c7c7c7 !important;
+}
+.dark .rd-spot-on { border-color: #3a3a3a !important; }
+
+/* motion: page content rises, tables sweep in, grid items pop in turn */
+@media (prefers-reduced-motion: no-preference) {
+  .render-app main > * > * { animation: render-rise 0.8s var(--ease-out-expo) backwards; }
+  .render-app main > * > *:nth-child(2) { animation-delay: 90ms; }
+  .render-app main > * > *:nth-child(3) { animation-delay: 180ms; }
+  .render-app main > * > *:nth-child(4) { animation-delay: 270ms; }
+  .render-app main > * > *:nth-child(n+5) { animation-delay: 360ms; }
+  .render-app main .grid > * { animation: rd-card 0.7s var(--ease-out-expo) backwards; }
+  .render-app main .grid > *:nth-child(2) { animation-delay: 70ms; }
+  .render-app main .grid > *:nth-child(3) { animation-delay: 140ms; }
+  .render-app main .grid > *:nth-child(4) { animation-delay: 210ms; }
+  .render-app main .grid > *:nth-child(n+5) { animation-delay: 280ms; }
+  .render-app tbody tr { animation: rd-row 0.5s var(--ease-out-expo) backwards; }
+  .render-app tbody tr:nth-child(2) { animation-delay: 40ms; }
+  .render-app tbody tr:nth-child(3) { animation-delay: 80ms; }
+  .render-app tbody tr:nth-child(4) { animation-delay: 120ms; }
+  .render-app tbody tr:nth-child(n+5) { animation-delay: 160ms; }
+}
+@keyframes rd-card { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes rd-row { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(199 199 199 / 0.8); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand-primary); }
+
+/* dark marketing: white-to-transparent scrims (role cards etc.) must go dark, not grey */
+.rt-dark .render-theme [class*="from-white"] { --tw-gradient-from: #0d0d0d !important; }
+.rt-dark .render-theme [class*="via-white"] { --tw-gradient-via: rgb(13 13 13 / 0.75) !important; }
+.rt-dark .render-theme [class*="to-white"] { --tw-gradient-to: #0d0d0d !important; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Reference-UI design tokens, so classes from the tiffin frontend (stone-*,
+   gold-*, ink-*) can be used verbatim. Light values on :root, dark values
+   under the app's `.dark` and the marketing site's `.rt-dark`.
+   `gold` is the accent scale, derived from the tenant's --brand-primary.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --c-ink-700: 240 240 240; --c-ink-800: 250 250 250; --c-ink-850: 255 255 255; --c-ink-900: 255 255 255; --c-ink-950: 13 13 13;
+  --c-stone-50: 250 250 250; --c-stone-100: 240 240 240; --c-stone-200: 227 227 227; --c-stone-300: 199 199 199;
+  --c-stone-400: 143 143 143; --c-stone-500: 107 107 107; --c-stone-600: 77 77 77; --c-stone-700: 39 39 39;
+  --c-stone-800: 20 20 20; --c-stone-900: 13 13 13; --c-stone-950: 0 0 0;
+  --gold-50: color-mix(in srgb, var(--brand-primary) 8%, #fff);
+  --gold-100: color-mix(in srgb, var(--brand-primary) 16%, #fff);
+  --gold-200: color-mix(in srgb, var(--brand-primary) 32%, #fff);
+  --gold-300: color-mix(in srgb, var(--brand-primary) 52%, #fff);
+  --gold-400: color-mix(in srgb, var(--brand-primary) 76%, #fff);
+  --gold-500: var(--brand-primary);
+  --gold-600: color-mix(in srgb, var(--brand-primary) 90%, #000);
+  --gold-700: color-mix(in srgb, var(--brand-primary) 70%, #000);
+  --gold-800: color-mix(in srgb, var(--brand-primary) 52%, #000);
+  --gold-900: color-mix(in srgb, var(--brand-primary) 32%, #000);
+  --gold-950: color-mix(in srgb, var(--brand-primary) 20%, #000);
+}
+.dark, .rt-dark .render-theme, [data-theme="dark"] {
+  --c-ink-700: 39 39 39; --c-ink-800: 26 26 26; --c-ink-850: 20 20 20; --c-ink-900: 13 13 13; --c-ink-950: 0 0 0;
+  --c-stone-50: 20 20 20; --c-stone-100: 26 26 26; --c-stone-200: 39 39 39; --c-stone-300: 58 58 58;
+  --c-stone-400: 107 107 107; --c-stone-500: 143 143 143; --c-stone-600: 179 179 179; --c-stone-700: 199 199 199;
+  --c-stone-800: 227 227 227; --c-stone-900: 240 240 240; --c-stone-950: 255 255 255;
+  --gold-50: color-mix(in srgb, var(--brand-primary) 18%, #000);
+  --gold-100: color-mix(in srgb, var(--brand-primary) 28%, #000);
+  --gold-200: color-mix(in srgb, var(--brand-primary) 50%, #000);
+  --gold-600: color-mix(in srgb, var(--brand-primary) 76%, #fff);
+  --gold-700: color-mix(in srgb, var(--brand-primary) 52%, #fff);
+  --gold-800: color-mix(in srgb, var(--brand-primary) 32%, #fff);
+  --gold-900: color-mix(in srgb, var(--brand-primary) 16%, #fff);
+  --gold-950: color-mix(in srgb, var(--brand-primary) 8%, #fff);
+}
+@theme inline {
+  --color-ink-700: rgb(var(--c-ink-700)); --color-ink-800: rgb(var(--c-ink-800)); --color-ink-850: rgb(var(--c-ink-850));
+  --color-ink-900: rgb(var(--c-ink-900)); --color-ink-950: rgb(var(--c-ink-950));
+  --color-stone-50: rgb(var(--c-stone-50)); --color-stone-100: rgb(var(--c-stone-100)); --color-stone-200: rgb(var(--c-stone-200));
+  --color-stone-300: rgb(var(--c-stone-300)); --color-stone-400: rgb(var(--c-stone-400)); --color-stone-500: rgb(var(--c-stone-500));
+  --color-stone-600: rgb(var(--c-stone-600)); --color-stone-700: rgb(var(--c-stone-700)); --color-stone-800: rgb(var(--c-stone-800));
+  --color-stone-900: rgb(var(--c-stone-900)); --color-stone-950: rgb(var(--c-stone-950));
+  --color-gold-50: var(--gold-50); --color-gold-100: var(--gold-100); --color-gold-200: var(--gold-200);
+  --color-gold-300: var(--gold-300); --color-gold-400: var(--gold-400); --color-gold-500: var(--gold-500);
+  --color-gold-600: var(--gold-600); --color-gold-700: var(--gold-700); --color-gold-800: var(--gold-800);
+  --color-gold-900: var(--gold-900); --color-gold-950: var(--gold-950);
+  --font-mono: var(--font-mono-label), ui-monospace, SFMono-Regular, monospace;
+}
+.font-display { font-family: var(--font-display), var(--app-font-family, system-ui), sans-serif; letter-spacing: -0.03em; }
+.rd-slide {
+  background-image: linear-gradient(rgb(var(--c-stone-100)), rgb(var(--c-stone-100)));
+  background-repeat: no-repeat; background-position: 100% 0; background-size: 0% 100%;
+  transition: background-size 300ms var(--ease-wipe, cubic-bezier(0.8, 0.01, 0.11, 0.98)), color 150ms;
+}
+.rd-slide:hover { background-position: 0 0; background-size: 100% 100%; }
+.rd-kenburns { animation: auth-kenburns 2.4s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.rd-stagger > * { animation: render-rise 0.6s var(--ease-render) backwards; }
+.rd-stagger > *:nth-child(2) { animation-delay: 140ms; } .rd-stagger > *:nth-child(3) { animation-delay: 200ms; }
+.rd-stagger > *:nth-child(4) { animation-delay: 260ms; } .rd-stagger > *:nth-child(n+5) { animation-delay: 320ms; }

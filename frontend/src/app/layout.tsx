@@ -132,8 +132,17 @@ export default async function RootLayout({
   );
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Saved colour mode for the render-style public/auth pages, set before
+            first paint. Lives here (not in a nested layout) because React warns
+            about <script> rendered inside components. Only affects `.render-theme`. */}
+        <script
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var m=localStorage.getItem("rt-theme");var d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("rt-dark",d)}catch(e){}})()`,
+          }}
+        />
         <style
           id="branding-styles"
           dangerouslySetInnerHTML={{

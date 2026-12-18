@@ -4,6 +4,8 @@ import './globals.css';
 import { appearanceFontClass } from '@/lib/appearanceFonts';
 import { COUNTER_DESCRIPTOR, fetchBrandIdentityForHost } from '@/lib/brandIdentity';
 import { ThemeProvider } from '@/lib/themeContext';
+import AppBackdrop from '@/components/AppBackdrop';
+import MotionEffects from '@/components/MotionEffects';
 
 /**
  * The browser tab, named by the clinic rather than by whoever typed this file.
@@ -36,7 +38,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`light ${appearanceFontClass}`}>
       <body className="bg-background text-foreground min-h-screen">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <AppBackdrop />
+          <MotionEffects />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
