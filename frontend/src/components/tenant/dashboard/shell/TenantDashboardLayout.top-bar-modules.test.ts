@@ -42,11 +42,14 @@ describe("modules are in the top bar", () => {
     );
   });
 
-  test("the header draws every permitted module by name", () => {
+  test("the desktop sidebar draws every permitted module (top-bar tabs hidden on lg+)", () => {
+    // The sidebar replaced the top-bar module tabs on desktop.
+    assert.doesNotMatch(header, /<TopBarModuleNav/);
     assert.match(
-      header,
-      /<TopBarModuleNav\s+modules=\{visibleModules\}\s+activeModuleId=\{isStandalonePage \? null : displayActiveModule\.id\}\s+onSelect=\{handleModuleChange\}/,
+      source,
+      /<TenantDesktopSidebar\s+modules=\{visibleModules\}\s+activeModuleId=\{isStandalonePage \? null : displayActiveModule\.id\}/,
     );
+    assert.match(source, /onSelectModule=\{handleModuleChange\}/);
     assert.ok(navSource.includes('aria-label="Modules"'), "module nav landmark");
     assert.match(navSource, /onClick=\{\(\) => onSelect\(module\)\}/);
     assert.match(navSource, /aria-current=\{isModuleActive \? "page" : undefined\}/);
@@ -77,18 +80,33 @@ describe("modules are in the top bar", () => {
   });
 });
 
-describe("the left rail is gone on desktop", () => {
-  test("no desktop sidebar, and no button to hide one", () => {
-    assert.ok(!source.includes("{/* Desktop Sidebar"));
-    assert.doesNotMatch(source, /inert=\{isNavRailHidden\}/);
-    assert.doesNotMatch(source, /toggleNavRail/);
-    assert.doesNotMatch(source, /"Hide sidebar"/);
+describe("the desktop sidebar (intentional, requested by the user)", () => {
+  const sidebarSource = fs.readFileSync(
+    path.join(import.meta.dirname, "TenantDesktopSidebar.tsx"),
+    "utf8",
+  );
+
+  test("a desktop sidebar is drawn, collapsible and remembered", () => {
+    assert.ok(source.includes("{/* Desktop Sidebar */}"));
+    assert.match(source, /sidebarExpanded/);
+    assert.match(source, /localStorage\.setItem\(SIDEBAR_EXPANDED_KEY/);
+    assert.match(source, /useState\(true\)/);
+    assert.match(sidebarSource, /hidden lg:flex/);
+    assert.match(sidebarSource, /w-60/);
+    assert.match(sidebarSource, /w-16/);
   });
 
-  test("the docked layout and its toggle are gone with it", () => {
+  test("the sidebar lists modules and the open module's tabs", () => {
+    assert.match(sidebarSource, /aria-current=\{isTabActive \? "page" : undefined\}/);
+    assert.match(sidebarSource, /onSelectTab\(module, tab\)/);
+    assert.match(sidebarSource, /onSelectModule\(module\)/);
+    assert.match(source, /submenus=\{topBarSubmenus\}/);
+  });
+
+  test("the old docked layout toggle stays gone", () => {
     assert.doesNotMatch(source, /toggleLayoutMode/);
     assert.doesNotMatch(source, /isDocked/);
-    assert.doesNotMatch(source, /sidebarExpanded/);
+    assert.doesNotMatch(source, /toggleNavRail/);
   });
 });
 
@@ -119,13 +137,13 @@ describe("module tabs open from the top bar on hover", () => {
     assert.doesNotMatch(navSource, /fitTopBarTabs|otherModules/);
   });
 
-  test("the header hands every module's tabs to the bar", () => {
-    assert.match(header, /submenus=\{topBarSubmenus\}/);
+  test("the layout hands every module's tabs to the sidebar", () => {
+    assert.match(source, /submenus=\{topBarSubmenus\}/);
     assert.match(
-      header,
+      source,
       /activeTabId=\{isStandalonePage \? null : displayActiveTab\.id\}/,
     );
-    assert.match(header, /onSelectTab=\{handleModuleTabSelect\}/);
+    assert.match(source, /onSelectTab=\{handleModuleTabSelect\}/);
     assert.match(source, /visibleModules\.map\(\(module\) => \{\s*const tabs = submenuTabsOf\(module\);/);
   });
 

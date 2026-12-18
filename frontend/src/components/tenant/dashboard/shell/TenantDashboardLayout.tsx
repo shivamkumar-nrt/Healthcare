@@ -8,6 +8,7 @@ import {
   LogOut,
   User,
   Menu,
+  PanelLeft,
   X,
   Settings,
   Bookmark,
@@ -50,7 +51,7 @@ import { BookmarkSidebar } from "@/components/tenant/dashboard/shell/BookmarkSid
 import { PatientQuickSidebar } from "@/components/tenant/dashboard/shell/PatientQuickSidebar";
 import { TenantSetupGuideFloatingWidget } from "@/components/tenant/dashboard/shell/TenantSetupGuideFloatingWidget";
 import { TenantLiveChat } from "@/components/tenant/dashboard/shell/TenantLiveChat";
-import { TopBarModuleNav } from "@/components/tenant/dashboard/shell/TopBarModuleNav";
+import { TenantDesktopSidebar } from "@/components/tenant/dashboard/shell/TenantDesktopSidebar";
 import { useMyHiddenMenus } from "@/hooks/use-my-hidden-menus";
 import { visibleMenuModules, visibleMenuTabs } from "@/lib/menu-visibility";
 import {
@@ -113,6 +114,8 @@ interface ClinicLocation {
 }
 
 const LIVE_CHAT_OPEN_KEY = "klinivate.liveChat.open";
+const SIDEBAR_EXPANDED_KEY = "klinivate.tenantSidebar.expanded";
+const SIDEBAR_OPEN_KEY = "klinivate.tenantSidebar.open";
 
 const EMPTY_BRANCH_LOCATION: ClinicLocation = {
   id: "",
@@ -329,6 +332,60 @@ export function TenantDashboardLayout({
   // Whatever the clinic uploaded in Settings › General, product mark if none.
   const { logoUrl: logoImage, appName: brandName } = useBranding();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  // Desktop sidebar: expanded (240px) or collapsed to an icon rail (64px).
+  // Default expanded; the choice is remembered. Read in an effect so the
+  // server and client first render agree.
+  const [sidebarExpanded, setSidebarExpanded] = useState(true);
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(SIDEBAR_EXPANDED_KEY) === "0") {
+        setSidebarExpanded(false);
+      }
+    } catch {
+      // Storage blocked: stay expanded.
+    }
+  }, []);
+  // Open/close: fully hides the sidebar (header button or Ctrl/Cmd+B).
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(SIDEBAR_OPEN_KEY) === "0") setSidebarOpen(false);
+    } catch {
+      // Storage blocked: stay open.
+    }
+  }, []);
+  const toggleSidebarOpen = useCallback(() => {
+    setSidebarOpen((current) => {
+      const next = !current;
+      try {
+        localStorage.setItem(SIDEBAR_OPEN_KEY, next ? "1" : "0");
+      } catch {
+        // Not remembered; still toggles.
+      }
+      return next;
+    });
+  }, []);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") {
+        e.preventDefault();
+        toggleSidebarOpen();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [toggleSidebarOpen]);
+  const toggleSidebar = () => {
+    setSidebarExpanded((current) => {
+      const next = !current;
+      try {
+        localStorage.setItem(SIDEBAR_EXPANDED_KEY, next ? "1" : "0");
+      } catch {
+        // Not remembered; still toggles.
+      }
+      return next;
+    });
+  };
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
   const [isBookmarkOpen, setIsBookmarkOpen] = useState(false);
@@ -1228,6 +1285,18 @@ export function TenantDashboardLayout({
             className="hidden lg:block w-8 h-8 object-contain"
           />
         </div>
+        {/* Desktop: open / close sidebar (Ctrl+B) */}
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={toggleSidebarOpen}
+          aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+          aria-pressed={sidebarOpen}
+          title={`${sidebarOpen ? "Close" : "Open"} sidebar (Ctrl+B)`}
+          className="hidden lg:inline-flex ml-2 text-stone-500 hover:text-stone-900 hover:bg-stone-100 h-8 w-8"
+        >
+          <PanelLeft className="w-4 h-4" />
+        </Button>
 
         {/* Brand Name & Active Module Name with Dropdown */}
         <div className="ml-3 mr-3 flex items-center gap-0">
@@ -1364,22 +1433,9 @@ export function TenantDashboardLayout({
           </DropdownMenu>
         </div>
 
-        {/* Spacer for mobile - pushes icons to right */}
-        <div className="flex-1 lg:hidden"></div>
-
-        {/* Modules — by name, in the same order and under the same
-            permission and plan rules the left rail used. Always one line:
-            full names, then short names, then a "More" menu as the width
-            shrinks. Hovering a module shows its tabs. Phones keep the
-            drawer instead. */}
-        <TopBarModuleNav
-          modules={visibleModules}
-          activeModuleId={isStandalonePage ? null : displayActiveModule.id}
-          onSelect={handleModuleChange}
-          submenus={topBarSubmenus}
-          activeTabId={isStandalonePage ? null : displayActiveTab.id}
-          onSelectTab={handleModuleTabSelect}
-        />
+        {/* Spacer - pushes icons to the right. Modules live in the sidebar
+            on desktop and in the drawer on phones. */}
+        <div className="flex-1"></div>
 
         {/* Icons */}
         <div className="flex items-center gap-0.5 ml-2 mr-3">
@@ -1715,7 +1771,21 @@ export function TenantDashboardLayout({
           </nav>
         </aside>
 
-        {/* Content wrapper — the page; module tabs live in the top bar */}
+        {/* Desktop Sidebar */}
+        {sidebarOpen && (
+        <TenantDesktopSidebar
+          modules={visibleModules}
+          activeModuleId={isStandalonePage ? null : displayActiveModule.id}
+          activeTabId={isStandalonePage ? null : displayActiveTab.id}
+          submenus={topBarSubmenus}
+          expanded={sidebarExpanded}
+          onToggle={toggleSidebar}
+          onSelectModule={handleModuleChange}
+          onSelectTab={handleModuleTabSelect}
+        />
+        )}
+
+        {/* Content wrapper — the page; modules and their tabs live in the sidebar */}
         <div className="flex-1 flex flex-col overflow-hidden">
           {/* Main Content Area - Scrollable */}
           <main className="flex-1 overflow-y-auto overflow-x-hidden bg-white dark:bg-black">
