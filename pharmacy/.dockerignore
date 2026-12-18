@@ -1,0 +1,18 @@
+node_modules
+.next
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files hold per-deployment values; the image takes build args instead.
+.env*
+
+# Tests run outside the image (`npm test`). The appearance parity test imports
+# ../frontend, which is not in this build context, so shipping tests would also
+# fail the type check `next build` runs.
+**/*.test.ts
+**/*.test.tsx
+scripts
+
+Dockerfile
+.dockerignore
+README.md

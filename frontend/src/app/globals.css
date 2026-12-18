@@ -1,0 +1,1673 @@
+@import "tailwindcss" source("../");
+@import "tw-animate-css";
+@import "prismjs/themes/prism-tomorrow.css";
+@import "highlight.js/styles/atom-one-dark.css";
+
+@custom-variant dark (&:is(.dark *));
+/* @plugin "@tailwindcss/typography"; */
+
+:root {
+  --font-size: 17.3px;
+  --background: #ffffff;
+  --foreground: #0d0d0d;
+  --card: #ffffff;
+  --card-foreground: #0d0d0d;
+  --popover: #ffffff;
+  --popover-foreground: #0d0d0d;
+  --secondary: #f0f0f0;
+  --secondary-foreground: #0d0d0d;
+  --muted: #f0f0f0;
+  --muted-foreground: #6b6b6b;
+  --accent: #f0f0f0;
+  --accent-foreground: #0d0d0d;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: #e3e3e3;
+  --input: #c7c7c7;
+  --input-background: #ffffff;
+  --switch-background: #c7c7c7;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #8f8f8f;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  /* Render-style: near-square corners (2–4px) */
+  --radius: 0.25rem;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #0d0d0d;
+  --sidebar-primary: #0d0d0d;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #f0f0f0;
+  --sidebar-accent-foreground: #0d0d0d;
+  --sidebar-border: #e3e3e3;
+  --sidebar-ring: #8f8f8f;
+
+  /* ── Brand palette ──
+     All three come from Settings › Branding: the server injects them as
+     `--brand-*` in the document head and ThemeContext rewrites them live when
+     the tenant saves. The literals here are only the pre-tenant fallback, and
+     match the approved `patient-journey-compact.html` mockup. Nothing below
+     should restate a brand hex — derive from these instead, so a tenant that
+     picks its own colours repaints every screen. */
+  --brand-primary: #6c35f5;
+  --brand-primary-hover: #581ccb;
+  --brand-secondary: #4d4d4d;
+  --brand-secondary-hover: #272727;
+  --brand-accent: #f59e0b;
+
+  /* Map primary to brand-primary */
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+
+  /* Reception booking accents — mapped onto the app's brand palette so the
+     screen uses the existing application colours and follows tenant branding.
+     consult = brand primary, procedure = the darker brand shade. */
+  --consult: var(--primary);
+  --consult-foreground: var(--primary-foreground);
+  --consult-soft: color-mix(in srgb, var(--primary) 10%, transparent);
+  --procedure: var(--brand-primary-hover);
+  --procedure-foreground: #ffffff;
+  --procedure-soft: color-mix(in srgb, var(--brand-primary-hover) 10%, transparent);
+  /* Gold accents ride on the configurable accent colour. */
+  --gold: var(--brand-accent);
+  --gold-foreground: color-mix(in srgb, var(--brand-accent) 25%, #000000);
+  --gold-soft: color-mix(in srgb, var(--brand-accent) 14%, #ffffff);
+  --chip-conflict: color-mix(in srgb, var(--brand-accent) 80%, #000000);
+  --chip-conflict-foreground: #ffffff;
+  --reception-canvas: var(--background);
+
+  /* ── Patient Journey palette ──
+     Every value is mixed from the three brand colours, so choosing a different
+     palette in Settings › Branding restyles the whole record. Only the semantic
+     status colours (good / bad) stay fixed — those carry meaning, not brand. */
+  --journey-canvas: color-mix(in srgb, var(--brand-accent) 7%, #ffffff);
+  --journey-canvas-deep: color-mix(in srgb, var(--brand-accent) 15%, #ffffff);
+  --journey-plum: var(--brand-primary);
+  --journey-plum-dark: var(--brand-primary-hover);
+  --journey-plum-tint: color-mix(in srgb, var(--brand-primary) 12%, #ffffff);
+  --journey-slate: var(--brand-secondary);
+  --journey-slate-dark: var(--brand-secondary-hover);
+  --journey-slate-tint: color-mix(in srgb, var(--brand-secondary) 12%, #ffffff);
+  --journey-ink: #2b2733;
+  --journey-ink-soft: #6b6575;
+  --journey-line: color-mix(in srgb, var(--brand-accent) 18%, #e2ddd6);
+  --journey-green: #3e8e5f;
+  --journey-green-tint: #e8f4ed;
+  --journey-red: #b8494f;
+  --journey-red-tint: #fbeaea;
+  --journey-radius: 14px;
+
+  /* ── Appearance: typography ──
+     Written by Settings › Administration › Appearance. The server injects the
+     tenant's values into the document head and AppearanceContext rewrites them
+     live on save, exactly as the brand palette above is handled.
+
+     `--font-size` is the whole scaling lever: every Tailwind size token is
+     rem-based, so this one number moves type, spacing and radii together.
+
+     It is 17.3 rather than the browser's 16 on purpose. `text-xs` is 0.75rem
+     and is by a distance the most-used size in the product; at 17.3 it lands on
+     13px, which is what the whole application is meant to read at. The other
+     literals here are still the values that rendered before the setting
+     existed. Keep this in step with `APPEARANCE_BASE_FONT_SIZE_DEFAULT` on both
+     sides of the wire — the server only writes this variable when a clinic's
+     stored size differs from that constant, so a mismatch would silently pin
+     every tenant to the old number. */
+  --app-font-family: var(--font-app-geist), var(--font-app-inter), ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-label: var(--font-app-geist-mono), ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas,
+    monospace;
+  --font-weight-semibold: 600;
+  /* 1 comfortable, <1 compact. Read by the table primitive, which is what every
+     list screen in the product is built on and the only place the difference is
+     worth having: a receptionist scanning ninety appointments fits a third more
+     rows on the screen without the text getting smaller. The literals are the
+     `h-10` and `p-2` those elements carried before, so comfortable is exactly
+     what the tables render today. */
+  --density-scale: 1;
+  --density-row-height: 2.5rem;
+  --density-cell-padding: 0.5rem;
+
+  /* ── Appearance: calendar colours ──
+     One variable per thing the calendar colours by, chosen in Settings ›
+     Appearance and defaulted here.
+
+     The defaults are the product's own deep palette — the eleven colours in
+     `SERVICE_COLOR_PALETTE`, picked to stay tellable apart on a busy day view
+     and legible under white text — rather than the Tailwind brights these used
+     to name. This application speaks in deep colour everywhere else: the brand
+     is plum, slate and gold, the patient record is built from those, and a
+     service has always drawn from that palette. The calendar was the surface
+     still answering in primaries, so a booking card sat beside a service chip
+     in two different visual languages.
+
+     Hue assignments are unchanged, so a colour still means what it always did:
+     red for surgery and cancellation, amber for procedures and waiting, green
+     for a consultation under way. Only the depth moved. The one exception is
+     the follow-up badge, which shared violet with the Confirmed status and
+     could appear on the same card in the same colour meaning something else;
+     it takes the muted purple instead.
+
+     OPD stays a variable reference on purpose — it follows the brand colour set
+     in Settings › General, and freezing a hex here would cut that link.
+
+     `-fg` and `-line` are mixed from the base rather than hand-picked, which is
+     what the injected override block already did for a clinic's own colour. One
+     rule now serves both, so a chosen colour and a default are built the same
+     way and the override only has to set the base. */
+  --cal-category-opd: var(--brand-primary);
+  --cal-category-surgery: #a23b3b;
+  --cal-category-teleconsultation: #946a9c;
+  --cal-category-procedure: #b0673f;
+
+  --cal-badge-fg-mix: 82%;
+  --cal-badge-fg-into: #000000;
+  --cal-badge-line-mix: 34%;
+  --cal-badge-line-into: #ffffff;
+
+  --cal-status-scheduled: #4e5d82;
+  --cal-status-scheduled-fg: color-mix(
+    in oklab,
+    var(--cal-status-scheduled) var(--cal-badge-fg-mix),
+    var(--cal-badge-fg-into)
+  );
+  --cal-status-scheduled-line: color-mix(
+    in oklab,
+    var(--cal-status-scheduled) var(--cal-badge-line-mix),
+    var(--cal-badge-line-into)
+  );
+  --cal-status-confirmed: #8a4e84;
+  --cal-status-confirmed-fg: color-mix(
+    in oklab,
+    var(--cal-status-confirmed) var(--cal-badge-fg-mix),
+    var(--cal-badge-fg-into)
+  );
+  --cal-status-confirmed-line: color-mix(
+    in oklab,
+    var(--cal-status-confirmed) var(--cal-badge-line-mix),
+    var(--cal-badge-line-into)
+  );
+  --cal-status-waiting: #b0673f;
+  --cal-status-waiting-fg: color-mix(
+    in oklab,
+    var(--cal-status-waiting) var(--cal-badge-fg-mix),
+    var(--cal-badge-fg-into)
+  );
+  --cal-status-waiting-line: color-mix(
+    in oklab,
+    var(--cal-status-waiting) var(--cal-badge-line-mix),
+    var(--cal-badge-line-into)
+  );
+  --cal-status-engaged: #3e8e7e;
+  --cal-status-engaged-fg: color-mix(
+    in oklab,
+    var(--cal-status-engaged) var(--cal-badge-fg-mix),
+    var(--cal-badge-fg-into)
+  );
+  --cal-status-engaged-line: color-mix(
+    in oklab,
+    var(--cal-status-engaged) var(--cal-badge-line-mix),
+    var(--cal-badge-line-into)
+  );
+  --cal-status-checked-out: #6b6575;
+  --cal-status-checked-out-fg: color-mix(
+    in oklab,
+    var(--cal-status-checked-out) var(--cal-badge-fg-mix),
+    var(--cal-badge-fg-into)
+  );
+  --cal-status-checked-out-line: color-mix(
+    in oklab,
+    var(--cal-status-checked-out) var(--cal-badge-line-mix),
+    var(--cal-badge-line-into)
+  );
+  --cal-status-cancelled: #a23b3b;
+  --cal-status-cancelled-fg: color-mix(
+    in oklab,
+    var(--cal-status-cancelled) var(--cal-badge-fg-mix),
+    var(--cal-badge-fg-into)
+  );
+  --cal-status-cancelled-line: color-mix(
+    in oklab,
+    var(--cal-status-cancelled) var(--cal-badge-line-mix),
+    var(--cal-badge-line-into)
+  );
+  --cal-status-not-available: #c4573c;
+  --cal-status-not-available-fg: color-mix(
+    in oklab,
+    var(--cal-status-not-available) var(--cal-badge-fg-mix),
+    var(--cal-badge-fg-into)
+  );
+  --cal-status-not-available-line: color-mix(
+    in oklab,
+    var(--cal-status-not-available) var(--cal-badge-line-mix),
+    var(--cal-badge-line-into)
+  );
+
+  /* Procedure sittings. Scheduled, Engaged, Cancelled, Not Available and
+     Checked Out are shared with the appointment statuses above rather than
+     duplicated — a booking in the same state is the same colour wherever it
+     is shown. Pre-Op is the one state only a procedure has. */
+  --cal-status-pre-op: #6c7ba3;
+  --cal-status-pre-op-fg: color-mix(
+    in oklab,
+    var(--cal-status-pre-op) var(--cal-badge-fg-mix),
+    var(--cal-badge-fg-into)
+  );
+  --cal-status-pre-op-line: color-mix(
+    in oklab,
+    var(--cal-status-pre-op) var(--cal-badge-line-mix),
+    var(--cal-badge-line-into)
+  );
+
+  /* The visit-nature badge is deliberately the palest of the three axes — it
+     must never outshout the status colour beside it — so its ground is a wash
+     rather than the 10% tint a status badge uses. */
+  --cal-nature-bg-mix: 12%;
+  --cal-nature-bg-into: #ffffff;
+  --cal-nature-fg-mix: 72%;
+  --cal-nature-fg-into: #000000;
+  --cal-nature-line-mix: 30%;
+  --cal-nature-line-into: #ffffff;
+
+  --cal-nature-new: #2f6e8e;
+  --cal-nature-new-bg: color-mix(
+    in oklab,
+    var(--cal-nature-new) var(--cal-nature-bg-mix),
+    var(--cal-nature-bg-into)
+  );
+  --cal-nature-new-fg: color-mix(
+    in oklab,
+    var(--cal-nature-new) var(--cal-nature-fg-mix),
+    var(--cal-nature-fg-into)
+  );
+  --cal-nature-new-line: color-mix(
+    in oklab,
+    var(--cal-nature-new) var(--cal-nature-line-mix),
+    var(--cal-nature-line-into)
+  );
+  --cal-nature-follow-up: #946a9c;
+  --cal-nature-follow-up-bg: color-mix(
+    in oklab,
+    var(--cal-nature-follow-up) var(--cal-nature-bg-mix),
+    var(--cal-nature-bg-into)
+  );
+  --cal-nature-follow-up-fg: color-mix(
+    in oklab,
+    var(--cal-nature-follow-up) var(--cal-nature-fg-mix),
+    var(--cal-nature-fg-into)
+  );
+  --cal-nature-follow-up-line: color-mix(
+    in oklab,
+    var(--cal-nature-follow-up) var(--cal-nature-line-mix),
+    var(--cal-nature-line-into)
+  );
+  --cal-nature-procedure: #b0673f;
+  --cal-nature-procedure-bg: color-mix(
+    in oklab,
+    var(--cal-nature-procedure) var(--cal-nature-bg-mix),
+    var(--cal-nature-bg-into)
+  );
+  --cal-nature-procedure-fg: color-mix(
+    in oklab,
+    var(--cal-nature-procedure) var(--cal-nature-fg-mix),
+    var(--cal-nature-fg-into)
+  );
+  --cal-nature-procedure-line: color-mix(
+    in oklab,
+    var(--cal-nature-procedure) var(--cal-nature-line-mix),
+    var(--cal-nature-line-into)
+  );
+
+  /* ── Semantic status colours ──
+     What "this went well" and "this needs attention" look like anywhere in the
+     product — a badge, a chip, an alert strip, a figure that moved the wrong
+     way. Deep by default, and from the same palette as the calendar above, so a
+     success chip on a pharmacy screen and an Engaged booking on the calendar
+     are recognisably the same green rather than two unrelated ones.
+
+     Reach for these rather than a Tailwind palette class in new UI. `-soft` is
+     the tinted ground, `-fg` the text on it, `-line` the border. */
+  --status-success: #3e8e7e;
+  --status-danger: #a23b3b;
+  --status-warning: #b0673f;
+  --status-info: #2f6e8e;
+  --status-neutral: #6b6575;
+
+  --status-fg-mix: 82%;
+  --status-fg-into: #000000;
+  --status-line-mix: 34%;
+  --status-line-into: #ffffff;
+  --status-soft-mix: 10%;
+
+
+  --status-success-fg: color-mix(
+    in oklab,
+    var(--status-success) var(--status-fg-mix),
+    var(--status-fg-into)
+  );
+  --status-success-line: color-mix(
+    in oklab,
+    var(--status-success) var(--status-line-mix),
+    var(--status-line-into)
+  );
+  --status-success-soft: color-mix(
+    in oklab,
+    var(--status-success) var(--status-soft-mix),
+    transparent
+  );
+  --status-danger-fg: color-mix(
+    in oklab,
+    var(--status-danger) var(--status-fg-mix),
+    var(--status-fg-into)
+  );
+  --status-danger-line: color-mix(
+    in oklab,
+    var(--status-danger) var(--status-line-mix),
+    var(--status-line-into)
+  );
+  --status-danger-soft: color-mix(
+    in oklab,
+    var(--status-danger) var(--status-soft-mix),
+    transparent
+  );
+  --status-warning-fg: color-mix(
+    in oklab,
+    var(--status-warning) var(--status-fg-mix),
+    var(--status-fg-into)
+  );
+  --status-warning-line: color-mix(
+    in oklab,
+    var(--status-warning) var(--status-line-mix),
+    var(--status-line-into)
+  );
+  --status-warning-soft: color-mix(
+    in oklab,
+    var(--status-warning) var(--status-soft-mix),
+    transparent
+  );
+  --status-info-fg: color-mix(
+    in oklab,
+    var(--status-info) var(--status-fg-mix),
+    var(--status-fg-into)
+  );
+  --status-info-line: color-mix(
+    in oklab,
+    var(--status-info) var(--status-line-mix),
+    var(--status-line-into)
+  );
+  --status-info-soft: color-mix(
+    in oklab,
+    var(--status-info) var(--status-soft-mix),
+    transparent
+  );
+  --status-neutral-fg: color-mix(
+    in oklab,
+    var(--status-neutral) var(--status-fg-mix),
+    var(--status-fg-into)
+  );
+  --status-neutral-line: color-mix(
+    in oklab,
+    var(--status-neutral) var(--status-line-mix),
+    var(--status-line-into)
+  );
+  --status-neutral-soft: color-mix(
+    in oklab,
+    var(--status-neutral) var(--status-soft-mix),
+    transparent
+  );
+}
+
+.dark {
+  --background: #0d0d0d;
+  --foreground: #fafafa;
+  --card: #141414;
+  --card-foreground: #fafafa;
+  --popover: #141414;
+  --popover-foreground: #fafafa;
+  --secondary: #272727;
+  --secondary-foreground: #fafafa;
+  --muted: #1c1c1c;
+  --muted-foreground: #8f8f8f;
+  --accent: #272727;
+  --accent-foreground: #fafafa;
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: #272727;
+  --input: #4d4d4d;
+  /* Matches the `dark:bg-zinc-900` the ui/ primitives already carry, so pages
+     that use `bg-input-background` directly stop rendering a light field. */
+  --input-background: #141414;
+  --ring: #6b6b6b;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+
+  /* Map primary to brand-primary in dark mode too */
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+
+  /* Reception booking accents — brand-mapped, slightly stronger tints for dark. */
+  --consult: var(--primary);
+  --consult-foreground: var(--primary-foreground);
+  --consult-soft: color-mix(in srgb, var(--primary) 22%, transparent);
+  --procedure: var(--brand-primary-hover);
+  --procedure-foreground: #ffffff;
+  --procedure-soft: color-mix(in srgb, var(--brand-primary-hover) 22%, transparent);
+  /* Gold lifts on the dark canvas to keep its contrast, still mixed from the
+     configurable accent rather than restated. */
+  --gold: color-mix(in srgb, var(--brand-accent) 82%, #ffffff);
+  --gold-foreground: color-mix(in srgb, var(--brand-accent) 20%, #000000);
+  --gold-soft: color-mix(in srgb, var(--brand-accent) 24%, transparent);
+
+  /* Journey palette, dark. The mockup is light-only, so surfaces are re-derived
+     rather than dimmed: the brand hues lighten to sit on a dark canvas, while
+     the semantic status colours keep their meaning. */
+  --journey-canvas: oklch(0.145 0 0);
+  --journey-canvas-deep: oklch(0.205 0 0);
+  --journey-plum: color-mix(in srgb, var(--brand-primary) 78%, #ffffff);
+  --journey-plum-dark: var(--brand-primary);
+  --journey-plum-tint: color-mix(in srgb, var(--brand-primary) 22%, transparent);
+  --journey-slate: color-mix(in srgb, var(--brand-secondary) 70%, #ffffff);
+  --journey-slate-dark: color-mix(in srgb, var(--brand-secondary) 50%, #ffffff);
+  --journey-slate-tint: color-mix(in srgb, var(--brand-secondary) 28%, transparent);
+  --journey-ink: oklch(0.985 0 0);
+  --journey-ink-soft: oklch(0.708 0 0);
+  --journey-line: oklch(0.319 0 0);
+  --journey-green: #5cb583;
+  --journey-green-tint: color-mix(in srgb, #3e8e5f 22%, transparent);
+  --journey-red: #d97279;
+  --journey-red-tint: color-mix(in srgb, #b8494f 22%, transparent);
+  --chip-conflict: #d9a441;
+  --chip-conflict-foreground: #1a1204;
+  --reception-canvas: var(--background);
+
+  /* Appearance, dark.
+     Ten declarations replace the thirty this block used to carry. The base
+     colours mean the same thing in both themes, and every shade derived from
+     them is a `color-mix` against these ratios — so darkening the whole
+     appearance system is a matter of saying which way the mixes go, once,
+     rather than restating a Tailwind shade per colour per theme. A colour a
+     clinic chooses itself follows the same rules, which the old block could
+     not do for it. */
+  --cal-badge-fg-mix: 72%;
+  --cal-badge-fg-into: #ffffff;
+  --cal-badge-line-mix: 45%;
+  --cal-badge-line-into: #000000;
+
+  --cal-nature-bg-mix: 22%;
+  --cal-nature-bg-into: #000000;
+  --cal-nature-fg-mix: 66%;
+  --cal-nature-fg-into: #ffffff;
+  --cal-nature-line-mix: 40%;
+  --cal-nature-line-into: #000000;
+
+  /* The semantic ground lifts in dark, where a 10% wash on a near-black card
+     is not visible at all. */
+  --status-fg-mix: 72%;
+  --status-fg-into: #ffffff;
+  --status-line-mix: 45%;
+  --status-line-into: #000000;
+  --status-soft-mix: 20%;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--brand-primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-secondary-hover: var(--brand-secondary-hover);
+  --color-brand-accent: var(--brand-accent);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-consult: var(--consult);
+  --color-consult-foreground: var(--consult-foreground);
+  --color-consult-soft: var(--consult-soft);
+  --color-procedure: var(--procedure);
+  --color-procedure-foreground: var(--procedure-foreground);
+  --color-procedure-soft: var(--procedure-soft);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-gold-soft: var(--gold-soft);
+  --color-chip-conflict: var(--chip-conflict);
+  --color-chip-conflict-foreground: var(--chip-conflict-foreground);
+  --color-reception-canvas: var(--reception-canvas);
+  --color-journey-canvas: var(--journey-canvas);
+  --color-journey-canvas-deep: var(--journey-canvas-deep);
+  --color-journey-plum: var(--journey-plum);
+  --color-journey-plum-dark: var(--journey-plum-dark);
+  --color-journey-plum-tint: var(--journey-plum-tint);
+  --color-journey-slate: var(--journey-slate);
+  --color-journey-slate-dark: var(--journey-slate-dark);
+  --color-journey-slate-tint: var(--journey-slate-tint);
+  --color-journey-ink: var(--journey-ink);
+  --color-journey-ink-soft: var(--journey-ink-soft);
+  --color-journey-line: var(--journey-line);
+  --color-journey-green: var(--journey-green);
+  --color-journey-green-tint: var(--journey-green-tint);
+  --color-journey-red: var(--journey-red);
+  --color-journey-red-tint: var(--journey-red-tint);
+  --radius-journey: var(--journey-radius);
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: var(--radius);
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+  --radius-3xl: 8px;
+  --radius-4xl: 8px;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /**
+  * The document's type system, driven entirely by the variables Settings ›
+  * Appearance writes. `--app-font-family` defaults to the platform stack, which
+  * is what the application used before a font could be chosen, so this rule
+  * changes nothing until a clinic picks one. Heading weight is already carried
+  * by `--font-weight-medium` on the element rules below.
+  */
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--app-font-family);
+    font-weight: var(--font-weight-normal);
+  }
+
+  /**
+  * Default typography styles for HTML elements (h1-h4, p, label, button, input).
+  * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.
+  */
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  label {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  [role="menuitem"] {
+    cursor: pointer;
+  }
+
+  [role="menuitem"][data-disabled] {
+    cursor: not-allowed;
+  }
+
+  input {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+}
+
+/* ── Patient Journey typography ──
+   Scoped to the record so the mockup's three-family stack (Poppins for
+   headings and controls, IBM Plex Sans for body, IBM Plex Mono for dates,
+   grades and amounts) applies there without touching the rest of the app. */
+.journey-scope {
+  font-family: var(--font-journey-body), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.journey-scope h1,
+.journey-scope h2,
+.journey-scope h3,
+.journey-scope .journey-display {
+  font-family: var(--font-journey-display), ui-sans-serif, system-ui, sans-serif;
+}
+
+.journey-scope .journey-mono {
+  font-family: var(--font-journey-mono), ui-monospace, monospace;
+}
+
+.kb-editor-code {
+  color: rgb(229 231 235);
+}
+
+.kb-editor-code span:not([class]) {
+  color: inherit;
+}
+
+/* Custom thin scrollbar for calendar grid - auto-hide, show on grab/scrolling */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Show thumb only when actively scrolling or grabbing */
+.custom-scrollbar.is-scrolling::-webkit-scrollbar-thumb,
+.custom-scrollbar:active::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.4);
+}
+
+.custom-scrollbar.is-scrolling::-webkit-scrollbar-thumb:hover,
+.custom-scrollbar:active::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(156, 163, 175, 0.6);
+}
+
+.dark .custom-scrollbar.is-scrolling::-webkit-scrollbar-thumb,
+.dark .custom-scrollbar:active::-webkit-scrollbar-thumb {
+  background-color: rgba(113, 113, 122, 0.4);
+}
+
+.dark .custom-scrollbar.is-scrolling::-webkit-scrollbar-thumb:hover,
+.dark .custom-scrollbar:active::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(113, 113, 122, 0.6);
+}
+
+/* Hide scrollbar but keep scroll functionality */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Global auto-hide custom scrollbar */
+/* Thin scrollbar for all elements - hidden by default, visible on hover/scroll */
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Show scrollbar thumb on hover of any scrollable container */
+*:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.35);
+}
+
+*:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(156, 163, 175, 0.55);
+}
+
+*:active::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.55);
+}
+
+/* Dark mode scrollbar colors */
+.dark *:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(113, 113, 122, 0.35);
+}
+
+.dark *:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(113, 113, 122, 0.55);
+}
+
+.dark *:active::-webkit-scrollbar-thumb {
+  background-color: rgba(113, 113, 122, 0.55);
+}
+
+/* Firefox scrollbar - thin and auto color */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+*:hover {
+  scrollbar-color: rgba(156, 163, 175, 0.35) transparent;
+}
+
+.dark *:hover {
+  scrollbar-color: rgba(113, 113, 122, 0.35) transparent;
+}
+
+/*
+ * Table headers: one size, weight, case and family across the app. Header
+ * cells set their own type in hundreds of places (and sortable ones inherit
+ * the button size), so this sits outside the layers and wins over all of
+ * them, inline weights included. Calendars and printed sheets keep their own.
+ */
+th:not([data-print-sheet] *, [data-slot="calendar"] *, .rdp-root *),
+th:not([data-print-sheet] *, [data-slot="calendar"] *, .rdp-root *) * {
+  font-size: var(--text-base) !important;
+  font-weight: var(--font-weight-medium) !important;
+  font-family: inherit !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+/* Table header colour: the shared table's grey, in both themes. */
+th:not([data-print-sheet] *, [data-slot="calendar"] *, .rdp-root *),
+th:not([data-print-sheet] *, [data-slot="calendar"] *, .rdp-root *) * {
+  color: var(--color-gray-600, oklch(0.446 0.03 256.802)) !important;
+}
+
+.dark th:not([data-print-sheet] *, [data-slot="calendar"] *, .rdp-root *),
+.dark th:not([data-print-sheet] *, [data-slot="calendar"] *, .rdp-root *) * {
+  color: var(--color-zinc-400, oklch(0.705 0.015 286.067)) !important;
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Render-style motion
+   Easings and keyframes follow render.com: a soft "expo-out" settle
+   (.16,1,.3,1), a snappy wipe (.8,.01,.11,.98), 10–12px rises, and a blur-to-
+   focus headline reveal. Everything animates the individual `translate`/
+   `scale` properties so it never fights `transform` set by the motion library.
+   ─────────────────────────────────────────────────────────────────────────── */
+:root {
+  --ease-render: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-render-wipe: cubic-bezier(0.8, 0.01, 0.11, 0.98);
+}
+
+@keyframes render-rise {
+  0% { opacity: 0; translate: 0 12px; scale: 0.985; }
+}
+@keyframes render-fade {
+  0% { opacity: 0; }
+}
+@keyframes burn-fade {
+  0% { opacity: 0; }
+}
+@keyframes burn-lift {
+  0% { translate: 0 0.32em; }
+}
+@keyframes burn-focus {
+  0% { filter: blur(6px); }
+}
+@keyframes render-line-x {
+  0% { scale: 0 1; }
+}
+
+/* Page content settles in on every route change. */
+main {
+  animation: render-rise 0.6s var(--ease-render) both;
+}
+
+/* Marketing headline: fade + lift + blur-to-focus, as on the Render hero. */
+.marketing-main h1 {
+  animation:
+    burn-fade 0.9s var(--ease-render) both,
+    burn-lift 1s var(--ease-render) both,
+    burn-focus 0.9s var(--ease-render) both;
+}
+.marketing-main h1 + p {
+  animation:
+    burn-fade 0.9s var(--ease-render) 0.2s both,
+    burn-lift 1s var(--ease-render) 0.2s both;
+}
+
+/* Scroll reveal (driven by <ScrollReveal/>). Hidden only once JS has marked the
+   element, so there is no blank page without JavaScript. */
+[data-reveal="pending"] {
+  opacity: 0;
+  translate: 0 28px;
+}
+[data-reveal="in"] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.9s var(--ease-render),
+    translate 1.1s var(--ease-render);
+}
+
+/* Primary button wipe: a darker fill sweeps up from the bottom on hover. */
+[data-slot="button"][data-variant="default"]:not(:disabled) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+[data-slot="button"][data-variant="default"]:not(:disabled)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--brand-primary-hover);
+  translate: 0 101%;
+  transition: translate 0.4s var(--ease-render);
+}
+[data-slot="button"][data-variant="default"]:not(:disabled):hover::before,
+[data-slot="button"][data-variant="default"]:not(:disabled):focus-visible::before {
+  translate: 0 0;
+}
+[data-slot="button"] {
+  transition-timing-function: var(--ease-render);
+}
+[data-slot="button"]:active:not(:disabled) {
+  scale: 0.98;
+}
+
+/* Cards and links react with the same easing. */
+[data-slot="card"] {
+  transition: border-color 0.3s var(--ease-render);
+}
+[data-slot="card"]:hover {
+  border-color: color-mix(in srgb, var(--foreground) 28%, var(--border));
+}
+.marketing-main .prose a,
+.link-sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.3s var(--ease-render-wipe);
+}
+.marketing-main .prose a:hover,
+.link-sweep:hover {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main,
+  .marketing-main h1,
+  .marketing-main h1 + p {
+    animation: none;
+  }
+  [data-reveal="pending"] {
+    opacity: 1;
+    translate: none;
+  }
+  [data-slot="button"][data-variant="default"]::before {
+    transition: none;
+  }
+}
+
+/* Hero grid light (render.com `hero-grid`): a soft light drifts over the grid
+   lines on a long ease-in-out alternate loop. */
+@keyframes hero-grid-sweep {
+  0%   { mask-position: 118% 10%; -webkit-mask-position: 118% 10%; }
+  50%  { mask-position: 70% 70%;  -webkit-mask-position: 70% 70%; }
+  100% { mask-position: 8% 30%;   -webkit-mask-position: 8% 30%; }
+}
+.hero-grid-sweep {
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+  mask-image: radial-gradient(closest-side, #000, transparent);
+  -webkit-mask-size: 48% 80%;
+  mask-size: 48% 80%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 118% 10%;
+  mask-position: 118% 10%;
+  animation:
+    render-fade 1.2s var(--ease-render) both,
+    hero-grid-sweep 26s ease-in-out infinite alternate;
+  will-change: mask-position;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-grid-sweep {
+    animation: none;
+    -webkit-mask-position: 50% 40%;
+    mask-position: 50% 40%;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Render look: tight display type, monospace micro-labels, flat chrome.
+   ─────────────────────────────────────────────────────────────────────────── */
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+.marketing-main h1,
+.marketing-main h2 {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+.marketing-main h3 {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+/* Eyebrows: Render's 12px / 500 / 0.08em caps label. */
+.marketing-main [class*="uppercase"] {
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+/* Pills become Render's near-square tags and buttons on the marketing site. */
+.marketing-main a.rounded-full,
+.marketing-main button.rounded-full,
+.marketing-main span.rounded-full:not(.h-2):not(.h-1):not(.size-2):not(.h-1\.5) {
+  border-radius: 3px;
+}
+/* Flat chrome: Render separates with hairlines, not drop shadows. */
+.marketing-main [class*="shadow-"]:not([class*="shadow-none"]) {
+  box-shadow: none;
+}
+.render-theme [data-slot="badge"] {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 3px;
+}
+header.fixed {
+  box-shadow: none !important;
+}
+
+/* Staggered rise for grid children once their section has been revealed. */
+[data-reveal="in"] [data-stagger] {
+  animation: render-rise 0.9s var(--ease-render) calc(var(--i, 0) * 70ms) both;
+}
+/* Pointer feedback in the Render manner: a hairline darkens, nothing floats. */
+.marketing-main a[class*="border"]:hover {
+  border-color: color-mix(in srgb, var(--foreground) 35%, var(--border));
+  transition: border-color 0.3s var(--ease-render);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal="in"] [data-stagger] {
+    animation: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   .render-theme — the public marketing site, matched to render.com
+   Buttons: near-black solid → iris wipe from the left; outline → black wipe.
+   The wipe is scaleX with the origin flipping from right to left on hover,
+   exactly the `origin-right scale-x-0 → origin-left scale-x-100` Render uses.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.rbtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #0d0d0d;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.15s ease;
+}
+.rbtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform-origin: right;
+  scale: 0 1;
+  transition: scale 0.3s var(--ease-render-wipe);
+}
+.rbtn:hover::before,
+.rbtn:focus-visible::before {
+  transform-origin: left;
+  scale: 1 1;
+}
+.rbtn--solid { background: #0d0d0d; color: #fff; }
+.rbtn--solid::before { background: var(--brand-primary); }
+.rbtn--solid:hover { border-color: var(--brand-primary); }
+.rbtn--outline { background: #fff; color: #0d0d0d; }
+.rbtn--outline::before { background: #0d0d0d; }
+.rbtn--outline:hover { color: #fff; }
+
+.rpromo-link {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 0 6px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-size: 11px;
+  line-height: 20px;
+  color: #581ccb;
+  transition: color 0.15s ease;
+}
+.rpromo-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: currentColor;
+  transform-origin: right;
+  scale: 0 1;
+  transition: scale 0.3s var(--ease-render-wipe);
+}
+.rpromo-link:hover { color: #fff; }
+.rpromo-link:hover::before { transform-origin: left; scale: 1 1; }
+
+/* shadcn <Button> inside the marketing site follows the same two looks. */
+.render-theme [data-slot="button"][data-variant="default"]:not(:disabled) {
+  background-color: #0d0d0d;
+  color: #fff;
+  border-radius: 2px;
+}
+.render-theme [data-slot="button"][data-variant="default"]:not(:disabled)::before {
+  background: var(--brand-primary);
+  translate: 0 0;
+  transform-origin: right;
+  scale: 0 1;
+  transition: scale 0.3s var(--ease-render-wipe);
+}
+.render-theme [data-slot="button"][data-variant="default"]:not(:disabled):hover::before,
+.render-theme [data-slot="button"][data-variant="default"]:not(:disabled):focus-visible::before {
+  translate: 0 0;
+  transform-origin: left;
+  scale: 1 1;
+}
+.render-theme [data-slot="button"][data-variant="outline"] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: #0d0d0d;
+  background: #fff;
+  color: #0d0d0d;
+  border-radius: 2px;
+}
+.render-theme [data-slot="button"][data-variant="outline"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #0d0d0d;
+  transform-origin: right;
+  scale: 0 1;
+  transition: scale 0.3s var(--ease-render-wipe);
+}
+.render-theme [data-slot="button"][data-variant="outline"]:hover::before {
+  transform-origin: left;
+  scale: 1 1;
+}
+.render-theme [data-slot="button"][data-variant="outline"]:hover {
+  color: #fff;
+}
+/* On dark bands the solid button flips to white. */
+.render-theme .bg-gray-950 [data-slot="button"][data-variant="default"]:not(:disabled) {
+  background-color: #fff;
+  color: #0d0d0d;
+}
+.render-theme .bg-gray-950 [data-slot="button"][data-variant="default"]:not(:disabled):hover {
+  color: #fff;
+}
+
+/* Per-character heading reveal (render.com `burn`). */
+.burn__char {
+  display: inline-block;
+  white-space: pre;
+}
+[data-burn="pending"] .burn__char {
+  opacity: 0;
+  translate: 0 0.32em;
+  filter: blur(6px);
+}
+[data-burn="in"] .burn__char {
+  animation:
+    burn-fade 0.6s var(--ease-render) calc(var(--c) * 16ms) both,
+    burn-lift 0.9s var(--ease-render) calc(var(--c) * 16ms) both,
+    burn-focus 0.7s var(--ease-render) calc(var(--c) * 16ms) both;
+}
+.burn__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-burn="pending"] .burn__char { opacity: 1; translate: none; filter: none; }
+  [data-burn="in"] .burn__char { animation: none; }
+}
+
+/* ───────────── Render motion, part 3: every public page ───────────── */
+@keyframes render-window-in {
+  0% { clip-path: inset(100% 0 0 0 round 4px); opacity: 0.4; }
+  100% { clip-path: inset(0 0 0 0 round 4px); opacity: 1; }
+}
+@keyframes render-pop {
+  40% { rotate: -10deg; scale: 1.25; }
+}
+/* Product windows unroll from the bottom as they scroll in. */
+[data-reveal="in"] [data-window] {
+  animation: render-window-in 1.1s var(--ease-render) 0.15s both;
+}
+/* Hero mockup unrolls on load. */
+.marketing-main > section:first-child [data-window] {
+  animation: render-window-in 1.2s var(--ease-render) 0.35s both;
+}
+/* Icon tiles pop when their card is hovered. */
+.marketing-main .group:hover > svg,
+.marketing-main .group:hover [class*="rounded"] > svg:only-child {
+  animation: render-pop 0.5s var(--ease-render);
+}
+/* Arrows slide on link/button hover. */
+.marketing-main a svg.lucide-arrow-right,
+.marketing-main a svg.lucide-arrow-up-right {
+  transition: translate 0.3s var(--ease-render);
+}
+.marketing-main a:hover svg.lucide-arrow-right { translate: 4px 0; }
+.marketing-main a:hover svg.lucide-arrow-up-right { translate: 2px -2px; }
+/* Footer and inline links get the underline sweep. */
+.render-theme footer a.link-sweep { padding-bottom: 1px; }
+/* Dividers draw in rather than appearing. */
+[data-reveal="in"].border-t::before,
+[data-reveal="in"][class*="border-y"]::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--foreground) 14%, transparent);
+  transform-origin: left;
+  animation: render-line-x 1.1s var(--ease-render) both;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal="in"] [data-window],
+  .marketing-main > section:first-child [data-window],
+  .marketing-main .group:hover > svg { animation: none; }
+}
+[data-reveal="in"].border-t,
+[data-reveal="in"][class*="border-y"] { position: relative; }
+
+:root {
+  /* Snapshot of the configured brand, so the dark scope can lighten it
+     without referring to itself. */
+  --brand-src: var(--brand-primary);
+  --brand-src-hover: var(--brand-primary-hover);
+}
+
+/* Light mode: dark ink → iris → pink display type. */
+.marketing-main h1 {
+  background-image: linear-gradient(90deg, #0d0d0d 0%, #2a1a6e 40%, #6c35f5 68%, #d1327a 100%);
+  background-size: 140% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding-bottom: 0.08em;
+}
+.marketing-main h1 span[style*="color"] { -webkit-text-fill-color: currentColor; }
+.rpromo { background: #eeeffd; color: #0d0d0d; }
+.rt-dark .rpromo { background: #0d0d0d; color: #fafafa; border-bottom: 1px solid rgb(255 255 255 / 0.1); }
+/* ═══════════════════════════════════════════════════════════════════════════
+   .render-theme, dark — render.com's real look: near-black canvas, white solid
+   buttons, outlined secondaries, gradient display type, iris/pink aurora.
+   Tailwind v4 utilities read `var(--color-*)`, so re-pointing the gray scale
+   inside the scope flips every hardcoded gray-* class on the public site.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.rt-dark .render-theme {
+  color-scheme: dark;
+  background: #0d0d0d;
+  color: #fafafa;
+  --color-gray-50: #141414;
+  --color-gray-100: #1c1c1c;
+  --color-gray-200: #272727;
+  --color-gray-300: #3a3a3a;
+  --color-gray-400: #8f8f8f;
+  --color-gray-500: #a3a3a3;
+  --color-gray-600: #b3b3b3;
+  --color-gray-700: #c7c7c7;
+  --color-gray-800: #e3e3e3;
+  --color-gray-900: #fafafa;
+  --color-gray-950: #000000;
+  --brand-primary: color-mix(in srgb, var(--brand-src) 62%, #ffffff);
+  --brand-primary-hover: color-mix(in srgb, var(--brand-src-hover) 70%, #ffffff);
+}
+/* Solid white surfaces become the page canvas; frosted whites become frosted black. */
+.rt-dark .render-theme [class~="bg-white"] { background-color: #0d0d0d; }
+.rt-dark .render-theme [class~="bg-white/95"],
+.rt-dark .render-theme [class~="bg-white/90"],
+.rt-dark .render-theme [class~="bg-white/85"],
+.rt-dark .render-theme [class~="bg-white/80"],
+.rt-dark .render-theme [class~="bg-white/70"],
+.rt-dark .render-theme [class~="bg-white/60"],
+.rt-dark .render-theme [class~="bg-white/50"],
+.rt-dark .render-theme [class~="bg-white/40"] { background-color: rgb(13 13 13 / 0.8); }
+
+/* Display type: white → pink → iris, as on the Render hero. */
+.rt-dark .marketing-main h1 {
+  background-image: linear-gradient(
+    90deg,
+    #fafafa 0%,
+    #ffd9e3 34%,
+    #ff7fa3 58%,
+    #b7a4ff 86%,
+    #8f8bff 100%
+  );
+  background-size: 140% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding-bottom: 0.08em;
+}
+.rt-dark .marketing-main h1 span[style*="color"] {
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Buttons, dark edition. */
+.rt-dark .rbtn { border-color: #fafafa; }
+.rt-dark .rbtn--solid { background: #fafafa; color: #0d0d0d; border-color: #fafafa; }
+.rt-dark .rbtn--solid::before { background: var(--brand-primary); }
+.rt-dark .rbtn--solid:hover { color: #0d0d0d; border-color: var(--brand-primary); }
+.rt-dark .rbtn--outline { background: transparent; color: #fafafa; border-color: #fafafa; }
+.rt-dark .rbtn--outline::before { background: #fafafa; }
+.rt-dark .rbtn--outline:hover { color: #0d0d0d; }
+.rt-dark .rpromo-link { color: #b3b1fa; }
+.rt-dark .rpromo-link:hover { color: #0d0d0d; }
+
+.rt-dark .render-theme [data-slot="button"][data-variant="default"]:not(:disabled) {
+  background-color: #fafafa;
+  color: #0d0d0d;
+}
+.rt-dark .render-theme [data-slot="button"][data-variant="default"]:not(:disabled):hover {
+  color: #0d0d0d;
+}
+.rt-dark .render-theme [data-slot="button"][data-variant="default"]:not(:disabled)::before {
+  background: var(--brand-primary);
+}
+.rt-dark .render-theme [data-slot="button"][data-variant="outline"] {
+  background: transparent;
+  border-color: #fafafa;
+  color: #fafafa;
+}
+.rt-dark .render-theme [data-slot="button"][data-variant="outline"]::before { background: #fafafa; }
+.rt-dark .render-theme [data-slot="button"][data-variant="outline"]:hover { color: #0d0d0d; }
+.rt-dark .render-theme [data-slot="button"][data-variant="ghost"]:hover {
+  background: #1c1c1c;
+  color: #fafafa;
+}
+.rt-dark .render-theme .bg-gray-950 [data-slot="button"][data-variant="default"]:not(:disabled) {
+  background-color: #fafafa;
+  color: #0d0d0d;
+}
+
+/* Hero aurora ("hills"): slow-drifting iris, pink and blue light under the grid. */
+.render-aurora {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 70%;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to top, #000 25%, transparent);
+  mask-image: linear-gradient(to top, #000 25%, transparent);
+  opacity: 0.85;
+  animation: render-fade 1.6s var(--ease-render) both;
+}
+.render-aurora::before,
+.render-aurora::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+}
+.render-aurora::before {
+  left: -10%;
+  bottom: -35%;
+  width: 70%;
+  height: 90%;
+  background: radial-gradient(closest-side, #6c35f5, transparent);
+  animation: render-aurora-a 18s ease-in-out infinite alternate;
+}
+.render-aurora::after {
+  right: -10%;
+  bottom: -40%;
+  width: 65%;
+  height: 85%;
+  background: radial-gradient(closest-side, #ff6b9d 0%, #7e64fb 55%, transparent);
+  opacity: 0.7;
+  animation: render-aurora-b 22s ease-in-out infinite alternate;
+}
+@keyframes render-aurora-a {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30%, -12%) scale(1.15); }
+}
+@keyframes render-aurora-b {
+  0% { transform: translate(0, 0) scale(1.1); }
+  100% { transform: translate(-28%, -10%) scale(0.95); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .render-aurora, .render-aurora::before, .render-aurora::after { animation: none; }
+}
+
+.render-aurora { opacity: 0.4; }
+.rt-dark .render-aurora { opacity: 0.85; }
+
+/* Home hero product panel: the aurora "hills" fill the panel behind the UI. */
+.hero-panel {
+  background: linear-gradient(160deg, #ede9ff 0%, #ffe4ee 58%, #e6ecff 100%);
+}
+.rt-dark .hero-panel {
+  background: linear-gradient(160deg, #16102e 0%, #0d0d0d 55%, #1a0f24 100%);
+}
+.render-aurora--panel {
+  inset: 0;
+  height: 100%;
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: 0.95;
+}
+.rt-dark .render-aurora--panel { opacity: 1; }
+.render-aurora--panel::before { bottom: -25%; }
+.render-aurora--panel::after { bottom: -30%; }
+.step-line { transform-origin: left; }
+[data-reveal="in"] .step-line {
+  animation: render-line-x 1.2s var(--ease-render) 0.3s both;
+}
+@media (prefers-reduced-motion: reduce) { [data-reveal="in"] .step-line { animation: none; } }
+
+/* ── Section backdrops (Backdrops.tsx) ── */
+.render-theme {
+  --hills-a: #c9b8ff;
+  --hills-b: #ffb3cf;
+  --hills-c: #b7d0ff;
+  --hills-fade: #ffffff;
+}
+.rt-dark .render-theme {
+  --hills-a: #6c35f5;
+  --hills-b: #d1327a;
+  --hills-c: #2a6bff;
+  --hills-fade: #0d0d0d;
+}
+.hills--dark {
+  --hills-a: #6c35f5;
+  --hills-b: #d1327a;
+  --hills-c: #2a6bff;
+  --hills-fade: #000000;
+}
+@keyframes hills-drift-a { to { translate: -3% 2%; } }
+@keyframes hills-drift-b { to { translate: 3% -2%; } }
+.hills-layer { transform-box: fill-box; animation: hills-drift-a 16s ease-in-out infinite alternate; }
+.hills-layer--2 { animation-name: hills-drift-b; animation-duration: 20s; }
+.hills-layer--3 { animation-duration: 24s; }
+@keyframes topo-spin { to { rotate: 360deg; } }
+.topo-spin { animation: topo-spin 240s linear infinite; }
+
+.mesh-blob { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.22; will-change: transform; }
+.rt-dark .mesh-blob { opacity: 0.3; }
+.mesh-blob--a { top: -20%; left: -8%; width: 42%; height: 70%; background: var(--brand-primary); animation: render-aurora-a 24s ease-in-out infinite alternate; }
+.mesh-blob--b { bottom: -25%; right: -6%; width: 40%; height: 65%; background: #ff6b9d; animation: render-aurora-b 28s ease-in-out infinite alternate; }
+.mesh-blob--c { top: 30%; left: 40%; width: 28%; height: 45%; background: #2a6bff; opacity: 0.14; animation: render-aurora-a 32s ease-in-out infinite alternate-reverse; }
+@media (prefers-reduced-motion: reduce) {
+  .hills-layer, .topo-spin, .mesh-blob { animation: none; }
+}
+
+/* ── Healthcare artwork ── */
+.med-pattern {
+  position: absolute; inset: 0; pointer-events: none;
+  background: currentColor; opacity: 0.07;
+  -webkit-mask-image: url(/marketing/medical-pattern.svg), radial-gradient(ellipse 80% 80% at 50% 45%, #000 25%, transparent);
+  mask-image: url(/marketing/medical-pattern.svg), radial-gradient(ellipse 80% 80% at 50% 45%, #000 25%, transparent);
+  -webkit-mask-size: 200px 200px, 100% 100%; mask-size: 200px 200px, 100% 100%;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.rt-dark .med-pattern { opacity: 0.1; }
+.med-skyline {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none;
+  background: currentColor; opacity: 0.13;
+  -webkit-mask: url(/marketing/hospital-skyline.svg) no-repeat center bottom / 100% auto;
+  mask: url(/marketing/hospital-skyline.svg) no-repeat center bottom / 100% auto;
+}
+.med-ecg { position: absolute; left: 0; right: 0; height: 120px; pointer-events: none; }
+.med-ecg--hero { bottom: 14%; }
+.med-ecg--band { bottom: 6%; }
+.med-ecg__base, .med-ecg__pulse {
+  position: absolute; inset: 0;
+  -webkit-mask: url(/marketing/ecg-line.svg) repeat-x 0 50% / 650px 120px;
+  mask: url(/marketing/ecg-line.svg) repeat-x 0 50% / 650px 120px;
+}
+.med-ecg__base { background: var(--brand-primary); opacity: 0.18; }
+.med-ecg__pulse {
+  background: linear-gradient(90deg, transparent 35%, var(--brand-primary) 50%, #fff 52%, transparent 65%) 0 0 / 220% 100%;
+  animation: ecg-pulse 4.5s linear infinite;
+}
+@keyframes ecg-pulse { from { background-position: 220% 0; } to { background-position: -120% 0; } }
+.med-dna {
+  position: absolute; top: 0; bottom: 0; width: 140px; pointer-events: none;
+  background: linear-gradient(180deg, var(--hills-a), var(--hills-b) 55%, var(--hills-c)); opacity: 0.55;
+  -webkit-mask: url(/marketing/dna-helix.svg) repeat-y 0 0 / 140px 560px;
+  mask: url(/marketing/dna-helix.svg) repeat-y 0 0 / 140px 560px;
+  animation: dna-scroll 22s linear infinite;
+}
+.med-dna--right { right: 3%; }
+@keyframes dna-scroll { to { -webkit-mask-position: 0 560px; mask-position: 0 560px; } }
+.photo-backdrop__wash { background: linear-gradient(180deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.9)); }
+.rt-dark .photo-backdrop__wash { background: linear-gradient(180deg, rgb(13 13 13 / 0.72), rgb(13 13 13 / 0.92)); }
+@media (max-width: 767px) { .med-dna { display: none; } }
+@media (prefers-reduced-motion: reduce) { .med-ecg__pulse, .med-dna { animation: none; } }
+
+/* Legibility pass: artwork sits low and quiet so it never fights the copy. */
+.med-skyline {
+  height: 30%;
+  opacity: 0.07;
+  -webkit-mask:
+    url(/marketing/hospital-skyline.svg) no-repeat center bottom / 100% auto,
+    linear-gradient(to top, #000 35%, transparent);
+  mask:
+    url(/marketing/hospital-skyline.svg) no-repeat center bottom / 100% auto,
+    linear-gradient(to top, #000 35%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.hills--dark svg { height: 52%; opacity: 0.55; }
+.med-ecg--band { bottom: 2%; opacity: 0.6; }
+/* Copy in the dark bands gets a soft dark plate behind it. */
+.bg-gray-950 > .relative { text-shadow: 0 1px 14px rgb(0 0 0 / 0.55); }
+
+/* ═══ Performance + visibility pass ═══
+   Everything that loops now animates `transform`/`opacity` only (compositor
+   work, no repaint). Animating mask-position, background-position, SVG groups
+   or filters on large areas was what made the page stutter. */
+.marketing-main { animation: none; }
+.bg-gray-950 > .relative { text-shadow: none; }
+
+/* Sections off screen stop all their CSS loops. */
+[data-offscreen], [data-offscreen] *, [data-offscreen] *::before, [data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Soft blobs: the gradients already fade out, so no blur filter is needed. */
+.render-aurora::before, .render-aurora::after, .mesh-blob { filter: none; }
+
+/* Hills: pan the whole picture (one transform) instead of animating each layer. */
+.hills-layer { animation: none; }
+.hills-pan { left: -6%; width: 112%; animation: hills-pan 20s ease-in-out infinite alternate; will-change: transform; }
+@keyframes hills-pan { from { transform: translateX(-4.5%); } to { transform: translateX(4.5%); } }
+
+/* ECG: static masked line, with a glowing spark that travels along it. */
+.med-ecg__base { opacity: 0.35; }
+.med-ecg__pulse { background: none; animation: none; overflow: hidden; }
+.med-ecg__spark {
+  position: absolute; top: -10%; bottom: -10%; left: 0; width: 20%;
+  background: linear-gradient(90deg, transparent, var(--brand-primary) 50%, #fff 85%, transparent);
+  animation: ecg-spark 3.8s linear infinite; will-change: transform;
+}
+@keyframes ecg-spark { from { transform: translateX(-110%); } to { transform: translateX(520%); } }
+
+/* DNA: the helix tile slides upward by exactly one period, forever. */
+.med-dna { -webkit-mask: none; mask: none; background: none; animation: none; overflow: hidden; opacity: 0.6; }
+.med-dna__inner {
+  position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 560px);
+  background: linear-gradient(180deg, var(--hills-a), var(--hills-b) 55%, var(--hills-c));
+  -webkit-mask: url(/marketing/dna-helix.svg) repeat-y 0 0 / 140px 560px;
+  mask: url(/marketing/dna-helix.svg) repeat-y 0 0 / 140px 560px;
+  animation: dna-rise 16s linear infinite; will-change: transform;
+}
+@keyframes dna-rise { to { transform: translateY(-560px); } }
+@media (prefers-reduced-motion: reduce) {
+  .hills-pan, .med-ecg__spark, .med-dna__inner { animation: none; }
+}
+
+/* Security panel: expanding pulse rings (transform + opacity only). */
+.sec-pulse { animation: sec-pulse 3.6s var(--ease-render) infinite; will-change: transform, opacity; }
+.sec-pulse--late { animation-delay: 1.8s; }
+@keyframes sec-pulse { 0% { transform: scale(0.8); opacity: 0.55; } 100% { transform: scale(1.7); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sec-pulse { animation: none; opacity: 0; } }
+
+/* ═══ Snappier timing: content should be there as soon as it scrolls near ═══ */
+[data-reveal="pending"] { translate: 0 16px; }
+[data-reveal="in"] {
+  transition: opacity 0.5s var(--ease-render), translate 0.65s var(--ease-render);
+}
+[data-reveal="in"] [data-stagger] {
+  animation: render-rise 0.55s var(--ease-render) calc(var(--i, 0) * 40ms) both;
+}
+[data-burn="in"] .burn__char {
+  animation:
+    burn-fade 0.4s var(--ease-render) calc(var(--c) * 8ms) both,
+    burn-lift 0.55s var(--ease-render) calc(var(--c) * 8ms) both,
+    burn-focus 0.45s var(--ease-render) calc(var(--c) * 8ms) both;
+}
+.marketing-main h1 {
+  animation:
+    burn-fade 0.55s var(--ease-render) both,
+    burn-lift 0.7s var(--ease-render) both,
+    burn-focus 0.6s var(--ease-render) both;
+}
+.marketing-main h1 + p {
+  animation:
+    burn-fade 0.55s var(--ease-render) 0.08s both,
+    burn-lift 0.7s var(--ease-render) 0.08s both;
+}
+[data-reveal="in"] [data-window] { animation-duration: 0.8s; animation-delay: 0.05s; }
+.marketing-main > section:first-child [data-window] { animation-duration: 0.9s; animation-delay: 0.15s; }
+
+/* Children already animated by framer-motion (they carry an inline opacity)
+   must not get a second, CSS stagger on top. */
+[data-reveal="in"] [data-stagger][style*="opacity"] { animation: none; }
+
+/* ═══ Public site: square corners everywhere ═══
+   Cards, buttons, panels, tags, inputs and images lose their rounding. Only
+   genuinely round things (dots, rings, avatars, orbiting markers) keep it. */
+.render-theme [class*="rounded"]:not([class*="rounded-full"]),
+.render-theme [data-slot="button"],
+.render-theme [data-slot="card"],
+.render-theme [data-slot="badge"],
+.render-theme [data-slot="input"],
+.render-theme .rbtn,
+.render-theme .rpromo-link,
+.render-theme .hero-panel,
+.render-theme .rt-toggle {
+  border-radius: 0 !important;
+}
+.render-theme [data-slot="button"]::before,
+.render-theme .rbtn::before { border-radius: 0; }
+@keyframes render-window-in {
+  0% { clip-path: inset(100% 0 0 0); opacity: 0.4; }
+  100% { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+/* ── Wordmark band above the footer ── */
+.render-theme { --wm-a: #0d0d0d; --wm-b: #6c35f5; --wm-c: #d1327a; }
+.rt-dark .render-theme { --wm-a: #fafafa; --wm-b: #b7a4ff; --wm-c: #ff7fa3; }
+.med-ecg--wordmark { top: 50%; margin-top: -60px; opacity: 0.5; }
+.wm-char { display: inline-block; will-change: transform; cursor: default; transition: color 0.2s, translate 0.35s var(--ease-render); }
+[data-wm="pending"] .wm-char { opacity: 0; }
+[data-wm="in"] .wm-char {
+  animation:
+    wm-in 0.9s var(--ease-render) calc(var(--c) * 55ms) both,
+    wm-wave 5s ease-in-out calc(1.4s + var(--c) * 140ms) infinite;
+}
+.wm-char:hover { translate: 0 -0.1em; color: var(--brand-primary) !important; }
+[data-wm="pending"] .wm-line { scale: 0 1; }
+[data-wm="in"] .wm-line { animation: render-line-x 1.1s var(--ease-render) both; }
+@keyframes wm-in {
+  0% { opacity: 0; translate: 0 0.45em; filter: blur(14px); }
+  100% { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+@keyframes wm-wave { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.05em); } }
+@media (prefers-reduced-motion: reduce) {
+  [data-wm="pending"] .wm-char { opacity: 1; }
+  [data-wm="in"] .wm-char { animation: none; }
+}

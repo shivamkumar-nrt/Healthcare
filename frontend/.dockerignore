@@ -1,0 +1,26 @@
+node_modules
+.next
+.git
+.gitignore
+.env*
+.husky
+.vscode
+*.log
+*.md
+coverage
+artifacts
+certs
+lint-report.json
+dev-err.log
+dev-out.log
+frontend-dev.log
+tsconfig.tsbuildinfo
+
+# Tests never belong in the production image, and one of them breaks the build:
+# src/lib/__fixtures__/test-manifest.ts imports the navigation manifest from
+# ../../../../backend, which is outside this build context and so cannot
+# resolve. Excluding them keeps `next build` type-checking only shipped code,
+# and makes the image smaller for it.
+**/*.test.ts
+**/*.test.tsx
+**/__fixtures__

@@ -1,0 +1,685 @@
+@import 'tailwindcss';
+
+/* Same definition as the tenant frontend's, so a `dark:` utility written in
+   either app means the same thing. The theme provider toggles `.dark` / `.light`
+   on <html>. */
+@custom-variant dark (&:is(.dark *));
+
+/**
+ * The counter's palette, which is the tenant application's palette.
+ *
+ * Every value below is the frontend's own token, copied from
+ * `frontend/src/app/globals.css` rather than eyeballed from a screenshot — the
+ * two apps sit on one host, share a session and are walked between mid-task, so
+ * "close enough" reads as a different product.
+ *
+ * The three `--brand-*` colours are the root of it. A clinic chooses them in
+ * Settings › Branding, the tenant frontend writes them onto <html> at runtime,
+ * and this app does the same (see `brandTheme.ts`). Everything else derives, so
+ * nothing here should restate a brand hex — a clinic that rebrands must repaint
+ * both apps, not one.
+ */
+:root {
+  /* ── Brand, tenant-configurable ────────────────────────────────────── */
+  --brand-primary: #915287;
+  --brand-primary-hover: #6e3d66;
+  --brand-secondary: #57668d;
+  --brand-secondary-hover: #3f4c6e;
+  --brand-accent: #c9a24b;
+
+  /* ── Core surfaces and text ────────────────────────────────────────── */
+  --background: #ffffff;
+  --foreground: oklch(0.145 0 0);
+  --card: #ffffff;
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.95 0.0058 264.53);
+  --secondary-foreground: #030213;
+  --muted: #ececf0;
+  --muted-foreground: #717182;
+  --accent: #e9ebef;
+  --accent-foreground: #030213;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.12);
+  --input: rgba(0, 0, 0, 0.12);
+  --input-background: #f8f8fa;
+  --ring: oklch(0.708 0 0);
+  --radius: 0.625rem;
+
+  /**
+   * Type, exactly as the tenant frontend defines it.
+   *
+   * `--font-size` is the whole scaling lever: every size in both apps is a rem
+   * multiple of it, so one number moves type, spacing and radii together.
+   * 17.3px rather than the browser's 16 puts `text-xs` on 13px — which is what
+   * the product is meant to read at, and why the counter's chips used to
+   * measure 9–11px while the same chip upstairs measured 13.
+   *
+   * All four are overwritten at runtime from Settings › Appearance when the
+   * clinic has chosen something else (see `appearance.ts`). The font stack
+   * defaults to the platform's own, so nothing is downloaded until a clinic
+   * picks a typeface.
+   */
+  /* The frontend's rendered stack, named rather than inherited. Both apps fall
+     back to a Tailwind default here - but they are on different Tailwind
+     majors, and those defaults differ, so inheriting would leave the two
+     looking different for a reason neither file mentions. */
+  /* Pharmacy only (client spec, 24-11-2026): Inter first, the platform stack
+     behind it while the face loads. Settings > Appearance still overrides. */
+  --app-font-family: var(--font-app-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size: 17.3px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  /* The weight and letter-spacing scales are Tailwind's own, as in the
+     frontend: `font-bold` is 700 and `tracking-wide*` widen, because that is
+     what the same classes render upstairs. The one exception is `font-black`,
+     which the frontend never uses - its heaviest weight is `font-bold`. The
+     counter's 63 figure call sites therefore land on 700, the frontend's KPI
+     weight, rather than on a 900 no screen in the product shows.
+     `typography.test.ts` holds these against the frontend's stylesheet. */
+  --font-weight-black: 700;
+
+  /* Read by list screens; 1 is comfortable, <1 compact. */
+  --density-scale: 1;
+  --density-row-height: 2.5rem;
+  --density-cell-padding: 0.5rem;
+
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+
+  /**
+   * A panel lifted off the canvas.
+   *
+   * The tenant frontend sets `--card` equal to `--background` and separates
+   * them with a border, which suits a page of forms. A counter screen is
+   * layered — a till over a canvas, a batch picker over the till — so it needs
+   * one more step. `--surface` is that step, and in dark it is the frontend's
+   * own sidebar elevation rather than a new colour invented here.
+   */
+  --surface: oklch(0.985 0 0);
+  --surface-foreground: var(--foreground);
+
+  /**
+   * Status, which is meaning rather than branding and therefore does not follow
+   * the tenant's colours.
+   *
+   * Taken from the frontend's deep palette — the greens and reds its patient
+   * record already uses, and the terracotta its calendar gives to "waiting" —
+   * so a stock warning at the counter is the same colour as a waiting patient
+   * upstairs. The Tailwind brights these replace (emerald-400, amber-400,
+   * rose-400) belong to no palette in this product.
+   */
+  /* The frontend's green and terracotta, each darkened a couple of percent so a
+     white label on them clears AA. Left as they were, `bg-success` read 4.01:1
+     under white and `bg-warning` 4.32:1 — and warning failed under black too
+     (4.37:1), so it could not be fixed by swapping the label. */
+  --success: #398357;
+  --success-foreground: #ffffff;
+  --success-soft: color-mix(in srgb, var(--success) 12%, #ffffff);
+  --warning: #a9633c;
+  --warning-foreground: #ffffff;
+  --warning-soft: color-mix(in srgb, var(--warning) 12%, #ffffff);
+  --danger: #b8494f;
+  --danger-foreground: #ffffff;
+  --danger-soft: color-mix(in srgb, #b8494f 12%, #ffffff);
+  --info: var(--brand-secondary);
+  --info-foreground: #ffffff;
+  --info-soft: color-mix(in srgb, var(--brand-secondary) 12%, #ffffff);
+
+  /**
+   * The same colours again, for text rather than fills.
+   *
+   * A colour that is legible as a button ground is not automatically legible as
+   * words on the canvas, and this app writes a great deal of coloured text -
+   * batch counts, expiry warnings, totals. Measured rather than judged by eye:
+   * the fills above are the tenant frontend's own values and stay untouched, and
+   * these are darkened only as far as it takes to clear WCAG AA (4.5:1).
+   *
+   * Measured against the *worst* ground each one lands on, which is not the
+   * canvas: a status chip is `bg-danger/20` — a tint of its own colour — sitting
+   * on `--surface` rather than on the bare canvas, and a label tuned for white
+   * fails on that by about a point. The target is therefore a 20% tint over
+   * `--surface` — 30% because that is the strongest tint the app actually uses
+   * (`bg-info/30`), found by counting rather than assumed. Solved to 4.8:1 for
+   * headroom, and re-measured on screen after every change: the first two
+   * passes modelled a 20% tint and left the `/30` chips sitting at 4.20:1.
+   */
+  --primary-emphasis: color-mix(in srgb, var(--brand-primary) 80%, #000000);
+  --info-emphasis: color-mix(in srgb, var(--brand-secondary) 80%, #000000);
+  --success-emphasis: color-mix(in srgb, var(--success) 72%, #000000);
+  --warning-emphasis: color-mix(in srgb, var(--warning) 74%, #000000);
+  --danger-emphasis: color-mix(in srgb, var(--danger) 76%, #000000);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.319 0 0);
+  --input: oklch(0.319 0 0);
+  --input-background: oklch(0.205 0 0);
+  --ring: oklch(0.439 0 0);
+
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+
+  --surface: oklch(0.205 0 0);
+  --surface-foreground: var(--foreground);
+
+  /* Lifted to hold their contrast on a dark canvas, mixed from the same bases
+     rather than re-picked, so the two themes cannot drift apart. */
+  --success: #5cb583;
+  --success-foreground: oklch(0.145 0 0);
+  --success-soft: color-mix(in srgb, #3e8e5f 24%, transparent);
+  --warning: #d08a5f;
+  --warning-foreground: oklch(0.145 0 0);
+  --warning-soft: color-mix(in srgb, #b0673f 24%, transparent);
+  --danger: #d97279;
+  --danger-foreground: oklch(0.145 0 0);
+  --danger-soft: color-mix(in srgb, #b8494f 24%, transparent);
+  /* Deliberately *not* lightened, unlike the status colours above. This one is
+     a brand colour, and its label is chosen from the brand value at runtime -
+     lightening the fill here but not there put white text on a pale fill and
+     took it to 3.04:1. `--info-emphasis` does the lifting for text instead,
+     exactly as `--primary` does. */
+  --info: var(--brand-secondary);
+  --info-foreground: #ffffff;
+  --info-soft: color-mix(in srgb, var(--brand-secondary) 28%, transparent);
+
+  /* Brand plum reads 2.75:1 as text on this canvas and slate-blue 2.69:1 —
+     both fail outright — so the text variants lift toward white. Measured, as
+     in the light block, against a 20% tint of the colour rather than the bare
+     canvas, because that is the ground a status chip actually gives them. */
+  --primary-emphasis: color-mix(in srgb, var(--brand-primary) 46%, #ffffff);
+  --info-emphasis: color-mix(in srgb, var(--brand-secondary) 46%, #ffffff);
+  --success-emphasis: color-mix(in srgb, var(--success) 50%, #ffffff);
+  --warning-emphasis: color-mix(in srgb, var(--warning) 48%, #ffffff);
+  --danger-emphasis: color-mix(in srgb, var(--danger) 48%, #ffffff);
+}
+
+/**
+ * A sidebar or top bar in a colour chosen in the pharmacy's Settings ›
+ * Appearance (`pharmacyAppearance.ts`). Switched on per bar by an attribute on
+ * <html>, light theme only, and done by re-pointing the tokens inside the bar
+ * rather than by restyling its markup: every `bg-card`, `text-foreground`,
+ * `border-border` and hover ground in it then follows the chosen colour, with a
+ * text colour picked to read on it.
+ */
+html.light[data-pharmacy-sidebar] .pharmacy-sidebar,
+html.light[data-pharmacy-topbar] .pharmacy-topbar {
+  color: var(--foreground);
+}
+html.light[data-pharmacy-sidebar] .pharmacy-sidebar {
+  --card: var(--pharmacy-sidebar-bg);
+  --background: var(--pharmacy-sidebar-soft);
+  --foreground: var(--pharmacy-sidebar-fg);
+  --muted-foreground: var(--pharmacy-sidebar-muted);
+  --border: var(--pharmacy-sidebar-border);
+  --muted: var(--pharmacy-sidebar-soft);
+  --accent: var(--pharmacy-sidebar-soft);
+  --secondary: var(--pharmacy-sidebar-soft);
+  --primary-emphasis: var(--pharmacy-sidebar-primary-emphasis);
+}
+html.light[data-pharmacy-topbar] .pharmacy-topbar {
+  --card: var(--pharmacy-topbar-bg);
+  --background: var(--pharmacy-topbar-soft);
+  --foreground: var(--pharmacy-topbar-fg);
+  --muted-foreground: var(--pharmacy-topbar-muted);
+  --border: var(--pharmacy-topbar-border);
+  --muted: var(--pharmacy-topbar-soft);
+  --accent: var(--pharmacy-topbar-soft);
+  --secondary: var(--pharmacy-topbar-soft);
+  --input-background: var(--pharmacy-topbar-soft);
+  --primary-emphasis: var(--pharmacy-topbar-primary-emphasis);
+}
+
+/* A menu or panel that opens out of a coloured bar is page furniture, not
+   part of the bar: it takes the page's own tokens back. They are captured on
+   <html>, where they still hold the page values, before the bar re-points them. */
+html {
+  --page-card: var(--card);
+  --page-card-foreground: var(--card-foreground);
+  --page-popover: var(--popover);
+  --page-popover-foreground: var(--popover-foreground);
+  --page-foreground: var(--foreground);
+  --page-background: var(--background);
+  --page-muted: var(--muted);
+  --page-muted-foreground: var(--muted-foreground);
+  --page-border: var(--border);
+  --page-accent: var(--accent);
+  --page-secondary: var(--secondary);
+  --page-input-background: var(--input-background);
+  --page-primary-emphasis: var(--primary-emphasis);
+}
+.pharmacy-sidebar .pharmacy-popup,
+.pharmacy-topbar .pharmacy-popup {
+  --card: var(--page-card);
+  --card-foreground: var(--page-card-foreground);
+  --popover: var(--page-popover);
+  --popover-foreground: var(--page-popover-foreground);
+  --foreground: var(--page-foreground);
+  --background: var(--page-background);
+  --muted: var(--page-muted);
+  --muted-foreground: var(--page-muted-foreground);
+  --border: var(--page-border);
+  --accent: var(--page-accent);
+  --secondary: var(--page-secondary);
+  --input-background: var(--page-input-background);
+  --primary-emphasis: var(--page-primary-emphasis);
+  color: var(--foreground);
+}
+
+/* The top bar's colour-coded modules (23-11-2026 design). One token each, so
+   a module keeps its colour wherever it is named. White text reads on all. */
+:root {
+  --module-masters: #1d63ed;
+  --module-transactions: #059669;
+  --module-accounts: #7c3aed;
+  --module-books: #ea580c;
+  --module-gst: #0d9488;
+  --module-stocks: #dc2626;
+  --module-reports: #1e3a8a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--brand-primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-secondary-hover: var(--brand-secondary-hover);
+  --color-brand-accent: var(--brand-accent);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-soft: var(--info-soft);
+  --color-primary-emphasis: var(--primary-emphasis);
+  --color-info-emphasis: var(--info-emphasis);
+  --color-success-emphasis: var(--success-emphasis);
+  --color-warning-emphasis: var(--warning-emphasis);
+  --color-danger-emphasis: var(--danger-emphasis);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  /* What `font-sans` means here.
+     This app's page wrappers carry `font-sans` to say "the reading face, not
+     the mono the counter uses for batch codes and figures". Left unmapped it
+     resolved to Tailwind's own stack, so nine pages quietly overrode the
+     clinic's chosen typeface with the platform one. Pointing it at
+     `--app-font-family` makes the class mean what those call sites intend, and
+     keeps it following Settings > Appearance rather than freezing a stack in.
+     Declared `inline` so the `var()` is emitted rather than resolved at build,
+     which is what lets a tenant's choice apply at runtime. */
+  --font-sans: var(--app-font-family);
+  /* `font-mono` (figures, codes, kbd): JetBrains Mono, per the client spec. */
+  --font-mono: var(--font-app-jetbrains-mono), ui-monospace, SFMono-Regular,
+    Menlo, Consolas, "Liberation Mono", monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  /* `rounded-xl` and `rounded-2xl` are used 331 times here and were rendering
+     at 12px and 17px against the frontend's 8.5px. Rather than rewrite every
+     call site, both resolve to the same corner the frontend's cards use; the
+     scale below `lg` is kept so small controls still step down. */
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+}
+
+@layer base {
+  /* Tailwind v4 defaults a bare `border` to `currentcolor`; this app writes
+     thousands of bare borders that meant "the theme's line". */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--border);
+  }
+
+  /* Number inputs stay plain text boxes: no up/down spinner arrows, on the
+     client's request. Typing, keyboard arrows and validation are unchanged. */
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  /**
+   * The document's type system, mirroring the tenant frontend's base layer so
+   * the same markup renders at the same size in both apps. These sit in
+   * `@layer base`, so any Tailwind size utility still overrides them.
+   */
+  html {
+    font-size: var(--font-size);
+  }
+
+  body {
+    font-family: var(--app-font-family);
+    font-weight: var(--font-weight-normal);
+    background-color: var(--background);
+    color: var(--foreground);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  /* Labels and fields at the size the frontend *renders* them, which is not
+     the size its base layer names. The frontend's base rule says `text-base`,
+     but every label and field there is drawn by its `Label` / `Input`
+     components, which set `text-sm` (measured on screen: 15.1px fields,
+     13-15px labels). This app has many bare controls with no component to set
+     that, so the base rule carries it instead - copying the frontend's
+     `text-base` literally would make the counter's fields larger than the
+     EMR's. Weight and line-height are the frontend's own. Any Tailwind size
+     class still wins; these are only the defaults. */
+  label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-normal);
+  }
+
+  /* Not `select`: the frontend leaves it at `normal`, and 1.5 would change
+     the height of every dropdown. */
+  input,
+  textarea {
+    line-height: 1.5;
+  }
+
+  /* One focus style for every field, in the brand colour, instead of a
+     browser outline on some screens and a border change on others. */
+  :where(
+      input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']),
+      select,
+      textarea
+    ):focus-visible {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 18%, transparent);
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  /* A sort button in a table header reads as the header, not as a button. */
+  th button {
+    font: inherit;
+  }
+
+  /* The counter is read at arm's length across a shift; anything set on the
+     canvas has to stay legible rather than merely pass. */
+  ::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+
+  /* Never remove the focus ring — a till is driven by keyboard (F1–F9) as much
+     as by mouse, so the operator has to be able to see where they are. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/**
+ * The layered panels this app is built from.
+ *
+ * Kept as classes rather than migrated away: 133 places use them, and they are
+ * what makes a till read as stacked sheets instead of one flat page. What
+ * changed is that the colour, the line and the blur now come from the theme, so
+ * the same markup is a white card on the light canvas and a lifted slate one in
+ * dark — where before there was a hardcoded slate wash and a pile of
+ * `html.light` overrides fighting it.
+ */
+.glass-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.glass-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease;
+}
+
+/* A hairline darkens on hover; the card does not lift, glow or cast a shadow.
+   The tenant frontend's cards do none of those, and a grid of cards that each
+   jump 2px under the pointer is most of why this app read as a different
+   product. */
+.glass-card:hover {
+  border-color: color-mix(in srgb, var(--foreground) 18%, var(--border));
+}
+
+/* These were coloured glows behind buttons and chips - 20 call sites of them.
+   Nothing in the tenant frontend glows, so they are off. The classes stay so
+   the call sites keep compiling, and so turning them back on is one edit. */
+.glow-primary,
+.glow-cyan {
+  box-shadow: none;
+}
+
+.glow-secondary,
+.glow-purple {
+  box-shadow: 0 0 20px color-mix(in srgb, var(--brand-secondary) 28%, transparent);
+}
+
+/* A slow in-and-out "breath": a slight swell and a soft glow, to draw the eye
+   to a call to action without flashing. Paused on hover so it holds still
+   under the pointer. */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 10px -2px color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+  50% {
+    transform: scale(1.025);
+    box-shadow:
+      0 6px 18px -2px color-mix(in srgb, var(--primary) 50%, transparent),
+      0 0 0 6px color-mix(in srgb, var(--primary) 12%, transparent);
+  }
+}
+
+.animate-breathe {
+  animation: breathe 3s ease-in-out infinite;
+  will-change: transform, box-shadow;
+}
+
+.animate-breathe:hover,
+.animate-breathe:focus-visible {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card,
+  .glass-card:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .animate-breathe {
+    animation: none;
+  }
+}
+
+/**
+ * Printing a bill.
+ *
+ * The print window (ThermalPrintModal) renders a copy of the invoice straight
+ * under <body> as #invoice-print-portal, and sets `data-print-format` on
+ * <body> - THERMAL_80, A5 or A4 - only for the length of a print job. The
+ * paper size itself is an `@page` rule the window injects at the same moment
+ * (see `preparePrint`), because `@page` cannot be scoped to a selector here.
+ *
+ * Everything else is display:none rather than visibility:hidden. Hidden
+ * content still takes up room, and a billing screen hidden that way printed
+ * as a trail of blank A4 pages after the receipt. Any print started without
+ * the attribute - the browser's menu on any other screen - is left alone.
+ */
+#invoice-print-portal {
+  display: none;
+}
+
+@media print {
+  body[data-print-format] {
+    background: #fff !important;
+    color: #000 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body[data-print-format] > :not(#invoice-print-portal) {
+    display: none !important;
+  }
+
+  body[data-print-format] #invoice-print-portal {
+    display: block;
+  }
+
+  /* The roll is a fixed 80 mm, padded inside; the page itself has no margin. */
+  body[data-print-format='THERMAL_80'] #invoice-print-portal .inv-paper {
+    width: 80mm;
+  }
+
+  /* A sheet fills the page box rather than its nominal width, so a margin
+     widened in the print dialog narrows the table instead of clipping it. */
+  body[data-print-format='A5'] #invoice-print-portal .inv-paper,
+  body[data-print-format='A4'] #invoice-print-portal .inv-paper {
+    width: 100%;
+  }
+}
+
+/* Custom Scrollbar — themed, so it is not a dark gutter on a light page. */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/*
+ * Table headers: one size, weight, case and family across the app. Header
+ * cells set their own type in hundreds of places (and sortable ones inherit
+ * the button size), so this sits outside the layers and wins over all of
+ * them, inline weights included. Calendars and printed sheets keep their own.
+ */
+th:not(.inv-paper *, [data-print-sheet] *, [data-slot="calendar"] *, .rdp-root *),
+th:not(.inv-paper *, [data-print-sheet] *, [data-slot="calendar"] *, .rdp-root *) * {
+  font-size: var(--text-base) !important;
+  font-weight: var(--font-weight-medium) !important;
+  font-family: inherit !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}

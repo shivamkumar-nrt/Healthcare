@@ -1,0 +1,64 @@
+[
+  {
+    "id": "1",
+    "name": "Admin",
+    "description": "Full access to all features and settings",
+    "userCount": 2,
+    "permissions": [
+      "Manage Users",
+      "Manage Roles",
+      "Manage Content",
+      "Manage Products",
+      "View Analytics",
+      "Manage Settings",
+      "Delete Data",
+      "Export Data"
+    ],
+    "createdDate": "Nov 1, 2023",
+    "color": "#dc2626"
+  },
+  {
+    "id": "2",
+    "name": "Editor",
+    "description": "Can create, edit, and publish content",
+    "userCount": 3,
+    "permissions": [
+      "Create Content",
+      "Edit Content",
+      "Publish Content",
+      "Manage Media",
+      "View Analytics",
+      "Edit Products"
+    ],
+    "createdDate": "Nov 1, 2023",
+    "color": "#2596be"
+  },
+  {
+    "id": "3",
+    "name": "Contributor",
+    "description": "Can create and edit own content",
+    "userCount": 2,
+    "permissions": [
+      "Create Content",
+      "Edit Own Content",
+      "Upload Media",
+      "View Products"
+    ],
+    "createdDate": "Nov 1, 2023",
+    "color": "#16a34a"
+  },
+  {
+    "id": "4",
+    "name": "Viewer",
+    "description": "Read-only access to content and analytics",
+    "userCount": 3,
+    "permissions": [
+      "View Content",
+      "View Analytics",
+      "View Products",
+      "View Reports"
+    ],
+    "createdDate": "Nov 1, 2023",
+    "color": "#9333ea"
+  }
+]

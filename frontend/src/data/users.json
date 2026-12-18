@@ -1,0 +1,102 @@
+[
+  {
+    "id": "1",
+    "name": "Rahul Sharma",
+    "email": "rahul.sharma@klinivate.com",
+    "role": "Admin",
+    "status": "Active",
+    "lastActive": "2 hours ago",
+    "joinedDate": "Jan 15, 2024",
+    "avatar": "RS"
+  },
+  {
+    "id": "2",
+    "name": "Priya Patel",
+    "email": "priya.patel@klinivate.com",
+    "role": "Editor",
+    "status": "Active",
+    "lastActive": "5 minutes ago",
+    "joinedDate": "Feb 20, 2024",
+    "avatar": "PP"
+  },
+  {
+    "id": "3",
+    "name": "Amit Kumar",
+    "email": "amit.kumar@klinivate.com",
+    "role": "Viewer",
+    "status": "Active",
+    "lastActive": "1 day ago",
+    "joinedDate": "Mar 10, 2024",
+    "avatar": "AK"
+  },
+  {
+    "id": "4",
+    "name": "Sneha Gupta",
+    "email": "sneha.gupta@klinivate.com",
+    "role": "Editor",
+    "status": "Inactive",
+    "lastActive": "2 weeks ago",
+    "joinedDate": "Dec 5, 2023",
+    "avatar": "SG"
+  },
+  {
+    "id": "5",
+    "name": "Vikram Singh",
+    "email": "vikram.singh@klinivate.com",
+    "role": "Admin",
+    "status": "Active",
+    "lastActive": "10 minutes ago",
+    "joinedDate": "Nov 22, 2023",
+    "avatar": "VS"
+  },
+  {
+    "id": "6",
+    "name": "Anjali Desai",
+    "email": "anjali.desai@klinivate.com",
+    "role": "Contributor",
+    "status": "Active",
+    "lastActive": "3 hours ago",
+    "joinedDate": "Jan 8, 2024",
+    "avatar": "AD"
+  },
+  {
+    "id": "7",
+    "name": "Arjun Reddy",
+    "email": "arjun.reddy@klinivate.com",
+    "role": "Viewer",
+    "status": "Active",
+    "lastActive": "1 hour ago",
+    "joinedDate": "Feb 14, 2024",
+    "avatar": "AR"
+  },
+  {
+    "id": "8",
+    "name": "Kavita Iyer",
+    "email": "kavita.iyer@klinivate.com",
+    "role": "Contributor",
+    "status": "Inactive",
+    "lastActive": "1 month ago",
+    "joinedDate": "Oct 18, 2023",
+    "avatar": "KI"
+  },
+  {
+    "id": "9",
+    "name": "Rohan Mehta",
+    "email": "rohan.mehta@klinivate.com",
+    "role": "Editor",
+    "status": "Active",
+    "lastActive": "30 minutes ago",
+    "joinedDate": "Jan 25, 2024",
+    "avatar": "RM"
+  },
+  {
+    "id": "10",
+    "name": "Nisha Kapoor",
+    "email": "nisha.kapoor@klinivate.com",
+    "role": "Viewer",
+    "status": "Active",
+    "lastActive": "4 hours ago",
+    "joinedDate": "Mar 3, 2024",
+    "avatar": "NK"
+  }
+]

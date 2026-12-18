@@ -1,0 +1,746 @@
+{
+ "booking_confirmation": {
+  "email": true,
+  "sms": true,
+  "whatsapp": true,
+  "in_app": true,
+  "push": true,
+  "webhook": false
+ },
+ "appointment_reminder": {
+  "email": true,
+  "sms": true,
+  "whatsapp": true,
+  "in_app": true,
+  "push": true,
+  "webhook": false
+ },
+ "appointment_cancelled": {
+  "email": true,
+  "sms": true,
+  "whatsapp": false,
+  "in_app": true,
+  "push": true,
+  "webhook": false
+ },
+ "appointment_rescheduled": {
+  "email": true,
+  "sms": true,
+  "whatsapp": true,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "no_show_alert": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "waitlist_available": {
+  "email": false,
+  "sms": true,
+  "whatsapp": true,
+  "in_app": true,
+  "push": true,
+  "webhook": false
+ },
+ "new_patient_registered": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "patient_checkin": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": true,
+  "webhook": false
+ },
+ "lab_results_ready": {
+  "email": true,
+  "sms": true,
+  "whatsapp": true,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "prescription_ready": {
+  "email": true,
+  "sms": true,
+  "whatsapp": true,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "document_repository_shared": {
+  "email": true,
+  "sms": false,
+  "whatsapp": true,
+  "in_app": false,
+  "push": false,
+  "webhook": false
+ },
+ "follow_up_due": {
+  "email": true,
+  "sms": true,
+  "whatsapp": true,
+  "in_app": true,
+  "push": true,
+  "webhook": false
+ },
+ "follow_up_booked": {
+  "email": true,
+  "sms": true,
+  "whatsapp": true,
+  "in_app": true,
+  "push": true,
+  "webhook": false
+ },
+ "payment_received": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "payment_due_reminder": {
+  "email": true,
+  "sms": true,
+  "whatsapp": true,
+  "in_app": true,
+  "push": true,
+  "webhook": false
+ },
+ "invoice_generated": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "refund_processed": {
+  "email": true,
+  "sms": true,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "payment_failed": {
+  "email": true,
+  "sms": true,
+  "whatsapp": false,
+  "in_app": true,
+  "push": true,
+  "webhook": false
+ },
+ "subscription_renewal": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "system_maintenance": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "security_alert": {
+  "email": true,
+  "sms": true,
+  "whatsapp": false,
+  "in_app": true,
+  "push": true,
+  "webhook": false
+ },
+ "staff_schedule_change": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "storage_limit_warning": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "announcement_created": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "announcement_updated": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "announcement_deleted": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "support_ticket_created": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "support_ticket_updated": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "support_ticket_message_added": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "support_ticket_status_changed": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "tenant_registered": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "subscription_invoice_paid": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "subscription_expiring_soon": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": true,
+  "webhook": true
+ },
+ "subscription_expired": {
+  "email": true,
+  "sms": true,
+  "whatsapp": false,
+  "in_app": true,
+  "push": true,
+  "webhook": true
+ },
+ "subscription_renewed": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "subscription_overdue": {
+  "email": true,
+  "sms": true,
+  "whatsapp": false,
+  "in_app": true,
+  "push": true,
+  "webhook": true
+ },
+ "pharmacy_low_stock": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "pharmacy_out_of_stock": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": true,
+  "webhook": true
+ },
+ "pharmacy_near_expiry": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "pharmacy_expired": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": true,
+  "webhook": true
+ },
+ "pharmacy_invoice_sent": {
+  "email": true,
+  "sms": false,
+  "whatsapp": true,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "pharmacy_refill_reminder": {
+  "email": true,
+  "sms": false,
+  "whatsapp": true,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "pharmacy_order_ready": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": true,
+  "webhook": true
+ },
+ "pharmacy_owner_digest": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "pharmacy_batch_recall": {
+  "email": true,
+  "sms": true,
+  "whatsapp": true,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "pharmacy_course_review": {
+  "email": true,
+  "sms": false,
+  "whatsapp": true,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "pharmacy_dues_outstanding": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "pharmacy_transfer_overdue": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "pharmacy_scheduled_report": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": false,
+  "push": false,
+  "webhook": false
+ },
+ "pharmacy_shipment_update": {
+  "email": true,
+  "sms": false,
+  "whatsapp": true,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "pharmacy_rfq_sent": {
+  "email": true,
+  "sms": false,
+  "whatsapp": true,
+  "in_app": false,
+  "push": false,
+  "webhook": false
+ },
+ "ipd_admission_confirmed": {
+  "email": true,
+  "sms": true,
+  "whatsapp": true,
+  "in_app": false,
+  "push": false,
+  "webhook": false
+ },
+ "ipd_discharge_completed": {
+  "email": true,
+  "sms": true,
+  "whatsapp": true,
+  "in_app": false,
+  "push": false,
+  "webhook": false
+ },
+ "ipd_bill_ready": {
+  "email": true,
+  "sms": false,
+  "whatsapp": true,
+  "in_app": false,
+  "push": false,
+  "webhook": false
+ },
+ "blood_bank_near_expiry": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "blood_bank_expired": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "blood_bank_critical_stock": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "blood_bank_disposal_pending": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "blood_bank_request_pending": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": true
+ },
+ "staff_appointment_booked": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_appointment_changed": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_patient_arrived": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_consultation_completed": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_payment_received": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_lab_order_created": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_lab_results_to_verify": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_lab_report_ready": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_lab_report_acknowledged": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_prescription_received": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_prescription_dispensed": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_procedure_assigned": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_procedure_signoff": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_plan_approval": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_plan_decision": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_refund_requested": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_refund_decision": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_quotation_approval": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_quotation_decision": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_leave_requested": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_leave_decision": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_referral_received": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_referral_updated": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_onboarding_submitted": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_onboarding_decision": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_account_changed": {
+  "email": true,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_role_change": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_pharmacy_requisition": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_stock_transfer": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_purchase_order": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_chat_message": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_ipd_consult_requested": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "staff_ipd_consult_answered": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ },
+ "tenant_account_changed": {
+  "email": false,
+  "sms": false,
+  "whatsapp": false,
+  "in_app": true,
+  "push": false,
+  "webhook": false
+ }
+}

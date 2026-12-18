@@ -1,0 +1,17 @@
+# Install once:  pip install pre-commit && pre-commit install
+# Run on demand: pre-commit run --all-files
+repos:
+  - repo: local
+    hooks:
+      - id: architecture
+        name: architecture (layers, SQL only in repository)
+        entry: python scripts/check_architecture.py --strict --folders
+        language: system
+        pass_filenames: false
+        files: ^app/modules/
+      - id: ruff-errors
+        name: ruff (syntax errors and undefined names)
+        entry: ruff check --select E9,F63,F7,F82
+        language: system
+        types: [python]
+        # Widen the rule set (e.g. --select F) once existing warnings are cleaned up.

@@ -1,0 +1,119 @@
+[
+  {
+    "id": "dashboard",
+    "label": "Dashboard",
+    "tabs": [
+      { "id": "overview", "label": "Overview", "path": "dashboard/overview" },
+      {
+        "id": "analytics",
+        "label": "Analytics",
+        "path": "dashboard/analytics"
+      },
+      { "id": "reports", "label": "Reports", "path": "dashboard/reports" },
+      { "id": "insights", "label": "Insights", "path": "dashboard/insights" }
+    ]
+  },
+  {
+    "id": "tenants",
+    "label": "Tenants",
+    "tabs": [
+      { "id": "all", "label": "Tenants", "path": "tenants" }
+    ]
+  },
+  {
+    "id": "users",
+    "label": "Accounts",
+    "tabs": [
+      { "id": "all", "label": "Users", "path": "users" },
+      { "id": "roles", "label": "Roles", "path": "users/roles" }
+    ]
+  },
+  {
+    "id": "plans",
+    "label": "Plans",
+    "tabs": [
+      { "id": "all", "label": "Plans", "path": "plans" },
+      { "id": "features", "label": "Features", "path": "plans/features" }
+    ]
+  },
+  {
+    "id": "subscriptions",
+    "label": "Subscriptions",
+    "tabs": [
+      { "id": "all", "label": "Subscriptions", "path": "subscriptions" },
+      {
+        "id": "add-ons",
+        "label": "Add-ons",
+        "path": "subscriptions/add-ons"
+      },
+      {
+        "id": "ai-usage",
+        "label": "AI Usage",
+        "path": "subscriptions/ai-usage"
+      }
+    ]
+  },
+  {
+    "id": "support",
+    "label": "Support",
+    "tabs": [
+      { "id": "tickets", "label": "Tickets", "path": "support/tickets" },
+      {
+        "id": "knowledge-base",
+        "label": "Knowledge Base",
+        "path": "support/knowledge-base"
+      },
+      { "id": "live-chat", "label": "Live Chat", "path": "support/live-chat" }
+    ]
+  },
+  {
+    "id": "cms",
+    "label": "CMS",
+    "tabs": [{ "id": "pages", "label": "Pages", "path": "cms/pages" }]
+  },
+  {
+    "id": "media",
+    "label": "Media",
+    "tabs": [{ "id": "all-media", "label": "All Media", "path": "media/all-media" }]
+  },
+  {
+    "id": "communications",
+    "label": "Communications",
+    "tabs": [
+      {
+        "id": "email-templates",
+        "label": "Email Templates",
+        "path": "communications/email-templates"
+      },
+      {
+        "id": "announcements",
+        "label": "Announcements",
+        "path": "communications/announcements"
+      }
+    ]
+  },
+  {
+    "id": "settings",
+    "label": "Settings",
+    "tabs": [
+      { "id": "branding", "label": "Branding", "path": "settings/branding" },
+      {
+        "id": "payment-gateway",
+        "label": "Payment Gateway",
+        "path": "settings/payment-gateway"
+      },
+      {
+        "id": "email",
+        "label": "Email (SMTP)",
+        "path": "settings/email"
+      },
+      {
+        "id": "ai-providers",
+        "label": "AI Providers",
+        "path": "settings/ai-providers"
+      },
+      { "id": "security", "label": "Security", "path": "settings/security" },
+      { "id": "backup", "label": "Backup & Restore", "path": "settings/backup" }
+    ]
+  }
+]

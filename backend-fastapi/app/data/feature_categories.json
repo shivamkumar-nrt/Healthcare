@@ -1,0 +1,100 @@
+{
+ "categories": {
+  "dashboard": {
+   "label": "Dashboard",
+   "description": "Home dashboards for the clinic and for each role. Every plan needs this — without it users land on an empty app.",
+   "order": 10
+  },
+  "patients": {
+   "label": "Patients",
+   "description": "The patient master record: registration, search and document uploads.",
+   "order": 20
+  },
+  "opd": {
+   "label": "OPD — Outpatient",
+   "description": "Appointment booking, rescheduling and reminders, plus the consultation desk — vitals, diagnosis and prescriptions.",
+   "order": 30
+  },
+  "medical-masters": {
+   "label": "Medical Masters",
+   "description": "The clinic's own reference lists — diagnoses, chief complaints, symptoms, allergies, pre-op checklists and post-op instructions.",
+   "order": 40
+  },
+  "procedures": {
+   "label": "Procedures",
+   "description": "The procedure calendar, the record written up after a sitting, and the log of everything performed.",
+   "order": 50
+  },
+  "procedure-master": {
+   "label": "Procedure Master",
+   "description": "The reference data procedures are run against — rooms and their schedule, packages, and the equipment, consumables, suppliers and purchasing behind them.",
+   "order": 55
+  },
+  "clinical": {
+   "label": "Clinical Records",
+   "description": "Visit notes, treatment plans and medical images, plus the shared clinic document repository with approvals, sharing and audit trail.",
+   "order": 60
+  },
+  "ipd": {
+   "label": "IPD — Inpatient",
+   "description": "Admissions, ward transfers and discharges, with bed allocation and occupancy tracking.",
+   "order": 70
+  },
+  "biomedical": {
+   "label": "Biomedical Equipment",
+   "description": "The hospital-wide equipment register with AMC/CMC contracts and vendors, preventive maintenance, calibration certificates and breakdown complaints.",
+   "order": 75
+  },
+  "blood-bank": {
+   "label": "Blood Bank",
+   "description": "Donors, collection and screening, component stock, cross-match, issue, transfusion and disposal.",
+   "order": 77
+  },
+  "emergency": {
+   "label": "Emergency",
+   "description": "Emergency dashboard, triage queue and ER patient workflows.",
+   "order": 80
+  },
+  "lab": {
+   "label": "Lab & Diagnostics",
+   "description": "Laboratory test orders and results, and radiology orders and reports.",
+   "order": 90
+  },
+  "pharmacy": {
+   "label": "Pharmacy",
+   "description": "Medicine stock and expiry tracking, dispensing against prescriptions, and multiple pharmacy counters.",
+   "order": 100
+  },
+  "inventory": {
+   "label": "Inventory & Purchasing",
+   "description": "General non-pharmacy stock: consumable levels, purchase requests and inter-department transfers.",
+   "order": 110
+  },
+  "billing": {
+   "label": "Billing & Finance",
+   "description": "Invoicing, payment collection and refunds.",
+   "order": 120
+  },
+  "insurance": {
+   "label": "Insurance & TPA",
+   "description": "Insurance claims, cashless workflows, TPA records and settlements.",
+   "order": 130
+  },
+  "communications": {
+   "label": "Help & Support",
+   "description": "Support tickets, knowledge base and patient communication workflows.",
+   "order": 140
+  },
+  "reports": {
+   "label": "Reports & Analytics",
+   "description": "Revenue, patient and operational reporting.",
+   "order": 150
+  },
+  "administration": {
+   "label": "Administration",
+   "description": "Staff records and rosters, roles and permissions, clinic settings and branches, notifications, website CMS and the media library.",
+   "order": 160
+  }
+ },
+ "fallbackOrder": 9000
+}

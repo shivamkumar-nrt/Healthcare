@@ -1,0 +1,2298 @@
+[
+  {
+    "id": "admin:/account/authenticator-setup",
+    "url": "/account/authenticator-setup",
+    "title": "Authenticator Setup",
+    "category": "Account",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/account/edit-profile",
+    "url": "/account/edit-profile",
+    "title": "Edit Profile",
+    "category": "Account",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/account/profile",
+    "url": "/account/profile",
+    "title": "Profile",
+    "category": "Account",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/cms/create-page",
+    "url": "/cms/create-page",
+    "title": "Create Page",
+    "category": "Cms",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/cms/pages",
+    "url": "/cms/pages",
+    "title": "Pages",
+    "category": "Cms",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/communications/announcements",
+    "url": "/communications/announcements",
+    "title": "Announcements",
+    "category": "Help & Support",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/communications/announcements/create",
+    "url": "/communications/announcements/create",
+    "title": "Create",
+    "category": "Help & Support",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/communications/email-templates",
+    "url": "/communications/email-templates",
+    "title": "Email Templates",
+    "category": "Help & Support",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/communications/email-templates/create",
+    "url": "/communications/email-templates/create",
+    "title": "Create",
+    "category": "Help & Support",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/dashboard/analytics",
+    "url": "/dashboard/analytics",
+    "title": "Analytics",
+    "category": "Dashboard",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/dashboard/insights",
+    "url": "/dashboard/insights",
+    "title": "Insights",
+    "category": "Dashboard",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/dashboard/overview",
+    "url": "/dashboard/overview",
+    "title": "Overview",
+    "category": "Dashboard",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/dashboard/reports",
+    "url": "/dashboard/reports",
+    "title": "Reports",
+    "category": "Dashboard",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/media/all-media",
+    "url": "/media/all-media",
+    "title": "All Media",
+    "category": "Media",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/plans",
+    "url": "/plans",
+    "title": "Plans",
+    "category": "Plans",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/plans/create",
+    "url": "/plans/create",
+    "title": "Create",
+    "category": "Plans",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/plans/features",
+    "url": "/plans/features",
+    "title": "Features",
+    "category": "Plans",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/settings/ai-providers",
+    "url": "/settings/ai-providers",
+    "title": "Ai Providers",
+    "category": "Settings",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/settings/backup",
+    "url": "/settings/backup",
+    "title": "Backup",
+    "category": "Settings",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/settings/branding",
+    "url": "/settings/branding",
+    "title": "Branding",
+    "category": "Settings",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/settings/email",
+    "url": "/settings/email",
+    "title": "Email",
+    "category": "Settings",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/settings/payment-gateway",
+    "url": "/settings/payment-gateway",
+    "title": "Payment Gateway",
+    "category": "Settings",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/settings/security",
+    "url": "/settings/security",
+    "title": "Security",
+    "category": "Settings",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/subscriptions",
+    "url": "/subscriptions",
+    "title": "Subscriptions",
+    "category": "Subscriptions",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/subscriptions/add-ons",
+    "url": "/subscriptions/add-ons",
+    "title": "Add Ons",
+    "category": "Subscriptions",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/subscriptions/ai-usage",
+    "url": "/subscriptions/ai-usage",
+    "title": "Ai Usage",
+    "category": "Subscriptions",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/support/knowledge-base",
+    "url": "/support/knowledge-base",
+    "title": "Knowledge Base",
+    "category": "Support",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/support/knowledge-base/create",
+    "url": "/support/knowledge-base/create",
+    "title": "Create",
+    "category": "Support",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/support/live-chat",
+    "url": "/support/live-chat",
+    "title": "Live Chat",
+    "category": "Support",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/support/tickets",
+    "url": "/support/tickets",
+    "title": "Tickets",
+    "category": "Support",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/support/tickets/create",
+    "url": "/support/tickets/create",
+    "title": "Create",
+    "category": "Support",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/tenants",
+    "url": "/tenants",
+    "title": "Tenants",
+    "category": "Tenants",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/tenants/create",
+    "url": "/tenants/create",
+    "title": "Create",
+    "category": "Tenants",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/tenants/domains",
+    "url": "/tenants/domains",
+    "title": "Domains",
+    "category": "Tenants",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/users",
+    "url": "/users",
+    "title": "Users",
+    "category": "Users",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/users/create",
+    "url": "/users/create",
+    "title": "Create",
+    "category": "Users",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/users/roles",
+    "url": "/users/roles",
+    "title": "Roles",
+    "category": "Users",
+    "scope": "admin"
+  },
+  {
+    "id": "admin:/users/roles/create",
+    "url": "/users/roles/create",
+    "title": "Create",
+    "category": "Users",
+    "scope": "admin"
+  },
+  {
+    "id": "tenant:/account/edit-profile",
+    "url": "/account/edit-profile",
+    "title": "Edit Profile",
+    "category": "Account",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/account/notifications",
+    "url": "/account/notifications",
+    "title": "Notifications",
+    "category": "Account",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/account/profile",
+    "url": "/account/profile",
+    "title": "Profile",
+    "category": "Account",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/ai-reporting",
+    "url": "/administration/ai-reporting",
+    "title": "Ai Reporting",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/appearance",
+    "url": "/administration/appearance",
+    "title": "Appearance",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/branches",
+    "url": "/administration/branches",
+    "title": "Branches",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/branches/new",
+    "url": "/administration/branches/new",
+    "title": "New",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/cms",
+    "url": "/administration/cms",
+    "title": "Cms",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/cms/landing-page",
+    "url": "/administration/cms/landing-page",
+    "title": "Landing Page",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/cms/pages",
+    "url": "/administration/cms/pages",
+    "title": "Pages",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/cms/pages/create",
+    "url": "/administration/cms/pages/create",
+    "title": "Create",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/consultation-layout",
+    "url": "/administration/consultation-layout",
+    "title": "Consultation Layout",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/create-role",
+    "url": "/administration/create-role",
+    "title": "Create Role",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/departments",
+    "url": "/administration/departments",
+    "title": "Departments",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/general",
+    "url": "/administration/general",
+    "title": "General",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/holidays",
+    "url": "/administration/holidays",
+    "title": "Holidays",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/integrations",
+    "url": "/administration/integrations",
+    "title": "Integrations",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/media",
+    "url": "/administration/media",
+    "title": "Media",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/notifications",
+    "url": "/administration/notifications",
+    "title": "Notifications",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/payment-gateway",
+    "url": "/administration/payment-gateway",
+    "title": "Payment Gateway",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/pharmacy",
+    "url": "/administration/pharmacy",
+    "title": "Pharmacy",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/roles",
+    "url": "/administration/roles",
+    "title": "Roles",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/roles/create",
+    "url": "/administration/roles/create",
+    "title": "Create",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/schedules",
+    "url": "/administration/schedules",
+    "title": "Schedules",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/schedules/create",
+    "url": "/administration/schedules/create",
+    "title": "Create",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/security",
+    "url": "/administration/security",
+    "title": "Security",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/staff",
+    "url": "/administration/staff",
+    "title": "Staff",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/administration/staff/create",
+    "url": "/administration/staff/create",
+    "title": "Create",
+    "category": "Administration",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/audit/activity",
+    "url": "/audit/activity",
+    "title": "Activity",
+    "category": "Audit",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/audit/data-changes",
+    "url": "/audit/data-changes",
+    "title": "Data Changes",
+    "category": "Audit",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/audit/login-history",
+    "url": "/audit/login-history",
+    "title": "Login History",
+    "category": "Audit",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/billing/ai-usage",
+    "url": "/billing/ai-usage",
+    "title": "Ai Usage",
+    "category": "Billing",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/billing/dashboard",
+    "url": "/billing/dashboard",
+    "title": "Dashboard",
+    "category": "Billing",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/billing/invoices",
+    "url": "/billing/invoices",
+    "title": "Invoices",
+    "category": "Billing",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/billing/invoices/create",
+    "url": "/billing/invoices/create",
+    "title": "Create",
+    "category": "Billing",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/billing/subscription",
+    "url": "/billing/subscription",
+    "title": "Subscription",
+    "category": "Billing",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/biomedical/complaints",
+    "url": "/biomedical/complaints",
+    "title": "Complaints",
+    "category": "Biomedical",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/biomedical/contracts",
+    "url": "/biomedical/contracts",
+    "title": "Contracts",
+    "category": "Biomedical",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/biomedical/dashboard",
+    "url": "/biomedical/dashboard",
+    "title": "Dashboard",
+    "category": "Biomedical",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/biomedical/equipment",
+    "url": "/biomedical/equipment",
+    "title": "Equipment",
+    "category": "Biomedical",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/biomedical/maintenance",
+    "url": "/biomedical/maintenance",
+    "title": "Maintenance",
+    "category": "Biomedical",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/biomedical/reports",
+    "url": "/biomedical/reports",
+    "title": "Reports",
+    "category": "Biomedical",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/biomedical/settings",
+    "url": "/biomedical/settings",
+    "title": "Settings",
+    "category": "Biomedical",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/collections",
+    "url": "/blood-bank/collections",
+    "title": "Collections",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/collections/add",
+    "url": "/blood-bank/collections/add",
+    "title": "Add",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/crossmatch",
+    "url": "/blood-bank/crossmatch",
+    "title": "Crossmatch",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/dashboard",
+    "url": "/blood-bank/dashboard",
+    "title": "Dashboard",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/disposal",
+    "url": "/blood-bank/disposal",
+    "title": "Disposal",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/donors",
+    "url": "/blood-bank/donors",
+    "title": "Donors",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/donors/add",
+    "url": "/blood-bank/donors/add",
+    "title": "Add",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/eligibility",
+    "url": "/blood-bank/eligibility",
+    "title": "Eligibility",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/expiry",
+    "url": "/blood-bank/expiry",
+    "title": "Expiry",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/inventory",
+    "url": "/blood-bank/inventory",
+    "title": "Inventory",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/issues",
+    "url": "/blood-bank/issues",
+    "title": "Issues",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/reports",
+    "url": "/blood-bank/reports",
+    "title": "Reports",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/requests",
+    "url": "/blood-bank/requests",
+    "title": "Requests",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/requests/add",
+    "url": "/blood-bank/requests/add",
+    "title": "Add",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/reservations",
+    "url": "/blood-bank/reservations",
+    "title": "Reservations",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/returns",
+    "url": "/blood-bank/returns",
+    "title": "Returns",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/scan",
+    "url": "/blood-bank/scan",
+    "title": "Scan",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/settings",
+    "url": "/blood-bank/settings",
+    "title": "Settings",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/settings/banks/add",
+    "url": "/blood-bank/settings/banks/add",
+    "title": "Add",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/testing",
+    "url": "/blood-bank/testing",
+    "title": "Testing",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/transfers",
+    "url": "/blood-bank/transfers",
+    "title": "Transfers",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/transfers/add",
+    "url": "/blood-bank/transfers/add",
+    "title": "Add",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/transfusions",
+    "url": "/blood-bank/transfusions",
+    "title": "Transfusions",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/blood-bank/wastage",
+    "url": "/blood-bank/wastage",
+    "title": "Wastage",
+    "category": "Blood Bank",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/branches/branches",
+    "url": "/branches/branches",
+    "title": "Branches",
+    "category": "Branches",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/branches/branches/new",
+    "url": "/branches/branches/new",
+    "title": "New",
+    "category": "Branches",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/call-center/calls",
+    "url": "/call-center/calls",
+    "title": "Calls",
+    "category": "Call Center",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/call-center/dashboard",
+    "url": "/call-center/dashboard",
+    "title": "Dashboard",
+    "category": "Call Center",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/cms/create-page",
+    "url": "/cms/create-page",
+    "title": "Create Page",
+    "category": "Cms",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/cms/landing-page",
+    "url": "/cms/landing-page",
+    "title": "Landing Page",
+    "category": "Cms",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/cms/pages",
+    "url": "/cms/pages",
+    "title": "Pages",
+    "category": "Cms",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/cms/pages/create",
+    "url": "/cms/pages/create",
+    "title": "Create",
+    "category": "Cms",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/communications/call-dashboard",
+    "url": "/communications/call-dashboard",
+    "title": "Call Dashboard",
+    "category": "Help & Support",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/communications/call-logs",
+    "url": "/communications/call-logs",
+    "title": "Call Logs",
+    "category": "Help & Support",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/communications/knowledge-base",
+    "url": "/communications/knowledge-base",
+    "title": "Knowledge Base",
+    "category": "Help & Support",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/communications/tickets",
+    "url": "/communications/tickets",
+    "title": "Tickets",
+    "category": "Help & Support",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/communications/tickets/create",
+    "url": "/communications/tickets/create",
+    "title": "Create",
+    "category": "Help & Support",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/consultations/all-consultations",
+    "url": "/consultations/all-consultations",
+    "title": "All Consultations",
+    "category": "Consultations",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/consultations/follow-ups",
+    "url": "/consultations/follow-ups",
+    "title": "Follow Ups",
+    "category": "Consultations",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/consultations/queue",
+    "url": "/consultations/queue",
+    "title": "Queue",
+    "category": "Consultations",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/dashboard",
+    "url": "/dashboard",
+    "title": "Dashboard",
+    "category": "Dashboard",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/dashboard/overview",
+    "url": "/dashboard/overview",
+    "title": "Overview",
+    "category": "Dashboard",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/emergency/dashboard",
+    "url": "/emergency/dashboard",
+    "title": "Dashboard",
+    "category": "Emergency",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/emergency/patients",
+    "url": "/emergency/patients",
+    "title": "Patients",
+    "category": "Emergency",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/emergency/register",
+    "url": "/emergency/register",
+    "title": "Register",
+    "category": "Emergency",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/emergency/triage",
+    "url": "/emergency/triage",
+    "title": "Triage",
+    "category": "Emergency",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/hospital-infrastructure/manage",
+    "url": "/hospital-infrastructure/manage",
+    "title": "Manage",
+    "category": "Hospital Infrastructure",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/hospital-infrastructure/manage/bed-categories",
+    "url": "/hospital-infrastructure/manage/bed-categories",
+    "title": "Bed Categories",
+    "category": "Hospital Infrastructure",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/hospital-infrastructure/manage/bed-features",
+    "url": "/hospital-infrastructure/manage/bed-features",
+    "title": "Bed Features",
+    "category": "Hospital Infrastructure",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/hospital-infrastructure/manage/beds",
+    "url": "/hospital-infrastructure/manage/beds",
+    "title": "Beds",
+    "category": "Hospital Infrastructure",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/hospital-infrastructure/manage/buildings",
+    "url": "/hospital-infrastructure/manage/buildings",
+    "title": "Buildings",
+    "category": "Hospital Infrastructure",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/hospital-infrastructure/manage/equipment-statuses",
+    "url": "/hospital-infrastructure/manage/equipment-statuses",
+    "title": "Equipment Statuses",
+    "category": "Hospital Infrastructure",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/hospital-infrastructure/manage/features",
+    "url": "/hospital-infrastructure/manage/features",
+    "title": "Features",
+    "category": "Hospital Infrastructure",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/hospital-infrastructure/manage/floors",
+    "url": "/hospital-infrastructure/manage/floors",
+    "title": "Floors",
+    "category": "Hospital Infrastructure",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/hospital-infrastructure/manage/room-statuses",
+    "url": "/hospital-infrastructure/manage/room-statuses",
+    "title": "Room Statuses",
+    "category": "Hospital Infrastructure",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/hospital-infrastructure/manage/room-types",
+    "url": "/hospital-infrastructure/manage/room-types",
+    "title": "Room Types",
+    "category": "Hospital Infrastructure",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/hospital-infrastructure/manage/rooms",
+    "url": "/hospital-infrastructure/manage/rooms",
+    "title": "Rooms",
+    "category": "Hospital Infrastructure",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/hospital-infrastructure/manage/rooms/add",
+    "url": "/hospital-infrastructure/manage/rooms/add",
+    "title": "Add",
+    "category": "Hospital Infrastructure",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/hospital-infrastructure/manage/rooms/schedule",
+    "url": "/hospital-infrastructure/manage/rooms/schedule",
+    "title": "Schedule",
+    "category": "Hospital Infrastructure",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/hospital-infrastructure/manage/wards",
+    "url": "/hospital-infrastructure/manage/wards",
+    "title": "Wards",
+    "category": "Hospital Infrastructure",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/cashless-claims",
+    "url": "/insurance/cashless-claims",
+    "title": "Cashless Claims",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/claim-types",
+    "url": "/insurance/claim-types",
+    "title": "Claim Types",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/claims",
+    "url": "/insurance/claims",
+    "title": "Claims",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/claims/create",
+    "url": "/insurance/claims/create",
+    "title": "Create",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/discharge-authorizations",
+    "url": "/insurance/discharge-authorizations",
+    "title": "Discharge Authorizations",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/documents",
+    "url": "/insurance/documents",
+    "title": "Documents",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/hbp-packages",
+    "url": "/insurance/hbp-packages",
+    "title": "Hbp Packages",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/hospital-mapping",
+    "url": "/insurance/hospital-mapping",
+    "title": "Hospital Mapping",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/patient-links",
+    "url": "/insurance/patient-links",
+    "title": "Patient Links",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/pmjay-settings",
+    "url": "/insurance/pmjay-settings",
+    "title": "Pmjay Settings",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/policies",
+    "url": "/insurance/policies",
+    "title": "Policies",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/policy-coverages",
+    "url": "/insurance/policy-coverages",
+    "title": "Policy Coverages",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/policy-exclusions",
+    "url": "/insurance/policy-exclusions",
+    "title": "Policy Exclusions",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/pre-authorizations",
+    "url": "/insurance/pre-authorizations",
+    "title": "Pre Authorizations",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/provider-types",
+    "url": "/insurance/provider-types",
+    "title": "Provider Types",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/providers",
+    "url": "/insurance/providers",
+    "title": "Providers",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/queries",
+    "url": "/insurance/queries",
+    "title": "Queries",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/reconciliations",
+    "url": "/insurance/reconciliations",
+    "title": "Reconciliations",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/reimbursement-claims",
+    "url": "/insurance/reimbursement-claims",
+    "title": "Reimbursement Claims",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/settlements",
+    "url": "/insurance/settlements",
+    "title": "Settlements",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/sla-rules",
+    "url": "/insurance/sla-rules",
+    "title": "Sla Rules",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/tpa",
+    "url": "/insurance/tpa",
+    "title": "Tpa",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/tpa-mapping",
+    "url": "/insurance/tpa-mapping",
+    "title": "Tpa Mapping",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/insurance/vings-settings",
+    "url": "/insurance/vings-settings",
+    "title": "Vings Settings",
+    "category": "Insurance",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/ipd/admissions",
+    "url": "/ipd/admissions",
+    "title": "Admissions",
+    "category": "Ipd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/ipd/admissions/new",
+    "url": "/ipd/admissions/new",
+    "title": "New",
+    "category": "Ipd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/ipd/beds",
+    "url": "/ipd/beds",
+    "title": "Beds",
+    "category": "Ipd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/ipd/dashboard",
+    "url": "/ipd/dashboard",
+    "title": "Dashboard",
+    "category": "Ipd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/ipd/discharge-process",
+    "url": "/ipd/discharge-process",
+    "title": "Discharge Process",
+    "category": "Ipd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/ipd/discharges",
+    "url": "/ipd/discharges",
+    "title": "Discharges",
+    "category": "Ipd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/ipd/nursing-station",
+    "url": "/ipd/nursing-station",
+    "title": "Nursing Station",
+    "category": "Ipd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/ipd/ot-schedule",
+    "url": "/ipd/ot-schedule",
+    "title": "Ot Schedule",
+    "category": "Ipd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/ipd/pharmacy-issue",
+    "url": "/ipd/pharmacy-issue",
+    "title": "Pharmacy Issue",
+    "category": "Ipd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/ipd/reports",
+    "url": "/ipd/reports",
+    "title": "Reports",
+    "category": "Ipd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/lab/dashboard",
+    "url": "/lab/dashboard",
+    "title": "Dashboard",
+    "category": "Lab",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/lab/orders",
+    "url": "/lab/orders",
+    "title": "Orders",
+    "category": "Lab",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/lab/orders/create",
+    "url": "/lab/orders/create",
+    "title": "Create",
+    "category": "Lab",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/lab/report-settings",
+    "url": "/lab/report-settings",
+    "title": "Report Settings",
+    "category": "Lab",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/lab/result-entry",
+    "url": "/lab/result-entry",
+    "title": "Result Entry",
+    "category": "Lab",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/lab/sample-tracking",
+    "url": "/lab/sample-tracking",
+    "title": "Sample Tracking",
+    "category": "Lab",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/lab/tests",
+    "url": "/lab/tests",
+    "title": "Tests",
+    "category": "Lab",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/lab/tests/create",
+    "url": "/lab/tests/create",
+    "title": "Create",
+    "category": "Lab",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/media/all-media",
+    "url": "/media/all-media",
+    "title": "All Media",
+    "category": "Media",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/medical-masters/allergies",
+    "url": "/medical-masters/allergies",
+    "title": "Allergies",
+    "category": "Medical Masters",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/medical-masters/chief-complaints",
+    "url": "/medical-masters/chief-complaints",
+    "title": "Chief Complaints",
+    "category": "Medical Masters",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/medical-masters/diagnosis",
+    "url": "/medical-masters/diagnosis",
+    "title": "Diagnosis",
+    "category": "Medical Masters",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/medical-masters/post-op-instructions",
+    "url": "/medical-masters/post-op-instructions",
+    "title": "Post Op Instructions",
+    "category": "Medical Masters",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/medical-masters/pre-op-checklists",
+    "url": "/medical-masters/pre-op-checklists",
+    "title": "Pre Op Checklists",
+    "category": "Medical Masters",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/medical-masters/prescription-templates",
+    "url": "/medical-masters/prescription-templates",
+    "title": "Prescription Templates",
+    "category": "Medical Masters",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/medical-masters/services",
+    "url": "/medical-masters/services",
+    "title": "Services",
+    "category": "Medical Masters",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/medical-masters/symptom-durations",
+    "url": "/medical-masters/symptom-durations",
+    "title": "Symptom Durations",
+    "category": "Medical Masters",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/medical-masters/symptom-locations",
+    "url": "/medical-masters/symptom-locations",
+    "title": "Symptom Locations",
+    "category": "Medical Masters",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/medical-masters/symptoms",
+    "url": "/medical-masters/symptoms",
+    "title": "Symptoms",
+    "category": "Medical Masters",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/messaging/message-log",
+    "url": "/messaging/message-log",
+    "title": "Message Log",
+    "category": "Communication",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/messaging/notifications",
+    "url": "/messaging/notifications",
+    "title": "Notifications",
+    "category": "Communication",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/messaging/templates",
+    "url": "/messaging/templates",
+    "title": "Templates",
+    "category": "Communication",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/my-schedule/leaves",
+    "url": "/my-schedule/leaves",
+    "title": "Leaves",
+    "category": "My Schedule",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/my-schedule/leaves/apply",
+    "url": "/my-schedule/leaves/apply",
+    "title": "Apply",
+    "category": "My Schedule",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/my-schedule/weekly",
+    "url": "/my-schedule/weekly",
+    "title": "Weekly",
+    "category": "My Schedule",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/opd/appointments",
+    "url": "/opd/appointments",
+    "title": "Appointments",
+    "category": "Opd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/opd/appointments/create",
+    "url": "/opd/appointments/create",
+    "title": "Create",
+    "category": "Opd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/opd/consultations",
+    "url": "/opd/consultations",
+    "title": "Consultations",
+    "category": "Opd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/opd/dashboard",
+    "url": "/opd/dashboard",
+    "title": "Dashboard",
+    "category": "Opd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/opd/follow-ups",
+    "url": "/opd/follow-ups",
+    "title": "Follow Ups",
+    "category": "Opd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/opd/live-feed",
+    "url": "/opd/live-feed",
+    "title": "Live Feed",
+    "category": "Opd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/opd/prescriptions",
+    "url": "/opd/prescriptions",
+    "title": "Prescriptions",
+    "category": "Opd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/opd/queue",
+    "url": "/opd/queue",
+    "title": "Queue",
+    "category": "Opd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/opd/referrals",
+    "url": "/opd/referrals",
+    "title": "Referrals",
+    "category": "Opd",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/patients",
+    "url": "/patients",
+    "title": "Patients",
+    "category": "Patients",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/patients/all-patients",
+    "url": "/patients/all-patients",
+    "title": "All Patients",
+    "category": "Patients",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/patients/all-patients/create",
+    "url": "/patients/all-patients/create",
+    "title": "Create",
+    "category": "Patients",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/patients/create",
+    "url": "/patients/create",
+    "title": "Create",
+    "category": "Patients",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/bank-reconciliation",
+    "url": "/pharmacy/bank-reconciliation",
+    "title": "Bank Reconciliation",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/cash-bank-book",
+    "url": "/pharmacy/cash-bank-book",
+    "title": "Cash Bank Book",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/companies",
+    "url": "/pharmacy/companies",
+    "title": "Companies",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/company-stock",
+    "url": "/pharmacy/company-stock",
+    "title": "Company Stock",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/compliance",
+    "url": "/pharmacy/compliance",
+    "title": "Compliance",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/daily-reports",
+    "url": "/pharmacy/daily-reports",
+    "title": "Daily Reports",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/dashboard",
+    "url": "/pharmacy/dashboard",
+    "title": "Dashboard",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/data-migration",
+    "url": "/pharmacy/data-migration",
+    "title": "Data Migration",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/dispatch",
+    "url": "/pharmacy/dispatch",
+    "title": "Dispatch",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/duties-taxes",
+    "url": "/pharmacy/duties-taxes",
+    "title": "Duties Taxes",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/entry-books",
+    "url": "/pharmacy/entry-books",
+    "title": "Entry Books",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/estimates",
+    "url": "/pharmacy/estimates",
+    "title": "Estimates",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/expiry",
+    "url": "/pharmacy/expiry",
+    "title": "Expiry",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/final-accounts",
+    "url": "/pharmacy/final-accounts",
+    "title": "Final Accounts",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/financial-analysis",
+    "url": "/pharmacy/financial-analysis",
+    "title": "Financial Analysis",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/goods-receipts",
+    "url": "/pharmacy/goods-receipts",
+    "title": "Goods Receipts",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/gst-returns",
+    "url": "/pharmacy/gst-returns",
+    "title": "Gst Returns",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/hot-keys",
+    "url": "/pharmacy/hot-keys",
+    "title": "Hot Keys",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/in-transit",
+    "url": "/pharmacy/in-transit",
+    "title": "In Transit",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/indents",
+    "url": "/pharmacy/indents",
+    "title": "Indents",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/ledger-master",
+    "url": "/pharmacy/ledger-master",
+    "title": "Ledger Master",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/ledgers",
+    "url": "/pharmacy/ledgers",
+    "title": "Ledgers",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/medicines",
+    "url": "/pharmacy/medicines",
+    "title": "Medicines",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/medicines/create",
+    "url": "/pharmacy/medicines/create",
+    "title": "Create",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/opening-balances",
+    "url": "/pharmacy/opening-balances",
+    "title": "Opening Balances",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/orders",
+    "url": "/pharmacy/orders",
+    "title": "Orders",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/outstandings",
+    "url": "/pharmacy/outstandings",
+    "title": "Outstandings",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/payables",
+    "url": "/pharmacy/payables",
+    "title": "Payables",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/pharmacies",
+    "url": "/pharmacy/pharmacies",
+    "title": "Pharmacies",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/pharmacies/create",
+    "url": "/pharmacy/pharmacies/create",
+    "title": "Create",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/pos",
+    "url": "/pharmacy/pos",
+    "title": "Pos",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/pos-settings",
+    "url": "/pharmacy/pos-settings",
+    "title": "Pos Settings",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/purchase-challan",
+    "url": "/pharmacy/purchase-challan",
+    "title": "Purchase Challan",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/purchase-orders",
+    "url": "/pharmacy/purchase-orders",
+    "title": "Purchase Orders",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/purchase-orders/create",
+    "url": "/pharmacy/purchase-orders/create",
+    "title": "Create",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/purchase-returns",
+    "url": "/pharmacy/purchase-returns",
+    "title": "Purchase Returns",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/rate-discount",
+    "url": "/pharmacy/rate-discount",
+    "title": "Rate Discount",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/refills",
+    "url": "/pharmacy/refills",
+    "title": "Refills",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/reorder",
+    "url": "/pharmacy/reorder",
+    "title": "Reorder",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/replacements",
+    "url": "/pharmacy/replacements",
+    "title": "Replacements",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/reports",
+    "url": "/pharmacy/reports",
+    "title": "Reports",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/reservations",
+    "url": "/pharmacy/reservations",
+    "title": "Reservations",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/sale-returns",
+    "url": "/pharmacy/sale-returns",
+    "title": "Sale Returns",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/sales-dashboard",
+    "url": "/pharmacy/sales-dashboard",
+    "title": "Sales Dashboard",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/sales-records",
+    "url": "/pharmacy/sales-records",
+    "title": "Sales Records",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/salts",
+    "url": "/pharmacy/salts",
+    "title": "Salts",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/stock",
+    "url": "/pharmacy/stock",
+    "title": "Stock",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/stock-take",
+    "url": "/pharmacy/stock-take",
+    "title": "Stock Take",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/storage",
+    "url": "/pharmacy/storage",
+    "title": "Storage",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/substitutions",
+    "url": "/pharmacy/substitutions",
+    "title": "Substitutions",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/suppliers",
+    "url": "/pharmacy/suppliers",
+    "title": "Suppliers",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/suppliers/create",
+    "url": "/pharmacy/suppliers/create",
+    "title": "Create",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/tally-ledger-map",
+    "url": "/pharmacy/tally-ledger-map",
+    "title": "Tally Ledger Map",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/tax-master",
+    "url": "/pharmacy/tax-master",
+    "title": "Tax Master",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/trial-balance",
+    "url": "/pharmacy/trial-balance",
+    "title": "Trial Balance",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/vials",
+    "url": "/pharmacy/vials",
+    "title": "Vials",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/voucher-audit",
+    "url": "/pharmacy/voucher-audit",
+    "title": "Voucher Audit",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/vouchers",
+    "url": "/pharmacy/vouchers",
+    "title": "Vouchers",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/warehouses",
+    "url": "/pharmacy/warehouses",
+    "title": "Warehouses",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/warehouses/create",
+    "url": "/pharmacy/warehouses/create",
+    "title": "Create",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/pharmacy/zero-stock",
+    "url": "/pharmacy/zero-stock",
+    "title": "Zero Stock",
+    "category": "Pharmacy",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedure-master/consumables",
+    "url": "/procedure-master/consumables",
+    "title": "Consumables",
+    "category": "Procedure Master",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedure-master/consumables/add",
+    "url": "/procedure-master/consumables/add",
+    "title": "Add",
+    "category": "Procedure Master",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedure-master/equipment",
+    "url": "/procedure-master/equipment",
+    "title": "Equipment",
+    "category": "Procedure Master",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedure-master/equipment/add",
+    "url": "/procedure-master/equipment/add",
+    "title": "Add",
+    "category": "Procedure Master",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedure-master/packages",
+    "url": "/procedure-master/packages",
+    "title": "Packages",
+    "category": "Procedure Master",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedure-master/packages/add",
+    "url": "/procedure-master/packages/add",
+    "title": "Add",
+    "category": "Procedure Master",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedure-master/purchase-orders",
+    "url": "/procedure-master/purchase-orders",
+    "title": "Purchase Orders",
+    "category": "Procedure Master",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedure-master/purchase-orders/add",
+    "url": "/procedure-master/purchase-orders/add",
+    "title": "Add",
+    "category": "Procedure Master",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedure-master/room-schedule",
+    "url": "/procedure-master/room-schedule",
+    "title": "Room Schedule",
+    "category": "Procedure Master",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedure-master/rooms",
+    "url": "/procedure-master/rooms",
+    "title": "Rooms",
+    "category": "Procedure Master",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedure-master/rooms/add",
+    "url": "/procedure-master/rooms/add",
+    "title": "Add",
+    "category": "Procedure Master",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedure-master/rooms/schedule",
+    "url": "/procedure-master/rooms/schedule",
+    "title": "Schedule",
+    "category": "Procedure Master",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedure-master/suppliers",
+    "url": "/procedure-master/suppliers",
+    "title": "Suppliers",
+    "category": "Procedure Master",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedure-master/suppliers/add",
+    "url": "/procedure-master/suppliers/add",
+    "title": "Add",
+    "category": "Procedure Master",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedures/catalog",
+    "url": "/procedures/catalog",
+    "title": "Catalog",
+    "category": "Procedures",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedures/catalog/add",
+    "url": "/procedures/catalog/add",
+    "title": "Add",
+    "category": "Procedures",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedures/log",
+    "url": "/procedures/log",
+    "title": "Log",
+    "category": "Procedures",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedures/record",
+    "url": "/procedures/record",
+    "title": "Record",
+    "category": "Procedures",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedures/schedule",
+    "url": "/procedures/schedule",
+    "title": "Schedule",
+    "category": "Procedures",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedures/schedule/new",
+    "url": "/procedures/schedule/new",
+    "title": "New",
+    "category": "Procedures",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedures/scheduled",
+    "url": "/procedures/scheduled",
+    "title": "Scheduled",
+    "category": "Procedures",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/procedures/scheduled-list",
+    "url": "/procedures/scheduled-list",
+    "title": "Scheduled List",
+    "category": "Procedures",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/quick-prescribe/pad",
+    "url": "/quick-prescribe/pad",
+    "title": "Pad",
+    "category": "Quick Prescribe",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/reports",
+    "url": "/reports",
+    "title": "Reports",
+    "category": "Reports",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/reports/activity",
+    "url": "/reports/activity",
+    "title": "Activity",
+    "category": "Reports",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/reports/ai",
+    "url": "/reports/ai",
+    "title": "Ai",
+    "category": "Reports",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/reports/appointments",
+    "url": "/reports/appointments",
+    "title": "Appointments",
+    "category": "Reports",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/reports/data-changes",
+    "url": "/reports/data-changes",
+    "title": "Data Changes",
+    "category": "Reports",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/reports/lab",
+    "url": "/reports/lab",
+    "title": "Lab",
+    "category": "Reports",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/reports/login-history",
+    "url": "/reports/login-history",
+    "title": "Login History",
+    "category": "Reports",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/reports/overview",
+    "url": "/reports/overview",
+    "title": "Overview",
+    "category": "Reports",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/reports/patients",
+    "url": "/reports/patients",
+    "title": "Patients",
+    "category": "Reports",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/reports/revenue",
+    "url": "/reports/revenue",
+    "title": "Revenue",
+    "category": "Reports",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/settings/addresses",
+    "url": "/settings/addresses",
+    "title": "Addresses",
+    "category": "Settings",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/settings/addresses/add",
+    "url": "/settings/addresses/add",
+    "title": "Add",
+    "category": "Settings",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/settings/ai-reporting",
+    "url": "/settings/ai-reporting",
+    "title": "Ai Reporting",
+    "category": "Settings",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/settings/departments",
+    "url": "/settings/departments",
+    "title": "Departments",
+    "category": "Settings",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/settings/general",
+    "url": "/settings/general",
+    "title": "General",
+    "category": "Settings",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/settings/integrations",
+    "url": "/settings/integrations",
+    "title": "Integrations",
+    "category": "Settings",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/settings/notifications",
+    "url": "/settings/notifications",
+    "title": "Notifications",
+    "category": "Settings",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/settings/payment-gateway",
+    "url": "/settings/payment-gateway",
+    "title": "Payment Gateway",
+    "category": "Settings",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/settings/security",
+    "url": "/settings/security",
+    "title": "Security",
+    "category": "Settings",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/settings/telecrm",
+    "url": "/settings/telecrm",
+    "title": "Telecrm",
+    "category": "Settings",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/subscription/management",
+    "url": "/subscription/management",
+    "title": "Management",
+    "category": "Subscription",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/support/knowledge-base",
+    "url": "/support/knowledge-base",
+    "title": "Knowledge Base",
+    "category": "Support",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/support/tickets",
+    "url": "/support/tickets",
+    "title": "Tickets",
+    "category": "Support",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/support/tickets/create",
+    "url": "/support/tickets/create",
+    "title": "Create",
+    "category": "Support",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/team/create-role",
+    "url": "/team/create-role",
+    "title": "Create Role",
+    "category": "Team",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/team/roles",
+    "url": "/team/roles",
+    "title": "Roles",
+    "category": "Team",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/team/roles/create",
+    "url": "/team/roles/create",
+    "title": "Create",
+    "category": "Team",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/team/schedules",
+    "url": "/team/schedules",
+    "title": "Schedules",
+    "category": "Team",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/team/schedules/create",
+    "url": "/team/schedules/create",
+    "title": "Create",
+    "category": "Team",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/team/staff",
+    "url": "/team/staff",
+    "title": "Staff",
+    "category": "Team",
+    "scope": "tenant"
+  },
+  {
+    "id": "tenant:/team/staff/create",
+    "url": "/team/staff/create",
+    "title": "Create",
+    "category": "Team",
+    "scope": "tenant"
+  }
+]

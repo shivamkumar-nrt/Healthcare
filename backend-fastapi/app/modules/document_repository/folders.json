@@ -1,0 +1,216 @@
+[
+ {
+  "key": "consent_forms",
+  "label": "Consent Forms",
+  "subfolders": [
+   {
+    "key": "laser_hair_reduction",
+    "label": "Laser Hair Reduction"
+   },
+   {
+    "key": "mnrf",
+    "label": "MNRF"
+   },
+   {
+    "key": "chemical_peel",
+    "label": "Chemical peel"
+   },
+   {
+    "key": "injectable_procedure",
+    "label": "Injectable procedure"
+   },
+   {
+    "key": "biopsy",
+    "label": "Biopsy"
+   },
+   {
+    "key": "minor_surgery",
+    "label": "Minor surgery"
+   },
+   {
+    "key": "hair_transplant",
+    "label": "Hair transplant"
+   },
+   {
+    "key": "photography",
+    "label": "Photography"
+   },
+   {
+    "key": "general_treatment",
+    "label": "General treatment"
+   }
+  ]
+ },
+ {
+  "key": "pre_procedure_instructions",
+  "label": "Pre-Procedure Instructions",
+  "subfolders": [
+   {
+    "key": "laser",
+    "label": "Laser"
+   },
+   {
+    "key": "peel",
+    "label": "Peel"
+   },
+   {
+    "key": "injectable",
+    "label": "Injectable"
+   },
+   {
+    "key": "mnrf",
+    "label": "MNRF"
+   },
+   {
+    "key": "hair_treatment",
+    "label": "Hair treatment"
+   }
+  ]
+ },
+ {
+  "key": "post_procedure_care",
+  "label": "Post-Procedure Care",
+  "subfolders": [
+   {
+    "key": "laser",
+    "label": "Laser"
+   },
+   {
+    "key": "peel",
+    "label": "Peel"
+   },
+   {
+    "key": "mnrf",
+    "label": "MNRF"
+   },
+   {
+    "key": "injectable",
+    "label": "Injectable"
+   },
+   {
+    "key": "rf_cautery",
+    "label": "RF cautery"
+   },
+   {
+    "key": "nail_surgery",
+    "label": "Nail surgery"
+   },
+   {
+    "key": "tattoo_removal",
+    "label": "Tattoo removal"
+   }
+  ]
+ },
+ {
+  "key": "lifestyle_diet_advice",
+  "label": "Lifestyle & Diet Advice",
+  "subfolders": [
+   {
+    "key": "acne",
+    "label": "Acne"
+   },
+   {
+    "key": "hair_fall",
+    "label": "Hair fall"
+   },
+   {
+    "key": "anti_ageing",
+    "label": "Anti-ageing"
+   },
+   {
+    "key": "pigmentation",
+    "label": "Pigmentation"
+   },
+   {
+    "key": "sensitive_skin",
+    "label": "Sensitive skin"
+   },
+   {
+    "key": "sunscreen",
+    "label": "Sunscreen"
+   },
+   {
+    "key": "exercise_yoga",
+    "label": "Exercise/Yoga"
+   }
+  ]
+ },
+ {
+  "key": "patient_education",
+  "label": "Patient Education",
+  "subfolders": [
+   {
+    "key": "acne",
+    "label": "Acne"
+   },
+   {
+    "key": "hair_fall",
+    "label": "Hair fall"
+   },
+   {
+    "key": "melasma",
+    "label": "Melasma"
+   },
+   {
+    "key": "ageing_skin",
+    "label": "Ageing skin"
+   },
+   {
+    "key": "procedure_explainers",
+    "label": "Procedure explainers"
+   },
+   {
+    "key": "treatment_journey",
+    "label": "Treatment journey"
+   }
+  ]
+ },
+ {
+  "key": "investigation_lab_instructions",
+  "label": "Investigation & Lab Instructions",
+  "subfolders": [
+   {
+    "key": "hair_fall_panel",
+    "label": "Hair fall panel"
+   },
+   {
+    "key": "acne_panel",
+    "label": "Acne panel"
+   },
+   {
+    "key": "isotretinoin_blood_test",
+    "label": "Isotretinoin blood test"
+   },
+   {
+    "key": "autoimmune_inflammatory_workup",
+    "label": "Autoimmune/inflammatory workup"
+   }
+  ]
+ },
+ {
+  "key": "internal_clinic_documents",
+  "label": "Internal Clinic Documents",
+  "subfolders": [
+   {
+    "key": "sops",
+    "label": "SOPs"
+   },
+   {
+    "key": "staff_scripts",
+    "label": "Staff scripts"
+   },
+   {
+    "key": "counselling_scripts",
+    "label": "Counselling scripts"
+   },
+   {
+    "key": "procedure_checklists",
+    "label": "Procedure checklists"
+   },
+   {
+    "key": "follow_up_templates",
+    "label": "Follow-up templates"
+   }
+  ]
+ }
+]

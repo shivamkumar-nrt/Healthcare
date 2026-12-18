@@ -1,0 +1,1505 @@
+[
+ {
+  "eventId": "booking_confirmation",
+  "label": "Booking confirmation",
+  "description": "Sent when an appointment or a reception visit (consultation and/or procedure) is booked or marked confirmed.",
+  "category": "appointments",
+  "channels": [
+   "whatsapp",
+   "sms",
+   "email"
+  ],
+  "languages": [
+   "en"
+  ],
+  "singleMessage": false,
+  "scheduled": false,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "doctorName",
+    "label": "Doctor name",
+    "sample": "Dr Meera Sharma"
+   },
+   {
+    "name": "appointmentDate",
+    "label": "Appointment date",
+    "sample": "Fri, 24 Oct"
+   },
+   {
+    "name": "appointmentTime",
+    "label": "Appointment time",
+    "sample": "10:30"
+   },
+   {
+    "name": "visitMode",
+    "label": "Visit mode",
+    "sample": "In-Person"
+   },
+   {
+    "name": "appointmentStatus",
+    "label": "Appointment status",
+    "sample": "Upcoming"
+   },
+   {
+    "name": "branchName",
+    "label": "Branch",
+    "sample": "Andheri West"
+   },
+   {
+    "name": "bookingReference",
+    "label": "Booking reference",
+    "sample": "BK-7Q2M"
+   },
+   {
+    "name": "visitDetails",
+    "label": "Visit details (consultation / procedure lines)",
+    "sample": "1️⃣ *Consultation — Dr Meera Sharma*\n🗓 Fri, 24 Oct • 10:30\n📍 Andheri West"
+   },
+   {
+    "name": "payableAmount",
+    "label": "Payable at visit",
+    "sample": "₹800"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "Appointment confirmed — {{clinicName}}",
+     "body": "Namaste {{patientName}}! 🙏\nYour appointment at *{{clinicName}}* is confirmed ✨\n\n{{#if bookingReference}}\n🔗 Booking ref: {{bookingReference}}\n\n{{/if}}\n{{visitDetails}}\n\n{{#if payableAmount}}\n💳 Payable at visit: {{payableAmount}}\n\n{{/if}}\nTo reschedule, reply here or call the clinic.\n– Team {{clinicName}}"
+    },
+    "sms": {
+     "subject": "Appointment confirmed — {{clinicName}}",
+     "body": "Dear {{patientName}}, your appointment at {{clinicName}} with {{doctorName}} on {{appointmentDate}} at {{appointmentTime}} is confirmed.{{#if bookingReference}} Ref {{bookingReference}}.{{/if}}"
+    },
+    "email": {
+     "subject": "Appointment confirmed — {{clinicName}}",
+     "body": "Hello {{patientName}},\n\nYour appointment is confirmed.\n\n{{visitDetails}}{{#if payableAmount}}\n\nPayable at visit: {{payableAmount}}{{/if}}\n\nTo reschedule, reply to this email or call the clinic.\n\nRegards,\nTeam {{clinicName}}"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "follow_up_booked",
+  "label": "Follow-up booking",
+  "description": "Sent when the doctor books (or moves) a follow-up visit from the consultation.",
+  "category": "appointments",
+  "channels": [
+   "whatsapp",
+   "sms",
+   "email"
+  ],
+  "languages": [
+   "en"
+  ],
+  "singleMessage": false,
+  "scheduled": false,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "doctorName",
+    "label": "Doctor name",
+    "sample": "Dr Meera Sharma"
+   },
+   {
+    "name": "appointmentDate",
+    "label": "Appointment date",
+    "sample": "Fri, 24 Oct"
+   },
+   {
+    "name": "appointmentTime",
+    "label": "Appointment time",
+    "sample": "10:30"
+   },
+   {
+    "name": "visitMode",
+    "label": "Visit mode",
+    "sample": "In-Person"
+   },
+   {
+    "name": "appointmentStatus",
+    "label": "Appointment status",
+    "sample": "Upcoming"
+   },
+   {
+    "name": "branchName",
+    "label": "Branch",
+    "sample": "Andheri West"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "Follow-up booked — {{clinicName}}",
+     "body": "Namaste {{patientName}}! 🙏\nYour follow-up with *{{doctorName}}* is booked.\n🗓 {{appointmentDate}} • {{appointmentTime}}\n\nTo reschedule, reply here or call the clinic.\n– Team {{clinicName}}"
+    },
+    "sms": {
+     "subject": "Follow-up booked — {{clinicName}}",
+     "body": "Dear {{patientName}}, your follow-up with {{doctorName}} at {{clinicName}} is booked for {{appointmentDate}} at {{appointmentTime}}."
+    },
+    "email": {
+     "subject": "Follow-up booked — {{clinicName}}",
+     "body": "Hello {{patientName}},\n\nYour follow-up with {{doctorName}} is booked for {{appointmentDate}} at {{appointmentTime}}.\n\nRegards,\nTeam {{clinicName}}"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "appointment_reminder",
+  "label": "Booking reminder",
+  "description": "Sent automatically before an upcoming appointment (the day before, and a few hours before).",
+  "category": "appointments",
+  "channels": [
+   "whatsapp",
+   "sms",
+   "email"
+  ],
+  "languages": [
+   "en"
+  ],
+  "singleMessage": false,
+  "scheduled": true,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "doctorName",
+    "label": "Doctor name",
+    "sample": "Dr Meera Sharma"
+   },
+   {
+    "name": "appointmentDate",
+    "label": "Appointment date",
+    "sample": "Fri, 24 Oct"
+   },
+   {
+    "name": "appointmentTime",
+    "label": "Appointment time",
+    "sample": "10:30"
+   },
+   {
+    "name": "visitMode",
+    "label": "Visit mode",
+    "sample": "In-Person"
+   },
+   {
+    "name": "appointmentStatus",
+    "label": "Appointment status",
+    "sample": "Upcoming"
+   },
+   {
+    "name": "branchName",
+    "label": "Branch",
+    "sample": "Andheri West"
+   },
+   {
+    "name": "reminderWindow",
+    "label": "When (e.g. tomorrow / in 2 hours)",
+    "sample": "tomorrow"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "Appointment reminder — {{clinicName}}",
+     "body": "Namaste {{patientName}}! 🙏\nA reminder that your appointment with *{{doctorName}}* is {{reminderWindow}}.\n🗓 {{appointmentDate}} • {{appointmentTime}}\n\nPlease arrive 10 min early. To reschedule, reply here or call the clinic.\n– Team {{clinicName}}"
+    },
+    "sms": {
+     "subject": "Appointment reminder — {{clinicName}}",
+     "body": "Reminder: {{patientName}}, your appointment with {{doctorName}} at {{clinicName}} is {{reminderWindow}}, {{appointmentDate}} at {{appointmentTime}}."
+    },
+    "email": {
+     "subject": "Appointment reminder — {{clinicName}}",
+     "body": "Hello {{patientName}},\n\nA reminder that your appointment with {{doctorName}} is {{reminderWindow}}: {{appointmentDate}} at {{appointmentTime}}.\n\nPlease arrive 10 minutes early.\n\nRegards,\nTeam {{clinicName}}"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "follow_up_due",
+  "label": "Follow-up reminder",
+  "description": "Sent automatically the day before a follow-up visit the doctor advised.",
+  "category": "appointments",
+  "channels": [
+   "whatsapp",
+   "sms",
+   "email"
+  ],
+  "languages": [
+   "en"
+  ],
+  "singleMessage": false,
+  "scheduled": true,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "doctorName",
+    "label": "Doctor name",
+    "sample": "Dr Meera Sharma"
+   },
+   {
+    "name": "appointmentDate",
+    "label": "Appointment date",
+    "sample": "Fri, 24 Oct"
+   },
+   {
+    "name": "appointmentTime",
+    "label": "Appointment time",
+    "sample": "10:30"
+   },
+   {
+    "name": "visitMode",
+    "label": "Visit mode",
+    "sample": "In-Person"
+   },
+   {
+    "name": "appointmentStatus",
+    "label": "Appointment status",
+    "sample": "Upcoming"
+   },
+   {
+    "name": "branchName",
+    "label": "Branch",
+    "sample": "Andheri West"
+   },
+   {
+    "name": "reminderWindow",
+    "label": "When (e.g. tomorrow / in 2 hours)",
+    "sample": "tomorrow"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "Follow-up reminder — {{clinicName}}",
+     "body": "Namaste {{patientName}}! 🙏\nYour follow-up with *{{doctorName}}* is {{reminderWindow}}.\n🗓 {{appointmentDate}} • {{appointmentTime}}\n\nTo reschedule, reply here or call the clinic.\n– Team {{clinicName}}"
+    },
+    "sms": {
+     "subject": "Follow-up reminder — {{clinicName}}",
+     "body": "Reminder: {{patientName}}, your follow-up with {{doctorName}} at {{clinicName}} is {{reminderWindow}}, {{appointmentDate}} at {{appointmentTime}}."
+    },
+    "email": {
+     "subject": "Follow-up reminder — {{clinicName}}",
+     "body": "Hello {{patientName}},\n\nYour follow-up with {{doctorName}} is {{reminderWindow}}: {{appointmentDate}} at {{appointmentTime}}.\n\nRegards,\nTeam {{clinicName}}"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "appointment_rescheduled",
+  "label": "Appointment rescheduled",
+  "description": "Sent when an appointment is moved to a new date or time.",
+  "category": "appointments",
+  "channels": [
+   "whatsapp",
+   "sms",
+   "email"
+  ],
+  "languages": [
+   "en"
+  ],
+  "singleMessage": false,
+  "scheduled": false,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "doctorName",
+    "label": "Doctor name",
+    "sample": "Dr Meera Sharma"
+   },
+   {
+    "name": "appointmentDate",
+    "label": "Appointment date",
+    "sample": "Fri, 24 Oct"
+   },
+   {
+    "name": "appointmentTime",
+    "label": "Appointment time",
+    "sample": "10:30"
+   },
+   {
+    "name": "visitMode",
+    "label": "Visit mode",
+    "sample": "In-Person"
+   },
+   {
+    "name": "appointmentStatus",
+    "label": "Appointment status",
+    "sample": "Upcoming"
+   },
+   {
+    "name": "branchName",
+    "label": "Branch",
+    "sample": "Andheri West"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "{{clinicName}} appointment rescheduled",
+     "body": "Your appointment with {{doctorName}} has been moved to {{appointmentDate}} at {{appointmentTime}}."
+    },
+    "sms": {
+     "subject": "{{clinicName}} appointment rescheduled",
+     "body": "Your appointment with {{doctorName}} has been moved to {{appointmentDate}} at {{appointmentTime}}. - {{clinicName}}"
+    },
+    "email": {
+     "subject": "{{clinicName}} appointment rescheduled",
+     "body": "Hello {{patientName}},\n\nYour appointment with {{doctorName}} has been moved to {{appointmentDate}} at {{appointmentTime}}.\n\nRegards,\nTeam {{clinicName}}"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "appointment_cancelled",
+  "label": "Appointment cancelled",
+  "description": "Sent when an appointment is cancelled.",
+  "category": "appointments",
+  "channels": [
+   "whatsapp",
+   "sms",
+   "email"
+  ],
+  "languages": [
+   "en"
+  ],
+  "singleMessage": false,
+  "scheduled": false,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "doctorName",
+    "label": "Doctor name",
+    "sample": "Dr Meera Sharma"
+   },
+   {
+    "name": "appointmentDate",
+    "label": "Appointment date",
+    "sample": "Fri, 24 Oct"
+   },
+   {
+    "name": "appointmentTime",
+    "label": "Appointment time",
+    "sample": "10:30"
+   },
+   {
+    "name": "visitMode",
+    "label": "Visit mode",
+    "sample": "In-Person"
+   },
+   {
+    "name": "appointmentStatus",
+    "label": "Appointment status",
+    "sample": "Upcoming"
+   },
+   {
+    "name": "branchName",
+    "label": "Branch",
+    "sample": "Andheri West"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "{{clinicName}} appointment cancelled",
+     "body": "Your appointment with {{doctorName}} on {{appointmentDate}} at {{appointmentTime}} is now Cancelled."
+    },
+    "sms": {
+     "subject": "{{clinicName}} appointment cancelled",
+     "body": "Your appointment with {{doctorName}} on {{appointmentDate}} at {{appointmentTime}} is cancelled. - {{clinicName}}"
+    },
+    "email": {
+     "subject": "{{clinicName}} appointment cancelled",
+     "body": "Hello {{patientName}},\n\nYour appointment with {{doctorName}} on {{appointmentDate}} at {{appointmentTime}} has been cancelled.\n\nRegards,\nTeam {{clinicName}}"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "patient_checkin",
+  "label": "Patient checked in",
+  "description": "Sent when reception marks the patient as arrived.",
+  "category": "appointments",
+  "channels": [
+   "whatsapp",
+   "sms",
+   "email"
+  ],
+  "languages": [
+   "en"
+  ],
+  "singleMessage": false,
+  "scheduled": false,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "doctorName",
+    "label": "Doctor name",
+    "sample": "Dr Meera Sharma"
+   },
+   {
+    "name": "appointmentDate",
+    "label": "Appointment date",
+    "sample": "Fri, 24 Oct"
+   },
+   {
+    "name": "appointmentTime",
+    "label": "Appointment time",
+    "sample": "10:30"
+   },
+   {
+    "name": "visitMode",
+    "label": "Visit mode",
+    "sample": "In-Person"
+   },
+   {
+    "name": "appointmentStatus",
+    "label": "Appointment status",
+    "sample": "Upcoming"
+   },
+   {
+    "name": "branchName",
+    "label": "Branch",
+    "sample": "Andheri West"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "{{clinicName}} check-in",
+     "body": "Your appointment with {{doctorName}} on {{appointmentDate}} at {{appointmentTime}} is now {{appointmentStatus}}."
+    },
+    "sms": {
+     "subject": "{{clinicName}} check-in",
+     "body": "Welcome {{patientName}}, you are checked in for {{doctorName}} at {{clinicName}}."
+    },
+    "email": {
+     "subject": "{{clinicName}} check-in",
+     "body": "Hello {{patientName}},\n\nYou are checked in for your appointment with {{doctorName}} at {{appointmentTime}}.\n\nRegards,\nTeam {{clinicName}}"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "no_show_alert",
+  "label": "Missed appointment",
+  "description": "Sent when an appointment is marked as a no-show.",
+  "category": "appointments",
+  "channels": [
+   "whatsapp",
+   "sms",
+   "email"
+  ],
+  "languages": [
+   "en"
+  ],
+  "singleMessage": false,
+  "scheduled": false,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "doctorName",
+    "label": "Doctor name",
+    "sample": "Dr Meera Sharma"
+   },
+   {
+    "name": "appointmentDate",
+    "label": "Appointment date",
+    "sample": "Fri, 24 Oct"
+   },
+   {
+    "name": "appointmentTime",
+    "label": "Appointment time",
+    "sample": "10:30"
+   },
+   {
+    "name": "visitMode",
+    "label": "Visit mode",
+    "sample": "In-Person"
+   },
+   {
+    "name": "appointmentStatus",
+    "label": "Appointment status",
+    "sample": "Upcoming"
+   },
+   {
+    "name": "branchName",
+    "label": "Branch",
+    "sample": "Andheri West"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "{{clinicName}} missed appointment",
+     "body": "Your appointment with {{doctorName}} on {{appointmentDate}} at {{appointmentTime}} is now Cancelled."
+    },
+    "sms": {
+     "subject": "{{clinicName}} missed appointment",
+     "body": "We missed you today, {{patientName}}. Please call {{clinicName}} to book a new time with {{doctorName}}."
+    },
+    "email": {
+     "subject": "{{clinicName}} missed appointment",
+     "body": "Hello {{patientName}},\n\nWe missed you at your appointment with {{doctorName}} on {{appointmentDate}} at {{appointmentTime}}. Please call us to book a new time.\n\nRegards,\nTeam {{clinicName}}"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "prescription_ready",
+  "label": "Prescription ready",
+  "description": "Sent when the doctor signs the prescription after a consultation.",
+  "category": "clinical",
+  "channels": [
+   "whatsapp",
+   "sms",
+   "email"
+  ],
+  "languages": [
+   "en"
+  ],
+  "singleMessage": false,
+  "scheduled": false,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "doctorName",
+    "label": "Doctor name",
+    "sample": "Dr Meera Sharma"
+   },
+   {
+    "name": "appointmentDate",
+    "label": "Appointment date",
+    "sample": "Fri, 24 Oct"
+   },
+   {
+    "name": "appointmentTime",
+    "label": "Appointment time",
+    "sample": "10:30"
+   },
+   {
+    "name": "visitMode",
+    "label": "Visit mode",
+    "sample": "In-Person"
+   },
+   {
+    "name": "appointmentStatus",
+    "label": "Appointment status",
+    "sample": "Upcoming"
+   },
+   {
+    "name": "branchName",
+    "label": "Branch",
+    "sample": "Andheri West"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "{{clinicName}} prescription ready",
+     "body": "Your prescription from {{doctorName}} is now available in your portal."
+    },
+    "sms": {
+     "subject": "{{clinicName}} prescription ready",
+     "body": "Your prescription from {{doctorName}} is now available in your {{clinicName}} patient portal."
+    },
+    "email": {
+     "subject": "{{clinicName}} prescription ready",
+     "body": "Hello {{patientName}},\n\nYour prescription from {{doctorName}} is now available in your patient portal.\n\nRegards,\nTeam {{clinicName}}"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "lab_results_ready",
+  "label": "Lab report ready",
+  "description": "Sent when a lab report is verified. The email carries the report PDF.",
+  "category": "clinical",
+  "channels": [
+   "whatsapp",
+   "sms",
+   "email"
+  ],
+  "languages": [
+   "en"
+  ],
+  "singleMessage": false,
+  "scheduled": false,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "doctorName",
+    "label": "Doctor name",
+    "sample": "Dr Meera Sharma"
+   },
+   {
+    "name": "orderReference",
+    "label": "Lab order",
+    "sample": "LAB-2026-0311"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "Lab report ready",
+     "body": "Your lab report (order {{orderReference}}) is now available."
+    },
+    "sms": {
+     "subject": "Lab report ready",
+     "body": "Your lab report (order {{orderReference}}) is now available. - {{clinicName}}"
+    },
+    "email": {
+     "subject": "Lab report ready",
+     "body": "Hello {{patientName}},\n\nYour lab report (order {{orderReference}}) is now available. The report is attached.\n\nRegards,\nTeam {{clinicName}}"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "invoice_generated",
+  "label": "Bill generated",
+  "description": "Sent when an invoice is raised for the patient.",
+  "category": "billing",
+  "channels": [
+   "whatsapp",
+   "sms",
+   "email"
+  ],
+  "languages": [
+   "en"
+  ],
+  "singleMessage": false,
+  "scheduled": false,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "invoiceNumber",
+    "label": "Invoice number",
+    "sample": "INV-2026-0142"
+   },
+   {
+    "name": "invoiceDate",
+    "label": "Invoice date",
+    "sample": "22 Oct 2026"
+   },
+   {
+    "name": "totalAmount",
+    "label": "Bill total",
+    "sample": "₹2,500"
+   },
+   {
+    "name": "amountDue",
+    "label": "Amount due",
+    "sample": "₹1,000"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "{{clinicName}} invoice ready",
+     "body": "Invoice {{invoiceNumber}} dated {{invoiceDate}} is now available in your portal."
+    },
+    "sms": {
+     "subject": "{{clinicName}} invoice ready",
+     "body": "Invoice {{invoiceNumber}} dated {{invoiceDate}} for {{totalAmount}} is ready. - {{clinicName}}"
+    },
+    "email": {
+     "subject": "{{clinicName}} invoice ready",
+     "body": "Hello {{patientName}},\n\nInvoice {{invoiceNumber}} dated {{invoiceDate}} is now available in your portal. Amount due: {{amountDue}}.\n\nRegards,\nTeam {{clinicName}}"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "payment_received",
+  "label": "Payment confirmation",
+  "description": "Sent when a payment against a bill is received.",
+  "category": "billing",
+  "channels": [
+   "whatsapp",
+   "sms",
+   "email"
+  ],
+  "languages": [
+   "en"
+  ],
+  "singleMessage": false,
+  "scheduled": false,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "invoiceNumber",
+    "label": "Invoice number",
+    "sample": "INV-2026-0142"
+   },
+   {
+    "name": "invoiceDate",
+    "label": "Invoice date",
+    "sample": "22 Oct 2026"
+   },
+   {
+    "name": "totalAmount",
+    "label": "Bill total",
+    "sample": "₹2,500"
+   },
+   {
+    "name": "amountDue",
+    "label": "Amount due",
+    "sample": "₹1,000"
+   },
+   {
+    "name": "amountPaid",
+    "label": "Amount paid",
+    "sample": "₹1,500"
+   },
+   {
+    "name": "paymentMethod",
+    "label": "Payment method",
+    "sample": "UPI"
+   },
+   {
+    "name": "paymentDate",
+    "label": "Payment date",
+    "sample": "22 Oct 2026"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "{{clinicName}} payment received",
+     "body": "Payment for invoice {{invoiceNumber}} was received successfully."
+    },
+    "sms": {
+     "subject": "{{clinicName}} payment received",
+     "body": "Payment {{#if amountPaid}}of {{amountPaid}} {{/if}}for invoice {{invoiceNumber}} received. Thank you. - {{clinicName}}"
+    },
+    "email": {
+     "subject": "{{clinicName}} payment received",
+     "body": "Hello {{patientName}},\n\nPayment for invoice {{invoiceNumber}} was received successfully.\n\nRegards,\nTeam {{clinicName}}"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "payment_due_reminder",
+  "label": "Pending bill reminder",
+  "description": "Sent automatically for unpaid bills: a few days after the bill, then weekly, up to three times.",
+  "category": "billing",
+  "channels": [
+   "whatsapp",
+   "sms",
+   "email"
+  ],
+  "languages": [
+   "en"
+  ],
+  "singleMessage": false,
+  "scheduled": true,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "invoiceNumber",
+    "label": "Invoice number",
+    "sample": "INV-2026-0142"
+   },
+   {
+    "name": "invoiceDate",
+    "label": "Invoice date",
+    "sample": "22 Oct 2026"
+   },
+   {
+    "name": "totalAmount",
+    "label": "Bill total",
+    "sample": "₹2,500"
+   },
+   {
+    "name": "amountDue",
+    "label": "Amount due",
+    "sample": "₹1,000"
+   },
+   {
+    "name": "daysOutstanding",
+    "label": "Days outstanding",
+    "sample": "7"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "Pending bill — {{clinicName}}",
+     "body": "Namaste {{patientName}} 🙏\nA gentle reminder that {{amountDue}} is pending on bill {{invoiceNumber}} dated {{invoiceDate}}.\nYou can pay at the clinic or from your patient portal.\n– Team {{clinicName}}"
+    },
+    "sms": {
+     "subject": "Pending bill — {{clinicName}}",
+     "body": "Dear {{patientName}}, {{amountDue}} is pending on bill {{invoiceNumber}} dated {{invoiceDate}}. - {{clinicName}}"
+    },
+    "email": {
+     "subject": "Pending bill {{invoiceNumber}} — {{clinicName}}",
+     "body": "Hello {{patientName}},\n\nA gentle reminder that {{amountDue}} is pending on bill {{invoiceNumber}} dated {{invoiceDate}}. You can pay at the clinic or from your patient portal.\n\nRegards,\nTeam {{clinicName}}"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "refund_processed",
+  "label": "Refund update",
+  "description": "Sent when a refund is requested, approved or declined on a bill.",
+  "category": "billing",
+  "channels": [
+   "whatsapp",
+   "sms",
+   "email"
+  ],
+  "languages": [
+   "en"
+  ],
+  "singleMessage": false,
+  "scheduled": false,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "invoiceNumber",
+    "label": "Invoice number",
+    "sample": "INV-2026-0142"
+   },
+   {
+    "name": "invoiceDate",
+    "label": "Invoice date",
+    "sample": "22 Oct 2026"
+   },
+   {
+    "name": "totalAmount",
+    "label": "Bill total",
+    "sample": "₹2,500"
+   },
+   {
+    "name": "amountDue",
+    "label": "Amount due",
+    "sample": "₹1,000"
+   },
+   {
+    "name": "refundAmount",
+    "label": "Refund amount",
+    "sample": "₹500"
+   },
+   {
+    "name": "refundStatus",
+    "label": "Refund status",
+    "sample": "approved and processed"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "{{clinicName}} refund update",
+     "body": "Your refund {{#if refundAmount}}of {{refundAmount}} {{/if}}on invoice {{invoiceNumber}} has been {{refundStatus}}."
+    },
+    "sms": {
+     "subject": "{{clinicName}} refund update",
+     "body": "Your refund {{#if refundAmount}}of {{refundAmount}} {{/if}}on invoice {{invoiceNumber}} has been {{refundStatus}}. - {{clinicName}}"
+    },
+    "email": {
+     "subject": "{{clinicName}} refund update",
+     "body": "Hello {{patientName}},\n\nYour refund {{#if refundAmount}}of {{refundAmount}} {{/if}}on invoice {{invoiceNumber}} has been {{refundStatus}}.\n\nRegards,\nTeam {{clinicName}}"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "pharmacy_invoice_sent",
+  "label": "Pharmacy bill",
+  "description": "Covering note sent with a pharmacy bill.",
+  "category": "pharmacy",
+  "channels": [
+   "whatsapp"
+  ],
+  "languages": [
+   "en",
+   "hi"
+  ],
+  "singleMessage": true,
+  "scheduled": false,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "invoiceNumber",
+    "label": "Invoice number",
+    "sample": "PH-2026-0091"
+   },
+   {
+    "name": "totalAmount",
+    "label": "Bill total",
+    "sample": "₹640"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "Your bill — {{invoiceNumber}}",
+     "body": "Hello {{patientName}},\nYour bill {{invoiceNumber}} from {{clinicName}} pharmacy is attached. Total {{totalAmount}}."
+    }
+   },
+   "hi": {
+    "whatsapp": {
+     "subject": "आपका बिल — {{invoiceNumber}}",
+     "body": "नमस्ते {{patientName}},\n{{clinicName}} फ़ार्मेसी से आपका बिल {{invoiceNumber}} संलग्न है। कुल राशि {{totalAmount}}।"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "pharmacy_refill_reminder",
+  "label": "Refill reminder",
+  "description": "Sent automatically before a regular medicine runs out. A one-tap confirm link is added after your text.",
+  "category": "pharmacy",
+  "channels": [
+   "whatsapp"
+  ],
+  "languages": [
+   "en",
+   "hi"
+  ],
+  "singleMessage": true,
+  "scheduled": true,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "medicineName",
+    "label": "Medicine",
+    "sample": "Metformin 500"
+   },
+   {
+    "name": "runOutDate",
+    "label": "Run-out date",
+    "sample": "28 Oct"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "Refill reminder — {{medicineName}}",
+     "body": "Hello {{patientName}},\nYour {{medicineName}} is due to run out on {{runOutDate}}.\nReply to this message to have {{clinicName}} pharmacy refill it."
+    }
+   },
+   "hi": {
+    "whatsapp": {
+     "subject": "रीफ़िल याद दिलाना — {{medicineName}}",
+     "body": "नमस्ते {{patientName}},\nआपकी दवा {{medicineName}} {{runOutDate}} को ख़त्म होने वाली है।\n{{clinicName}} की फ़ार्मेसी से रीफ़िल लेने के लिए इसी संदेश का उत्तर दें।"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "pharmacy_batch_recall",
+  "label": "Batch recall notice",
+  "description": "Sent to patients who bought a recalled batch.",
+  "category": "pharmacy",
+  "channels": [
+   "whatsapp"
+  ],
+  "languages": [
+   "en",
+   "hi"
+  ],
+  "singleMessage": true,
+  "scheduled": false,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "medicineName",
+    "label": "Medicine",
+    "sample": "Metformin 500"
+   },
+   {
+    "name": "batchNo",
+    "label": "Batch number",
+    "sample": "MT2409B"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "Important: medicine recall — {{medicineName}}",
+     "body": "Hello {{patientName}},\nBatch {{batchNo}} of {{medicineName}} has been recalled. Please stop taking it and contact {{clinicName}}."
+    }
+   },
+   "hi": {
+    "whatsapp": {
+     "subject": "ज़रूरी: दवा वापस मंगाई गई — {{medicineName}}",
+     "body": "नमस्ते {{patientName}},\n{{medicineName}} का बैच {{batchNo}} वापस मंगाया गया है। कृपया इसे लेना बंद करें और {{clinicName}} से संपर्क करें।"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "pharmacy_course_review",
+  "label": "Course review nudge",
+  "description": "Sent when a long medicine course is due a review with the doctor.",
+  "category": "pharmacy",
+  "channels": [
+   "whatsapp"
+  ],
+  "languages": [
+   "en",
+   "hi"
+  ],
+  "singleMessage": true,
+  "scheduled": true,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "medicineName",
+    "label": "Medicine",
+    "sample": "Isotretinoin 20"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "Time for a review — {{medicineName}}",
+     "body": "Hello {{patientName}},\nYou have been on {{medicineName}} for a while now. It would be worth a review at {{clinicName}}."
+    }
+   },
+   "hi": {
+    "whatsapp": {
+     "subject": "समीक्षा का समय — {{medicineName}}",
+     "body": "नमस्ते {{patientName}},\nआप {{medicineName}} काफ़ी समय से ले रहे हैं। {{clinicName}} में एक बार दिखा लेना ठीक रहेगा।"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "pharmacy_shipment_update",
+  "label": "Courier shipment update",
+  "description": "Sent as a home-delivery parcel moves. Never names the medicines.",
+  "category": "pharmacy",
+  "channels": [
+   "whatsapp"
+  ],
+  "languages": [
+   "en",
+   "hi"
+  ],
+  "singleMessage": true,
+  "scheduled": false,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "deliveryCode",
+    "label": "Delivery code",
+    "sample": "DLV-0042"
+   },
+   {
+    "name": "courierName",
+    "label": "Courier",
+    "sample": "Delhivery"
+   },
+   {
+    "name": "awbNumber",
+    "label": "AWB number",
+    "sample": "7712345678"
+   },
+   {
+    "name": "trackingUrl",
+    "label": "Tracking link",
+    "sample": "https://track.example/7712345678"
+   },
+   {
+    "name": "shipmentStatus",
+    "label": "Shipment status",
+    "sample": "out for delivery"
+   },
+   {
+    "name": "expectedBy",
+    "label": "Expected by",
+    "sample": "24 Oct"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "Your parcel is {{shipmentStatus}} — {{deliveryCode}}",
+     "body": "Hello {{patientName}},\nYour parcel from {{clinicName}} is {{shipmentStatus}}.\nCourier: {{courierName}}, AWB: {{awbNumber}}\nExpected by: {{expectedBy}}\nTrack it: {{trackingUrl}}"
+    }
+   },
+   "hi": {
+    "whatsapp": {
+     "subject": "आपका पार्सल {{shipmentStatus}} — {{deliveryCode}}",
+     "body": "नमस्ते {{patientName}},\n{{clinicName}} से आपका पार्सल {{shipmentStatus}}।\nकूरियर: {{courierName}}, AWB: {{awbNumber}}\nअपेक्षित: {{expectedBy}}\nट्रैक करें: {{trackingUrl}}"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "ipd_admission_confirmed",
+  "label": "Admission confirmed (IPD)",
+  "description": "Sent to the patient and family when the patient is admitted to a ward bed.",
+  "category": "clinical",
+  "channels": [
+   "whatsapp",
+   "sms",
+   "email"
+  ],
+  "languages": [
+   "en"
+  ],
+  "singleMessage": false,
+  "scheduled": false,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "doctorName",
+    "label": "Doctor name",
+    "sample": "Dr Meera Sharma"
+   },
+   {
+    "name": "admissionNumber",
+    "label": "Admission number",
+    "sample": "IPD-2026-000031"
+   },
+   {
+    "name": "admissionDate",
+    "label": "Admitted on",
+    "sample": "Thu, 10 Dec 2026, 4:15 pm"
+   },
+   {
+    "name": "wardName",
+    "label": "Ward",
+    "sample": "General Ward A"
+   },
+   {
+    "name": "bedNumber",
+    "label": "Bed",
+    "sample": "B-12"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "Admitted to {{clinicName}}",
+     "body": "Namaste! 🙏\n*{{patientName}}* has been admitted to *{{clinicName}}*.\n🛏 {{wardName}}, bed {{bedNumber}}\n👨‍⚕️ Under {{doctorName}}\n🗓 {{admissionDate}}\nAdmission no.: {{admissionNumber}}\n\nFor visiting hours or questions, call the hospital.\n– Team {{clinicName}}"
+    },
+    "sms": {
+     "subject": "Admitted to {{clinicName}}",
+     "body": "{{patientName}} has been admitted to {{clinicName}}, {{wardName}} bed {{bedNumber}}, under {{doctorName}} on {{admissionDate}}. Admission no. {{admissionNumber}}."
+    },
+    "email": {
+     "subject": "Admission confirmed — {{clinicName}}",
+     "body": "Hello,\n\n{{patientName}} has been admitted to {{clinicName}} on {{admissionDate}}.\n\nWard: {{wardName}}, bed {{bedNumber}}\nTreating doctor: {{doctorName}}\nAdmission number: {{admissionNumber}}\n\nPlease quote the admission number when you contact the hospital.\n\nRegards,\nTeam {{clinicName}}"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "ipd_discharge_completed",
+  "label": "Discharge completed (IPD)",
+  "description": "Sent when an in-patient is discharged home or transferred to another hospital. Never sent for a death or a discharge against medical advice.",
+  "category": "clinical",
+  "channels": [
+   "whatsapp",
+   "sms",
+   "email"
+  ],
+  "languages": [
+   "en"
+  ],
+  "singleMessage": false,
+  "scheduled": false,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "doctorName",
+    "label": "Doctor name",
+    "sample": "Dr Meera Sharma"
+   },
+   {
+    "name": "admissionNumber",
+    "label": "Admission number",
+    "sample": "IPD-2026-000031"
+   },
+   {
+    "name": "dischargeDate",
+    "label": "Discharged on",
+    "sample": "Mon, 14 Dec 2026, 11:00 am"
+   },
+   {
+    "name": "dischargeType",
+    "label": "Discharged or transferred",
+    "sample": "discharged"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "Discharge from {{clinicName}}",
+     "body": "Namaste {{patientName}}! 🙏\nYou were {{dischargeType}} from *{{clinicName}}* on {{dischargeDate}} (admission {{admissionNumber}}).\n\nPlease follow your discharge advice and keep your follow-up visit. Wishing you a quick recovery.\n– Team {{clinicName}}"
+    },
+    "sms": {
+     "subject": "Discharge from {{clinicName}}",
+     "body": "{{patientName}} was {{dischargeType}} from {{clinicName}} on {{dischargeDate}} (admission {{admissionNumber}}). Please follow your discharge advice."
+    },
+    "email": {
+     "subject": "Discharge from {{clinicName}}",
+     "body": "Hello {{patientName}},\n\nYou were {{dischargeType}} from {{clinicName}} on {{dischargeDate}} (admission {{admissionNumber}}, under {{doctorName}}).\n\nPlease follow the discharge advice you were given and keep your follow-up visit.\n\nRegards,\nTeam {{clinicName}}"
+    }
+   }
+  }
+ },
+ {
+  "eventId": "ipd_bill_ready",
+  "label": "Hospital bill ready (IPD)",
+  "description": "Sent when an interim or final bill is issued for an admission.",
+  "category": "billing",
+  "channels": [
+   "whatsapp",
+   "sms",
+   "email"
+  ],
+  "languages": [
+   "en"
+  ],
+  "singleMessage": false,
+  "scheduled": false,
+  "variables": [
+   {
+    "name": "patientName",
+    "label": "Patient name",
+    "sample": "Asha Kumar"
+   },
+   {
+    "name": "clinicName",
+    "label": "Clinic name",
+    "sample": "Twacha Skin Clinic"
+   },
+   {
+    "name": "admissionNumber",
+    "label": "Admission number",
+    "sample": "IPD-2026-000031"
+   },
+   {
+    "name": "billNumber",
+    "label": "Bill number",
+    "sample": "BILL-2026-000118"
+   },
+   {
+    "name": "billType",
+    "label": "Interim or final",
+    "sample": "final"
+   },
+   {
+    "name": "totalAmount",
+    "label": "Bill total",
+    "sample": "₹48,250"
+   },
+   {
+    "name": "amountDue",
+    "label": "Amount due",
+    "sample": "₹8,250"
+   }
+  ],
+  "defaults": {
+   "en": {
+    "whatsapp": {
+     "subject": "Your {{billType}} bill from {{clinicName}}",
+     "body": "Hello {{patientName}},\nYour {{billType}} bill *{{billNumber}}* for admission {{admissionNumber}} is ready.\n💳 Total: {{totalAmount}}\nDue: {{amountDue}}\n\nPlease contact the billing desk for any questions.\n– Team {{clinicName}}"
+    },
+    "sms": {
+     "subject": "Your {{billType}} bill from {{clinicName}}",
+     "body": "Your {{billType}} bill {{billNumber}} (admission {{admissionNumber}}) at {{clinicName}}: {{totalAmount}}, due {{amountDue}}."
+    },
+    "email": {
+     "subject": "Your {{billType}} bill from {{clinicName}}",
+     "body": "Hello {{patientName}},\n\nYour {{billType}} bill {{billNumber}} for admission {{admissionNumber}} is ready.\n\nTotal: {{totalAmount}}\nAmount due: {{amountDue}}\n\nPlease contact the billing desk for any questions.\n\nRegards,\nTeam {{clinicName}}"
+    }
+   }
+  }
+ }
+]

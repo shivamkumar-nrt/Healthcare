@@ -1,0 +1,5780 @@
+{
+ "permissions": {
+  "admin:user:read": {
+   "user": "admin",
+   "feature": "user",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:user:create": {
+   "user": "admin",
+   "feature": "user",
+   "permission": "create",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:user:update": {
+   "user": "admin",
+   "feature": "user",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:user:edit": {
+   "user": "admin",
+   "feature": "user",
+   "permission": "edit",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:user:delete": {
+   "user": "admin",
+   "feature": "user",
+   "permission": "delete",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:role:read": {
+   "user": "admin",
+   "feature": "role",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:role:create": {
+   "user": "admin",
+   "feature": "role",
+   "permission": "create",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:role:update": {
+   "user": "admin",
+   "feature": "role",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:role:edit": {
+   "user": "admin",
+   "feature": "role",
+   "permission": "edit",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:role:delete": {
+   "user": "admin",
+   "feature": "role",
+   "permission": "delete",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:tenant:read": {
+   "user": "admin",
+   "feature": "tenant",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:tenant:create": {
+   "user": "admin",
+   "feature": "tenant",
+   "permission": "create",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:tenant:update": {
+   "user": "admin",
+   "feature": "tenant",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:tenant:delete": {
+   "user": "admin",
+   "feature": "tenant",
+   "permission": "delete",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:plan:read": {
+   "user": "admin",
+   "feature": "plan",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:plan:create": {
+   "user": "admin",
+   "feature": "plan",
+   "permission": "create",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:plan:update": {
+   "user": "admin",
+   "feature": "plan",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:plan:delete": {
+   "user": "admin",
+   "feature": "plan",
+   "permission": "delete",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:add_on:read": {
+   "user": "admin",
+   "feature": "add_on",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:add_on:create": {
+   "user": "admin",
+   "feature": "add_on",
+   "permission": "create",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:add_on:update": {
+   "user": "admin",
+   "feature": "add_on",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:add_on:delete": {
+   "user": "admin",
+   "feature": "add_on",
+   "permission": "delete",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:ai_usage:read": {
+   "user": "admin",
+   "feature": "ai_usage",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:ai_usage:update": {
+   "user": "admin",
+   "feature": "ai_usage",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:feature:read": {
+   "user": "admin",
+   "feature": "feature",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:feature:update": {
+   "user": "admin",
+   "feature": "feature",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:setting:read": {
+   "user": "admin",
+   "feature": "setting",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:setting:update": {
+   "user": "admin",
+   "feature": "setting",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:asset:create": {
+   "user": "admin",
+   "feature": "asset",
+   "permission": "create",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:asset:read": {
+   "user": "admin",
+   "feature": "asset",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:asset:update": {
+   "user": "admin",
+   "feature": "asset",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:asset:edit": {
+   "user": "admin",
+   "feature": "asset",
+   "permission": "edit",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:asset:delete": {
+   "user": "admin",
+   "feature": "asset",
+   "permission": "delete",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:email_template:read": {
+   "user": "admin",
+   "feature": "email_template",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:email_template:create": {
+   "user": "admin",
+   "feature": "email_template",
+   "permission": "create",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:email_template:update": {
+   "user": "admin",
+   "feature": "email_template",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:email_template:delete": {
+   "user": "admin",
+   "feature": "email_template",
+   "permission": "delete",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:announcement:read": {
+   "user": "admin",
+   "feature": "announcement",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:announcement:create": {
+   "user": "admin",
+   "feature": "announcement",
+   "permission": "create",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:announcement:update": {
+   "user": "admin",
+   "feature": "announcement",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:announcement:delete": {
+   "user": "admin",
+   "feature": "announcement",
+   "permission": "delete",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:notification:read": {
+   "user": "admin",
+   "feature": "notification",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:notification:update": {
+   "user": "admin",
+   "feature": "notification",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:notification:delete": {
+   "user": "admin",
+   "feature": "notification",
+   "permission": "delete",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:support_ticket:read": {
+   "user": "admin",
+   "feature": "support_ticket",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:support_ticket:create": {
+   "user": "admin",
+   "feature": "support_ticket",
+   "permission": "create",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:support_ticket:update": {
+   "user": "admin",
+   "feature": "support_ticket",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:support_ticket:delete": {
+   "user": "admin",
+   "feature": "support_ticket",
+   "permission": "delete",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:live_chat:read": {
+   "user": "admin",
+   "feature": "live_chat",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:live_chat:update": {
+   "user": "admin",
+   "feature": "live_chat",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:knowledge_base:read": {
+   "user": "admin",
+   "feature": "knowledge_base",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:knowledge_base:create": {
+   "user": "admin",
+   "feature": "knowledge_base",
+   "permission": "create",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:knowledge_base:update": {
+   "user": "admin",
+   "feature": "knowledge_base",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:knowledge_base:delete": {
+   "user": "admin",
+   "feature": "knowledge_base",
+   "permission": "delete",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:cms_page:read": {
+   "user": "admin",
+   "feature": "cms_page",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:cms_page:create": {
+   "user": "admin",
+   "feature": "cms_page",
+   "permission": "create",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:cms_page:update": {
+   "user": "admin",
+   "feature": "cms_page",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "admin:cms_page:delete": {
+   "user": "admin",
+   "feature": "cms_page",
+   "permission": "delete",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "tenant:dashboard:read": {
+   "user": "tenant",
+   "feature": "dashboard",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "dashboard.access"
+   }
+  },
+  "tenant:staff:read": {
+   "user": "tenant",
+   "feature": "staff",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.staff.profile"
+   }
+  },
+  "tenant:staff:create": {
+   "user": "tenant",
+   "feature": "staff",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.staff.profile"
+   }
+  },
+  "tenant:staff:update": {
+   "user": "tenant",
+   "feature": "staff",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.staff.profile"
+   }
+  },
+  "tenant:staff:delete": {
+   "user": "tenant",
+   "feature": "staff",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.staff.profile"
+   }
+  },
+  "tenant:role:read": {
+   "user": "tenant",
+   "feature": "role",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.roles"
+   }
+  },
+  "tenant:role:create": {
+   "user": "tenant",
+   "feature": "role",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.roles"
+   }
+  },
+  "tenant:role:update": {
+   "user": "tenant",
+   "feature": "role",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.roles"
+   }
+  },
+  "tenant:role:delete": {
+   "user": "tenant",
+   "feature": "role",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.roles"
+   }
+  },
+  "tenant:schedule:read": {
+   "user": "tenant",
+   "feature": "schedule",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.staff.roster"
+   }
+  },
+  "tenant:schedule:create": {
+   "user": "tenant",
+   "feature": "schedule",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.staff.roster"
+   }
+  },
+  "tenant:schedule:update": {
+   "user": "tenant",
+   "feature": "schedule",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.staff.roster"
+   }
+  },
+  "tenant:schedule:delete": {
+   "user": "tenant",
+   "feature": "schedule",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.staff.roster"
+   }
+  },
+  "tenant:subscription:access": {
+   "user": "tenant",
+   "feature": "subscription",
+   "permission": "access",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "tenant:ai_usage:read": {
+   "user": "tenant",
+   "feature": "ai_usage",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "tenant:ai_reporting:read": {
+   "user": "tenant",
+   "feature": "ai_reporting",
+   "permission": "read",
+   "requirement": {
+    "type": "denied"
+   }
+  },
+  "tenant:ai_reporting:update": {
+   "user": "tenant",
+   "feature": "ai_reporting",
+   "permission": "update",
+   "requirement": {
+    "type": "denied"
+   }
+  },
+  "tenant:asset:create": {
+   "user": "tenant",
+   "feature": "asset",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.media"
+   }
+  },
+  "tenant:asset:read": {
+   "user": "tenant",
+   "feature": "asset",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.media"
+   }
+  },
+  "tenant:asset:update": {
+   "user": "tenant",
+   "feature": "asset",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.media"
+   }
+  },
+  "tenant:asset:delete": {
+   "user": "tenant",
+   "feature": "asset",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.media"
+   }
+  },
+  "tenant:email_template:read": {
+   "user": "tenant",
+   "feature": "email_template",
+   "permission": "read",
+   "requirement": {
+    "type": "denied"
+   }
+  },
+  "tenant:email_template:create": {
+   "user": "tenant",
+   "feature": "email_template",
+   "permission": "create",
+   "requirement": {
+    "type": "denied"
+   }
+  },
+  "tenant:email_template:update": {
+   "user": "tenant",
+   "feature": "email_template",
+   "permission": "update",
+   "requirement": {
+    "type": "denied"
+   }
+  },
+  "tenant:email_template:delete": {
+   "user": "tenant",
+   "feature": "email_template",
+   "permission": "delete",
+   "requirement": {
+    "type": "denied"
+   }
+  },
+  "tenant:announcement:read": {
+   "user": "tenant",
+   "feature": "announcement",
+   "permission": "read",
+   "requirement": {
+    "type": "denied"
+   }
+  },
+  "tenant:announcement:create": {
+   "user": "tenant",
+   "feature": "announcement",
+   "permission": "create",
+   "requirement": {
+    "type": "denied"
+   }
+  },
+  "tenant:announcement:update": {
+   "user": "tenant",
+   "feature": "announcement",
+   "permission": "update",
+   "requirement": {
+    "type": "denied"
+   }
+  },
+  "tenant:announcement:delete": {
+   "user": "tenant",
+   "feature": "announcement",
+   "permission": "delete",
+   "requirement": {
+    "type": "denied"
+   }
+  },
+  "tenant:notification:read": {
+   "user": "tenant",
+   "feature": "notification",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.notifications"
+   }
+  },
+  "tenant:notification:update": {
+   "user": "tenant",
+   "feature": "notification",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.notifications"
+   }
+  },
+  "tenant:notification:delete": {
+   "user": "tenant",
+   "feature": "notification",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.notifications"
+   }
+  },
+  "tenant:support_ticket:read": {
+   "user": "tenant",
+   "feature": "support_ticket",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "support_ticket"
+   }
+  },
+  "tenant:support_ticket:create": {
+   "user": "tenant",
+   "feature": "support_ticket",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "support_ticket"
+   }
+  },
+  "tenant:support_ticket:update": {
+   "user": "tenant",
+   "feature": "support_ticket",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "support_ticket"
+   }
+  },
+  "tenant:live_chat:read": {
+   "user": "tenant",
+   "feature": "live_chat",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "tenant:live_chat:update": {
+   "user": "tenant",
+   "feature": "live_chat",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "tenant:knowledge_base:read": {
+   "user": "tenant",
+   "feature": "knowledge_base",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "support_ticket"
+   }
+  },
+  "tenant:call_center:read": {
+   "user": "tenant",
+   "feature": "call_center",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "call_center.read"
+   }
+  },
+  "tenant:call_center:create": {
+   "user": "tenant",
+   "feature": "call_center",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "call_center.read"
+   }
+  },
+  "tenant:call_center:update": {
+   "user": "tenant",
+   "feature": "call_center",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "call_center.read"
+   }
+  },
+  "tenant:call_center:export": {
+   "user": "tenant",
+   "feature": "call_center",
+   "permission": "export",
+   "requirement": {
+    "type": "feature",
+    "slug": "call_center.read"
+   }
+  },
+  "tenant:cms_page:read": {
+   "user": "tenant",
+   "feature": "cms_page",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.cms"
+   }
+  },
+  "tenant:cms_page:create": {
+   "user": "tenant",
+   "feature": "cms_page",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.cms"
+   }
+  },
+  "tenant:cms_page:update": {
+   "user": "tenant",
+   "feature": "cms_page",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.cms"
+   }
+  },
+  "tenant:cms_page:delete": {
+   "user": "tenant",
+   "feature": "cms_page",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.cms"
+   }
+  },
+  "tenant:branches:read": {
+   "user": "tenant",
+   "feature": "branches",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:branches:create": {
+   "user": "tenant",
+   "feature": "branches",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:branches:update": {
+   "user": "tenant",
+   "feature": "branches",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:branches:delete": {
+   "user": "tenant",
+   "feature": "branches",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:branches:import": {
+   "user": "tenant",
+   "feature": "branches",
+   "permission": "import",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:departments:read": {
+   "user": "tenant",
+   "feature": "departments",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:departments:create": {
+   "user": "tenant",
+   "feature": "departments",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:departments:update": {
+   "user": "tenant",
+   "feature": "departments",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:departments:delete": {
+   "user": "tenant",
+   "feature": "departments",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:departments:import": {
+   "user": "tenant",
+   "feature": "departments",
+   "permission": "import",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:holidays:read": {
+   "user": "tenant",
+   "feature": "holidays",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:holidays:create": {
+   "user": "tenant",
+   "feature": "holidays",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:holidays:update": {
+   "user": "tenant",
+   "feature": "holidays",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:holidays:delete": {
+   "user": "tenant",
+   "feature": "holidays",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:settings.general:read": {
+   "user": "tenant",
+   "feature": "settings.general",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:settings.general:update": {
+   "user": "tenant",
+   "feature": "settings.general",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:settings.menu-visibility:read": {
+   "user": "tenant",
+   "feature": "settings.menu-visibility",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:settings.menu-visibility:update": {
+   "user": "tenant",
+   "feature": "settings.menu-visibility",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:settings.branding:read": {
+   "user": "tenant",
+   "feature": "settings.branding",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:settings.branding:update": {
+   "user": "tenant",
+   "feature": "settings.branding",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:settings.payment-gateway:read": {
+   "user": "tenant",
+   "feature": "settings.payment-gateway",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:settings.payment-gateway:update": {
+   "user": "tenant",
+   "feature": "settings.payment-gateway",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:settings.security:read": {
+   "user": "tenant",
+   "feature": "settings.security",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:settings.security:update": {
+   "user": "tenant",
+   "feature": "settings.security",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:settings.notifications:read": {
+   "user": "tenant",
+   "feature": "settings.notifications",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.notifications"
+   }
+  },
+  "tenant:settings.notifications:update": {
+   "user": "tenant",
+   "feature": "settings.notifications",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.notifications"
+   }
+  },
+  "tenant:settings.ai-reporting:read": {
+   "user": "tenant",
+   "feature": "settings.ai-reporting",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:settings.ai-reporting:update": {
+   "user": "tenant",
+   "feature": "settings.ai-reporting",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:settings.integrations:read": {
+   "user": "tenant",
+   "feature": "settings.integrations",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:settings.integrations:update": {
+   "user": "tenant",
+   "feature": "settings.integrations",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:navigation:read": {
+   "user": "tenant",
+   "feature": "navigation",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:navigation:update": {
+   "user": "tenant",
+   "feature": "navigation",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:onboarding:read": {
+   "user": "tenant",
+   "feature": "onboarding",
+   "permission": "read",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "tenant:onboarding:update": {
+   "user": "tenant",
+   "feature": "onboarding",
+   "permission": "update",
+   "requirement": {
+    "type": "essential"
+   }
+  },
+  "tenant:medical-masters.diagnoses:read": {
+   "user": "tenant",
+   "feature": "medical-masters.diagnoses",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.read"
+   }
+  },
+  "tenant:medical-masters.diagnoses:create": {
+   "user": "tenant",
+   "feature": "medical-masters.diagnoses",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.diagnoses:update": {
+   "user": "tenant",
+   "feature": "medical-masters.diagnoses",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.diagnoses:delete": {
+   "user": "tenant",
+   "feature": "medical-masters.diagnoses",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.diagnoses:import": {
+   "user": "tenant",
+   "feature": "medical-masters.diagnoses",
+   "permission": "import",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.chief-complaints:read": {
+   "user": "tenant",
+   "feature": "medical-masters.chief-complaints",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.read"
+   }
+  },
+  "tenant:medical-masters.chief-complaints:create": {
+   "user": "tenant",
+   "feature": "medical-masters.chief-complaints",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.chief-complaints:update": {
+   "user": "tenant",
+   "feature": "medical-masters.chief-complaints",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.chief-complaints:delete": {
+   "user": "tenant",
+   "feature": "medical-masters.chief-complaints",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.chief-complaints:import": {
+   "user": "tenant",
+   "feature": "medical-masters.chief-complaints",
+   "permission": "import",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.symptoms:read": {
+   "user": "tenant",
+   "feature": "medical-masters.symptoms",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.read"
+   }
+  },
+  "tenant:medical-masters.symptoms:create": {
+   "user": "tenant",
+   "feature": "medical-masters.symptoms",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.symptoms:update": {
+   "user": "tenant",
+   "feature": "medical-masters.symptoms",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.symptoms:delete": {
+   "user": "tenant",
+   "feature": "medical-masters.symptoms",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.symptoms:import": {
+   "user": "tenant",
+   "feature": "medical-masters.symptoms",
+   "permission": "import",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.allergies:read": {
+   "user": "tenant",
+   "feature": "medical-masters.allergies",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.read"
+   }
+  },
+  "tenant:medical-masters.allergies:create": {
+   "user": "tenant",
+   "feature": "medical-masters.allergies",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.allergies:update": {
+   "user": "tenant",
+   "feature": "medical-masters.allergies",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.allergies:delete": {
+   "user": "tenant",
+   "feature": "medical-masters.allergies",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.allergies:import": {
+   "user": "tenant",
+   "feature": "medical-masters.allergies",
+   "permission": "import",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.pre-op-checklists:read": {
+   "user": "tenant",
+   "feature": "medical-masters.pre-op-checklists",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.read"
+   }
+  },
+  "tenant:medical-masters.pre-op-checklists:create": {
+   "user": "tenant",
+   "feature": "medical-masters.pre-op-checklists",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.pre-op-checklists:update": {
+   "user": "tenant",
+   "feature": "medical-masters.pre-op-checklists",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.pre-op-checklists:delete": {
+   "user": "tenant",
+   "feature": "medical-masters.pre-op-checklists",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.pre-op-checklists:import": {
+   "user": "tenant",
+   "feature": "medical-masters.pre-op-checklists",
+   "permission": "import",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.post-op-instructions:read": {
+   "user": "tenant",
+   "feature": "medical-masters.post-op-instructions",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.read"
+   }
+  },
+  "tenant:medical-masters.post-op-instructions:create": {
+   "user": "tenant",
+   "feature": "medical-masters.post-op-instructions",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.post-op-instructions:update": {
+   "user": "tenant",
+   "feature": "medical-masters.post-op-instructions",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.post-op-instructions:delete": {
+   "user": "tenant",
+   "feature": "medical-masters.post-op-instructions",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.post-op-instructions:import": {
+   "user": "tenant",
+   "feature": "medical-masters.post-op-instructions",
+   "permission": "import",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.prescription-templates:read": {
+   "user": "tenant",
+   "feature": "medical-masters.prescription-templates",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.read"
+   }
+  },
+  "tenant:medical-masters.prescription-templates:create": {
+   "user": "tenant",
+   "feature": "medical-masters.prescription-templates",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.prescription-templates:update": {
+   "user": "tenant",
+   "feature": "medical-masters.prescription-templates",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.prescription-templates:delete": {
+   "user": "tenant",
+   "feature": "medical-masters.prescription-templates",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.services:read": {
+   "user": "tenant",
+   "feature": "medical-masters.services",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.read"
+   }
+  },
+  "tenant:medical-masters.services:create": {
+   "user": "tenant",
+   "feature": "medical-masters.services",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.services:update": {
+   "user": "tenant",
+   "feature": "medical-masters.services",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:medical-masters.services:delete": {
+   "user": "tenant",
+   "feature": "medical-masters.services",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.update"
+   }
+  },
+  "tenant:procedure.catalog:read": {
+   "user": "tenant",
+   "feature": "procedure.catalog",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.read"
+   }
+  },
+  "tenant:procedure.catalog:create": {
+   "user": "tenant",
+   "feature": "procedure.catalog",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.catalog:update": {
+   "user": "tenant",
+   "feature": "procedure.catalog",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.catalog:delete": {
+   "user": "tenant",
+   "feature": "procedure.catalog",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.catalog:export": {
+   "user": "tenant",
+   "feature": "procedure.catalog",
+   "permission": "export",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.read"
+   }
+  },
+  "tenant:procedure.catalog:status": {
+   "user": "tenant",
+   "feature": "procedure.catalog",
+   "permission": "status",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:insurance.provider-type:read": {
+   "user": "tenant",
+   "feature": "insurance.provider-type",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.provider-type:create": {
+   "user": "tenant",
+   "feature": "insurance.provider-type",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.provider-type:update": {
+   "user": "tenant",
+   "feature": "insurance.provider-type",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.provider-type:delete": {
+   "user": "tenant",
+   "feature": "insurance.provider-type",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.claim-type:read": {
+   "user": "tenant",
+   "feature": "insurance.claim-type",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.claim-type:create": {
+   "user": "tenant",
+   "feature": "insurance.claim-type",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.claim-type:update": {
+   "user": "tenant",
+   "feature": "insurance.claim-type",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.claim-type:delete": {
+   "user": "tenant",
+   "feature": "insurance.claim-type",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.hbp-package:read": {
+   "user": "tenant",
+   "feature": "insurance.hbp-package",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.hbp-package:create": {
+   "user": "tenant",
+   "feature": "insurance.hbp-package",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.hbp-package:update": {
+   "user": "tenant",
+   "feature": "insurance.hbp-package",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.hbp-package:delete": {
+   "user": "tenant",
+   "feature": "insurance.hbp-package",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.pmjay-setting:read": {
+   "user": "tenant",
+   "feature": "insurance.pmjay-setting",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.pmjay-setting:update": {
+   "user": "tenant",
+   "feature": "insurance.pmjay-setting",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.vings-setting:read": {
+   "user": "tenant",
+   "feature": "insurance.vings-setting",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.vings-setting:update": {
+   "user": "tenant",
+   "feature": "insurance.vings-setting",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.provider:read": {
+   "user": "tenant",
+   "feature": "insurance.provider",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.provider:create": {
+   "user": "tenant",
+   "feature": "insurance.provider",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.provider:update": {
+   "user": "tenant",
+   "feature": "insurance.provider",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.provider:delete": {
+   "user": "tenant",
+   "feature": "insurance.provider",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.tpa:read": {
+   "user": "tenant",
+   "feature": "insurance.tpa",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.tpa:create": {
+   "user": "tenant",
+   "feature": "insurance.tpa",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.tpa:update": {
+   "user": "tenant",
+   "feature": "insurance.tpa",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.tpa:delete": {
+   "user": "tenant",
+   "feature": "insurance.tpa",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.tpa-mapping:read": {
+   "user": "tenant",
+   "feature": "insurance.tpa-mapping",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.tpa-mapping:create": {
+   "user": "tenant",
+   "feature": "insurance.tpa-mapping",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.tpa-mapping:update": {
+   "user": "tenant",
+   "feature": "insurance.tpa-mapping",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.tpa-mapping:delete": {
+   "user": "tenant",
+   "feature": "insurance.tpa-mapping",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.hospital-mapping:read": {
+   "user": "tenant",
+   "feature": "insurance.hospital-mapping",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.hospital-mapping:create": {
+   "user": "tenant",
+   "feature": "insurance.hospital-mapping",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.hospital-mapping:update": {
+   "user": "tenant",
+   "feature": "insurance.hospital-mapping",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.hospital-mapping:delete": {
+   "user": "tenant",
+   "feature": "insurance.hospital-mapping",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.policy:read": {
+   "user": "tenant",
+   "feature": "insurance.policy",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.policy:create": {
+   "user": "tenant",
+   "feature": "insurance.policy",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.policy:update": {
+   "user": "tenant",
+   "feature": "insurance.policy",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.policy:delete": {
+   "user": "tenant",
+   "feature": "insurance.policy",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.policy-coverage:read": {
+   "user": "tenant",
+   "feature": "insurance.policy-coverage",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.policy-coverage:create": {
+   "user": "tenant",
+   "feature": "insurance.policy-coverage",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.policy-coverage:update": {
+   "user": "tenant",
+   "feature": "insurance.policy-coverage",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.policy-coverage:delete": {
+   "user": "tenant",
+   "feature": "insurance.policy-coverage",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.policy-exclusion:read": {
+   "user": "tenant",
+   "feature": "insurance.policy-exclusion",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.policy-exclusion:create": {
+   "user": "tenant",
+   "feature": "insurance.policy-exclusion",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.policy-exclusion:update": {
+   "user": "tenant",
+   "feature": "insurance.policy-exclusion",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.policy-exclusion:delete": {
+   "user": "tenant",
+   "feature": "insurance.policy-exclusion",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.patient-link:read": {
+   "user": "tenant",
+   "feature": "insurance.patient-link",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.patient-link:create": {
+   "user": "tenant",
+   "feature": "insurance.patient-link",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.patient-link:update": {
+   "user": "tenant",
+   "feature": "insurance.patient-link",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.patient-link:delete": {
+   "user": "tenant",
+   "feature": "insurance.patient-link",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.cashless-claim:read": {
+   "user": "tenant",
+   "feature": "insurance.cashless-claim",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.cashless-claim:create": {
+   "user": "tenant",
+   "feature": "insurance.cashless-claim",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.cashless-claim:update": {
+   "user": "tenant",
+   "feature": "insurance.cashless-claim",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.cashless-claim:delete": {
+   "user": "tenant",
+   "feature": "insurance.cashless-claim",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.pre-authorization:read": {
+   "user": "tenant",
+   "feature": "insurance.pre-authorization",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.pre-authorization:create": {
+   "user": "tenant",
+   "feature": "insurance.pre-authorization",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.pre-authorization:update": {
+   "user": "tenant",
+   "feature": "insurance.pre-authorization",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.pre-authorization:delete": {
+   "user": "tenant",
+   "feature": "insurance.pre-authorization",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.reimbursement-claim:read": {
+   "user": "tenant",
+   "feature": "insurance.reimbursement-claim",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.reimbursement-claim:create": {
+   "user": "tenant",
+   "feature": "insurance.reimbursement-claim",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.reimbursement-claim:update": {
+   "user": "tenant",
+   "feature": "insurance.reimbursement-claim",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.reimbursement-claim:delete": {
+   "user": "tenant",
+   "feature": "insurance.reimbursement-claim",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.query:read": {
+   "user": "tenant",
+   "feature": "insurance.query",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.query:create": {
+   "user": "tenant",
+   "feature": "insurance.query",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.query:update": {
+   "user": "tenant",
+   "feature": "insurance.query",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.query:delete": {
+   "user": "tenant",
+   "feature": "insurance.query",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.discharge-authorization:read": {
+   "user": "tenant",
+   "feature": "insurance.discharge-authorization",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.discharge-authorization:create": {
+   "user": "tenant",
+   "feature": "insurance.discharge-authorization",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.discharge-authorization:update": {
+   "user": "tenant",
+   "feature": "insurance.discharge-authorization",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.discharge-authorization:delete": {
+   "user": "tenant",
+   "feature": "insurance.discharge-authorization",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.settlement:read": {
+   "user": "tenant",
+   "feature": "insurance.settlement",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.settlement:create": {
+   "user": "tenant",
+   "feature": "insurance.settlement",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.settlement:update": {
+   "user": "tenant",
+   "feature": "insurance.settlement",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.settlement:delete": {
+   "user": "tenant",
+   "feature": "insurance.settlement",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.reconciliation:read": {
+   "user": "tenant",
+   "feature": "insurance.reconciliation",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.reconciliation:create": {
+   "user": "tenant",
+   "feature": "insurance.reconciliation",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.reconciliation:update": {
+   "user": "tenant",
+   "feature": "insurance.reconciliation",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.reconciliation:delete": {
+   "user": "tenant",
+   "feature": "insurance.reconciliation",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.sla-rule:read": {
+   "user": "tenant",
+   "feature": "insurance.sla-rule",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.sla-rule:create": {
+   "user": "tenant",
+   "feature": "insurance.sla-rule",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.sla-rule:update": {
+   "user": "tenant",
+   "feature": "insurance.sla-rule",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.sla-rule:delete": {
+   "user": "tenant",
+   "feature": "insurance.sla-rule",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.document:read": {
+   "user": "tenant",
+   "feature": "insurance.document",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.document:create": {
+   "user": "tenant",
+   "feature": "insurance.document",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.document:update": {
+   "user": "tenant",
+   "feature": "insurance.document",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.document:delete": {
+   "user": "tenant",
+   "feature": "insurance.document",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:procedure.packages:read": {
+   "user": "tenant",
+   "feature": "procedure.packages",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.read"
+   }
+  },
+  "tenant:procedure.packages:create": {
+   "user": "tenant",
+   "feature": "procedure.packages",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.packages:update": {
+   "user": "tenant",
+   "feature": "procedure.packages",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.packages:delete": {
+   "user": "tenant",
+   "feature": "procedure.packages",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.packages:status": {
+   "user": "tenant",
+   "feature": "procedure.packages",
+   "permission": "status",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:patient.advised-plan:read": {
+   "user": "tenant",
+   "feature": "patient.advised-plan",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.read"
+   }
+  },
+  "tenant:patient.advised-plan:create": {
+   "user": "tenant",
+   "feature": "patient.advised-plan",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:patient.advised-plan:update": {
+   "user": "tenant",
+   "feature": "patient.advised-plan",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:patient.advised-plan:delete": {
+   "user": "tenant",
+   "feature": "patient.advised-plan",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:patient.advised-plan:convert": {
+   "user": "tenant",
+   "feature": "patient.advised-plan",
+   "permission": "convert",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.billing.invoice"
+   }
+  },
+  "tenant:procedure.rooms:read": {
+   "user": "tenant",
+   "feature": "procedure.rooms",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.read"
+   }
+  },
+  "tenant:procedure.rooms:create": {
+   "user": "tenant",
+   "feature": "procedure.rooms",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.rooms:update": {
+   "user": "tenant",
+   "feature": "procedure.rooms",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.rooms:delete": {
+   "user": "tenant",
+   "feature": "procedure.rooms",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.rooms:status": {
+   "user": "tenant",
+   "feature": "procedure.rooms",
+   "permission": "status",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.room-masters:read": {
+   "user": "tenant",
+   "feature": "procedure.room-masters",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.read"
+   }
+  },
+  "tenant:procedure.room-masters:create": {
+   "user": "tenant",
+   "feature": "procedure.room-masters",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.room-masters:update": {
+   "user": "tenant",
+   "feature": "procedure.room-masters",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.room-masters:delete": {
+   "user": "tenant",
+   "feature": "procedure.room-masters",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.room-masters:import": {
+   "user": "tenant",
+   "feature": "procedure.room-masters",
+   "permission": "import",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.workflow:read": {
+   "user": "tenant",
+   "feature": "procedure.workflow",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.read"
+   }
+  },
+  "tenant:procedure.workflow:create": {
+   "user": "tenant",
+   "feature": "procedure.workflow",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.workflow:update": {
+   "user": "tenant",
+   "feature": "procedure.workflow",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.workflow:status": {
+   "user": "tenant",
+   "feature": "procedure.workflow",
+   "permission": "status",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.workflow:therapist-sign-off": {
+   "user": "tenant",
+   "feature": "procedure.workflow",
+   "permission": "therapist-sign-off",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.workflow:floor-sign-off": {
+   "user": "tenant",
+   "feature": "procedure.workflow",
+   "permission": "floor-sign-off",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.update"
+   }
+  },
+  "tenant:procedure.record:sessions": {
+   "user": "tenant",
+   "feature": "procedure.record",
+   "permission": "sessions",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.read"
+   }
+  },
+  "tenant:procedure.record:consultation": {
+   "user": "tenant",
+   "feature": "procedure.record",
+   "permission": "consultation",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.read"
+   }
+  },
+  "tenant:procedure.record:record": {
+   "user": "tenant",
+   "feature": "procedure.record",
+   "permission": "record",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.read"
+   }
+  },
+  "tenant:procedure.record:plan": {
+   "user": "tenant",
+   "feature": "procedure.record",
+   "permission": "plan",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.read"
+   }
+  },
+  "tenant:procedure.record:costs": {
+   "user": "tenant",
+   "feature": "procedure.record",
+   "permission": "costs",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.read"
+   }
+  },
+  "tenant:procedure.equipment:read": {
+   "user": "tenant",
+   "feature": "procedure.equipment",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.read"
+   }
+  },
+  "tenant:procedure.equipment:create": {
+   "user": "tenant",
+   "feature": "procedure.equipment",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.update"
+   }
+  },
+  "tenant:procedure.equipment:update": {
+   "user": "tenant",
+   "feature": "procedure.equipment",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.update"
+   }
+  },
+  "tenant:procedure.equipment:delete": {
+   "user": "tenant",
+   "feature": "procedure.equipment",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.update"
+   }
+  },
+  "tenant:procedure.equipment:import": {
+   "user": "tenant",
+   "feature": "procedure.equipment",
+   "permission": "import",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.update"
+   }
+  },
+  "tenant:procedure.equipment:export": {
+   "user": "tenant",
+   "feature": "procedure.equipment",
+   "permission": "export",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.read"
+   }
+  },
+  "tenant:procedure.equipment:maintain": {
+   "user": "tenant",
+   "feature": "procedure.equipment",
+   "permission": "maintain",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.update"
+   }
+  },
+  "tenant:procedure.consumables:read": {
+   "user": "tenant",
+   "feature": "procedure.consumables",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.read"
+   }
+  },
+  "tenant:procedure.consumables:create": {
+   "user": "tenant",
+   "feature": "procedure.consumables",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.update"
+   }
+  },
+  "tenant:procedure.consumables:update": {
+   "user": "tenant",
+   "feature": "procedure.consumables",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.update"
+   }
+  },
+  "tenant:procedure.consumables:delete": {
+   "user": "tenant",
+   "feature": "procedure.consumables",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.update"
+   }
+  },
+  "tenant:procedure.consumables:import": {
+   "user": "tenant",
+   "feature": "procedure.consumables",
+   "permission": "import",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.update"
+   }
+  },
+  "tenant:procedure.consumables:export": {
+   "user": "tenant",
+   "feature": "procedure.consumables",
+   "permission": "export",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.read"
+   }
+  },
+  "tenant:procedure.consumables:adjust": {
+   "user": "tenant",
+   "feature": "procedure.consumables",
+   "permission": "adjust",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.update"
+   }
+  },
+  "tenant:procedure.suppliers:read": {
+   "user": "tenant",
+   "feature": "procedure.suppliers",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.purchase"
+   }
+  },
+  "tenant:procedure.suppliers:create": {
+   "user": "tenant",
+   "feature": "procedure.suppliers",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.purchase"
+   }
+  },
+  "tenant:procedure.suppliers:update": {
+   "user": "tenant",
+   "feature": "procedure.suppliers",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.purchase"
+   }
+  },
+  "tenant:procedure.suppliers:delete": {
+   "user": "tenant",
+   "feature": "procedure.suppliers",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.purchase"
+   }
+  },
+  "tenant:procedure.suppliers:import": {
+   "user": "tenant",
+   "feature": "procedure.suppliers",
+   "permission": "import",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.purchase"
+   }
+  },
+  "tenant:procedure.suppliers:export": {
+   "user": "tenant",
+   "feature": "procedure.suppliers",
+   "permission": "export",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.purchase"
+   }
+  },
+  "tenant:procedure.purchase-orders:read": {
+   "user": "tenant",
+   "feature": "procedure.purchase-orders",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.purchase"
+   }
+  },
+  "tenant:procedure.purchase-orders:create": {
+   "user": "tenant",
+   "feature": "procedure.purchase-orders",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.purchase"
+   }
+  },
+  "tenant:procedure.purchase-orders:update": {
+   "user": "tenant",
+   "feature": "procedure.purchase-orders",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.purchase"
+   }
+  },
+  "tenant:procedure.purchase-orders:status": {
+   "user": "tenant",
+   "feature": "procedure.purchase-orders",
+   "permission": "status",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.purchase"
+   }
+  },
+  "tenant:procedure.purchase-orders:receive": {
+   "user": "tenant",
+   "feature": "procedure.purchase-orders",
+   "permission": "receive",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.purchase"
+   }
+  },
+  "tenant:patient.registration:create": {
+   "user": "tenant",
+   "feature": "patient.registration",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "patient.registration.create"
+   }
+  },
+  "tenant:patient.registration:search": {
+   "user": "tenant",
+   "feature": "patient.registration",
+   "permission": "search",
+   "requirement": {
+    "type": "feature",
+    "slug": "patient.registration.search"
+   }
+  },
+  "tenant:patient.registration:documents": {
+   "user": "tenant",
+   "feature": "patient.registration",
+   "permission": "documents",
+   "requirement": {
+    "type": "feature",
+    "slug": "patient.registration.documents"
+   }
+  },
+  "tenant:opd.appointment:booking": {
+   "user": "tenant",
+   "feature": "opd.appointment",
+   "permission": "booking",
+   "requirement": {
+    "type": "feature",
+    "slug": "opd.appointment.booking"
+   }
+  },
+  "tenant:opd.consultation:emr": {
+   "user": "tenant",
+   "feature": "opd.consultation",
+   "permission": "emr",
+   "requirement": {
+    "type": "feature",
+    "slug": "opd.consultation.emr"
+   }
+  },
+  "tenant:opd.consultation:view": {
+   "user": "tenant",
+   "feature": "opd.consultation",
+   "permission": "view",
+   "requirement": {
+    "type": "feature",
+    "slug": "opd.consultation.view"
+   }
+  },
+  "tenant:clinical.emr:notes": {
+   "user": "tenant",
+   "feature": "clinical.emr",
+   "permission": "notes",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.emr.notes"
+   }
+  },
+  "tenant:clinical.emr:treatment-plan": {
+   "user": "tenant",
+   "feature": "clinical.emr",
+   "permission": "treatment-plan",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.emr.treatment-plan"
+   }
+  },
+  "tenant:clinical.emr:medical-images": {
+   "user": "tenant",
+   "feature": "clinical.emr",
+   "permission": "medical-images",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.emr.medical-images"
+   }
+  },
+  "tenant:clinical.document-repository:read": {
+   "user": "tenant",
+   "feature": "clinical.document-repository",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.document-repository.read"
+   }
+  },
+  "tenant:clinical.document-repository:search": {
+   "user": "tenant",
+   "feature": "clinical.document-repository",
+   "permission": "search",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.document-repository.search"
+   }
+  },
+  "tenant:clinical.document-repository:create": {
+   "user": "tenant",
+   "feature": "clinical.document-repository",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.document-repository.create"
+   }
+  },
+  "tenant:clinical.document-repository:update": {
+   "user": "tenant",
+   "feature": "clinical.document-repository",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.document-repository.update"
+   }
+  },
+  "tenant:clinical.document-repository:approve": {
+   "user": "tenant",
+   "feature": "clinical.document-repository",
+   "permission": "approve",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.document-repository.approve"
+   }
+  },
+  "tenant:clinical.document-repository:share": {
+   "user": "tenant",
+   "feature": "clinical.document-repository",
+   "permission": "share",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.document-repository.share"
+   }
+  },
+  "tenant:clinical.document-repository:delete": {
+   "user": "tenant",
+   "feature": "clinical.document-repository",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.document-repository.delete"
+   }
+  },
+  "tenant:clinical.document-repository:logs": {
+   "user": "tenant",
+   "feature": "clinical.document-repository",
+   "permission": "logs",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.document-repository.logs"
+   }
+  },
+  "tenant:ipd.admission:create": {
+   "user": "tenant",
+   "feature": "ipd.admission",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.admission.create"
+   }
+  },
+  "tenant:ipd.admission:update": {
+   "user": "tenant",
+   "feature": "ipd.admission",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.admission.update"
+   }
+  },
+  "tenant:ipd.admission:transfer": {
+   "user": "tenant",
+   "feature": "ipd.admission",
+   "permission": "transfer",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.admission.transfer"
+   }
+  },
+  "tenant:ipd.admission:discharge": {
+   "user": "tenant",
+   "feature": "ipd.admission",
+   "permission": "discharge",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.admission.discharge"
+   }
+  },
+  "tenant:ipd.admission:read": {
+   "user": "tenant",
+   "feature": "ipd.admission",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.admission.read"
+   }
+  },
+  "tenant:ipd.nursing:vitals": {
+   "user": "tenant",
+   "feature": "ipd.nursing",
+   "permission": "vitals",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.nursing.vitals"
+   }
+  },
+  "tenant:ipd.nursing:notes": {
+   "user": "tenant",
+   "feature": "ipd.nursing",
+   "permission": "notes",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.nursing.notes"
+   }
+  },
+  "tenant:ipd.nursing:administer": {
+   "user": "tenant",
+   "feature": "ipd.nursing",
+   "permission": "administer",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.nursing.administer"
+   }
+  },
+  "tenant:ipd.nursing:care": {
+   "user": "tenant",
+   "feature": "ipd.nursing",
+   "permission": "care",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.nursing.care"
+   }
+  },
+  "tenant:ipd.nursing:second-check": {
+   "user": "tenant",
+   "feature": "ipd.nursing",
+   "permission": "second-check",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.nursing.second-check"
+   }
+  },
+  "tenant:ipd.rounds:visit": {
+   "user": "tenant",
+   "feature": "ipd.rounds",
+   "permission": "visit",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.rounds.visit"
+   }
+  },
+  "tenant:ipd.rounds:notes": {
+   "user": "tenant",
+   "feature": "ipd.rounds",
+   "permission": "notes",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.rounds.notes"
+   }
+  },
+  "tenant:ipd.rounds:sign": {
+   "user": "tenant",
+   "feature": "ipd.rounds",
+   "permission": "sign",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.rounds.sign"
+   }
+  },
+  "tenant:ipd.orders:place": {
+   "user": "tenant",
+   "feature": "ipd.orders",
+   "permission": "place",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.orders.place"
+   }
+  },
+  "tenant:ipd.consult:request": {
+   "user": "tenant",
+   "feature": "ipd.consult",
+   "permission": "request",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.consult.request"
+   }
+  },
+  "tenant:ipd.consult:respond": {
+   "user": "tenant",
+   "feature": "ipd.consult",
+   "permission": "respond",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.consult.respond"
+   }
+  },
+  "tenant:ipd.roster:manage": {
+   "user": "tenant",
+   "feature": "ipd.roster",
+   "permission": "manage",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.roster.manage"
+   }
+  },
+  "tenant:ipd.diet:order": {
+   "user": "tenant",
+   "feature": "ipd.diet",
+   "permission": "order",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.diet.order"
+   }
+  },
+  "tenant:ipd.diet:serve": {
+   "user": "tenant",
+   "feature": "ipd.diet",
+   "permission": "serve",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.diet.serve"
+   }
+  },
+  "tenant:ipd.isolation:manage": {
+   "user": "tenant",
+   "feature": "ipd.isolation",
+   "permission": "manage",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.isolation.manage"
+   }
+  },
+  "tenant:ipd.infection:report": {
+   "user": "tenant",
+   "feature": "ipd.infection",
+   "permission": "report",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.infection.report"
+   }
+  },
+  "tenant:ipd.infection:review": {
+   "user": "tenant",
+   "feature": "ipd.infection",
+   "permission": "review",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.infection.review"
+   }
+  },
+  "tenant:ipd.billing:read": {
+   "user": "tenant",
+   "feature": "ipd.billing",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.billing.read"
+   }
+  },
+  "tenant:ipd.billing:charge": {
+   "user": "tenant",
+   "feature": "ipd.billing",
+   "permission": "charge",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.billing.charge"
+   }
+  },
+  "tenant:ipd.billing:deposit": {
+   "user": "tenant",
+   "feature": "ipd.billing",
+   "permission": "deposit",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.billing.deposit"
+   }
+  },
+  "tenant:ipd.billing:bill": {
+   "user": "tenant",
+   "feature": "ipd.billing",
+   "permission": "bill",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.billing.bill"
+   }
+  },
+  "tenant:ipd.billing:discount": {
+   "user": "tenant",
+   "feature": "ipd.billing",
+   "permission": "discount",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.billing.discount"
+   }
+  },
+  "tenant:ipd.billing:tariff": {
+   "user": "tenant",
+   "feature": "ipd.billing",
+   "permission": "tariff",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.billing.tariff"
+   }
+  },
+  "tenant:ipd.reports:read": {
+   "user": "tenant",
+   "feature": "ipd.reports",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.reports.read"
+   }
+  },
+  "tenant:ipd.ot:schedule": {
+   "user": "tenant",
+   "feature": "ipd.ot",
+   "permission": "schedule",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.ot.schedule"
+   }
+  },
+  "tenant:ipd.ot:record": {
+   "user": "tenant",
+   "feature": "ipd.ot",
+   "permission": "record",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.ot.record"
+   }
+  },
+  "tenant:ipd.ai:use": {
+   "user": "tenant",
+   "feature": "ipd.ai",
+   "permission": "use",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.ai.use"
+   }
+  },
+  "tenant:ipd.pharmacy:issue": {
+   "user": "tenant",
+   "feature": "ipd.pharmacy",
+   "permission": "issue",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.pharmacy.issue"
+   }
+  },
+  "tenant:ipd.bed:allocation": {
+   "user": "tenant",
+   "feature": "ipd.bed",
+   "permission": "allocation",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.bed.allocation"
+   }
+  },
+  "tenant:ipd.bed:occupancy": {
+   "user": "tenant",
+   "feature": "ipd.bed",
+   "permission": "occupancy",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.bed.occupancy"
+   }
+  },
+  "tenant:biomedical.equipment:read": {
+   "user": "tenant",
+   "feature": "biomedical.equipment",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "biomedical.equipment.read"
+   }
+  },
+  "tenant:biomedical.equipment:manage": {
+   "user": "tenant",
+   "feature": "biomedical.equipment",
+   "permission": "manage",
+   "requirement": {
+    "type": "feature",
+    "slug": "biomedical.equipment.manage"
+   }
+  },
+  "tenant:biomedical.maintenance:manage": {
+   "user": "tenant",
+   "feature": "biomedical.maintenance",
+   "permission": "manage",
+   "requirement": {
+    "type": "feature",
+    "slug": "biomedical.maintenance.manage"
+   }
+  },
+  "tenant:biomedical.ticket:create": {
+   "user": "tenant",
+   "feature": "biomedical.ticket",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "biomedical.ticket.create"
+   }
+  },
+  "tenant:biomedical.ticket:manage": {
+   "user": "tenant",
+   "feature": "biomedical.ticket",
+   "permission": "manage",
+   "requirement": {
+    "type": "feature",
+    "slug": "biomedical.ticket.manage"
+   }
+  },
+  "tenant:biomedical.reports:read": {
+   "user": "tenant",
+   "feature": "biomedical.reports",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "biomedical.reports.read"
+   }
+  },
+  "tenant:emergency:access": {
+   "user": "tenant",
+   "feature": "emergency",
+   "permission": "access",
+   "requirement": {
+    "type": "feature",
+    "slug": "emergency.access"
+   }
+  },
+  "tenant:diagnostics.laboratory:orders": {
+   "user": "tenant",
+   "feature": "diagnostics.laboratory",
+   "permission": "orders",
+   "requirement": {
+    "type": "feature",
+    "slug": "diagnostics.laboratory.orders"
+   }
+  },
+  "tenant:diagnostics.laboratory:results": {
+   "user": "tenant",
+   "feature": "diagnostics.laboratory",
+   "permission": "results",
+   "requirement": {
+    "type": "feature",
+    "slug": "diagnostics.laboratory.results"
+   }
+  },
+  "tenant:diagnostics.radiology:orders": {
+   "user": "tenant",
+   "feature": "diagnostics.radiology",
+   "permission": "orders",
+   "requirement": {
+    "type": "feature",
+    "slug": "diagnostics.radiology.orders"
+   }
+  },
+  "tenant:diagnostics.radiology:reports": {
+   "user": "tenant",
+   "feature": "diagnostics.radiology",
+   "permission": "reports",
+   "requirement": {
+    "type": "feature",
+    "slug": "diagnostics.radiology.reports"
+   }
+  },
+  "tenant:pharmacy.inventory:stock": {
+   "user": "tenant",
+   "feature": "pharmacy.inventory",
+   "permission": "stock",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:pharmacy.inventory:expiry": {
+   "user": "tenant",
+   "feature": "pharmacy.inventory",
+   "permission": "expiry",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.expiry"
+   }
+  },
+  "tenant:pharmacy.inventory:purchase": {
+   "user": "tenant",
+   "feature": "pharmacy.inventory",
+   "permission": "purchase",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.purchase"
+   }
+  },
+  "tenant:pharmacy.dispensing:issue": {
+   "user": "tenant",
+   "feature": "pharmacy.dispensing",
+   "permission": "issue",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:pharmacy:multi-location": {
+   "user": "tenant",
+   "feature": "pharmacy",
+   "permission": "multi-location",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.multi-location"
+   }
+  },
+  "tenant:pharmacy.accounting:read": {
+   "user": "tenant",
+   "feature": "pharmacy.accounting",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.accounting.read"
+   }
+  },
+  "tenant:pharmacy.costs:read": {
+   "user": "tenant",
+   "feature": "pharmacy.costs",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.costs.read"
+   }
+  },
+  "tenant:pharmacy.billing:payment": {
+   "user": "tenant",
+   "feature": "pharmacy.billing",
+   "permission": "payment",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.billing.payment"
+   }
+  },
+  "tenant:pharmacy.billing:refund": {
+   "user": "tenant",
+   "feature": "pharmacy.billing",
+   "permission": "refund",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.billing.refund"
+   }
+  },
+  "tenant:pharmacy.substitutions:approve": {
+   "user": "tenant",
+   "feature": "pharmacy.substitutions",
+   "permission": "approve",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.substitutions.approve"
+   }
+  },
+  "tenant:operations.inventory:stock": {
+   "user": "tenant",
+   "feature": "operations.inventory",
+   "permission": "stock",
+   "requirement": {
+    "type": "feature",
+    "slug": "operations.inventory.stock"
+   }
+  },
+  "tenant:operations.inventory:purchase": {
+   "user": "tenant",
+   "feature": "operations.inventory",
+   "permission": "purchase",
+   "requirement": {
+    "type": "feature",
+    "slug": "operations.inventory.purchase"
+   }
+  },
+  "tenant:operations.inventory:transfers": {
+   "user": "tenant",
+   "feature": "operations.inventory",
+   "permission": "transfers",
+   "requirement": {
+    "type": "feature",
+    "slug": "operations.inventory.transfers"
+   }
+  },
+  "tenant:finance.billing:invoice": {
+   "user": "tenant",
+   "feature": "finance.billing",
+   "permission": "invoice",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.billing.invoice"
+   }
+  },
+  "tenant:finance.billing:payment": {
+   "user": "tenant",
+   "feature": "finance.billing",
+   "permission": "payment",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.billing.payment"
+   }
+  },
+  "tenant:finance.billing:refund": {
+   "user": "tenant",
+   "feature": "finance.billing",
+   "permission": "refund",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.billing.refund"
+   }
+  },
+  "tenant:finance.billing:discount": {
+   "user": "tenant",
+   "feature": "finance.billing",
+   "permission": "discount",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.billing.discount"
+   }
+  },
+  "tenant:finance.insurance:claims": {
+   "user": "tenant",
+   "feature": "finance.insurance",
+   "permission": "claims",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:analytics.reports:revenue": {
+   "user": "tenant",
+   "feature": "analytics.reports",
+   "permission": "revenue",
+   "requirement": {
+    "type": "feature",
+    "slug": "analytics.reports.revenue"
+   }
+  },
+  "tenant:analytics.reports:patients": {
+   "user": "tenant",
+   "feature": "analytics.reports",
+   "permission": "patients",
+   "requirement": {
+    "type": "feature",
+    "slug": "analytics.reports.patients"
+   }
+  },
+  "tenant:analytics.reports:operations": {
+   "user": "tenant",
+   "feature": "analytics.reports",
+   "permission": "operations",
+   "requirement": {
+    "type": "feature",
+    "slug": "analytics.reports.operations"
+   }
+  },
+  "tenant:analytics.reports:export": {
+   "user": "tenant",
+   "feature": "analytics.reports",
+   "permission": "export",
+   "requirement": {
+    "type": "feature",
+    "slug": "analytics.reports.export"
+   }
+  },
+  "tenant:blood_bank.dashboard:read": {
+   "user": "tenant",
+   "feature": "blood_bank.dashboard",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.dashboard.read"
+   }
+  },
+  "tenant:blood_bank.facility:read": {
+   "user": "tenant",
+   "feature": "blood_bank.facility",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.facility.read"
+   }
+  },
+  "tenant:blood_bank.facility:create": {
+   "user": "tenant",
+   "feature": "blood_bank.facility",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.facility.create"
+   }
+  },
+  "tenant:blood_bank.facility:update": {
+   "user": "tenant",
+   "feature": "blood_bank.facility",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.facility.update"
+   }
+  },
+  "tenant:blood_bank.facility:delete": {
+   "user": "tenant",
+   "feature": "blood_bank.facility",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.facility.delete"
+   }
+  },
+  "tenant:blood_bank.storage:read": {
+   "user": "tenant",
+   "feature": "blood_bank.storage",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.storage.read"
+   }
+  },
+  "tenant:blood_bank.storage:create": {
+   "user": "tenant",
+   "feature": "blood_bank.storage",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.storage.create"
+   }
+  },
+  "tenant:blood_bank.storage:update": {
+   "user": "tenant",
+   "feature": "blood_bank.storage",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.storage.update"
+   }
+  },
+  "tenant:blood_bank.donor:read": {
+   "user": "tenant",
+   "feature": "blood_bank.donor",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.donor.read"
+   }
+  },
+  "tenant:blood_bank.donor:create": {
+   "user": "tenant",
+   "feature": "blood_bank.donor",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.donor.create"
+   }
+  },
+  "tenant:blood_bank.donor:update": {
+   "user": "tenant",
+   "feature": "blood_bank.donor",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.donor.update"
+   }
+  },
+  "tenant:blood_bank.donor:delete": {
+   "user": "tenant",
+   "feature": "blood_bank.donor",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.donor.delete"
+   }
+  },
+  "tenant:blood_bank.screening:read": {
+   "user": "tenant",
+   "feature": "blood_bank.screening",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.screening.read"
+   }
+  },
+  "tenant:blood_bank.screening:create": {
+   "user": "tenant",
+   "feature": "blood_bank.screening",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.screening.create"
+   }
+  },
+  "tenant:blood_bank.screening:verify": {
+   "user": "tenant",
+   "feature": "blood_bank.screening",
+   "permission": "verify",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.screening.verify"
+   }
+  },
+  "tenant:blood_bank.eligibility:read": {
+   "user": "tenant",
+   "feature": "blood_bank.eligibility",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.eligibility.read"
+   }
+  },
+  "tenant:blood_bank.eligibility:create": {
+   "user": "tenant",
+   "feature": "blood_bank.eligibility",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.eligibility.create"
+   }
+  },
+  "tenant:blood_bank.collection:read": {
+   "user": "tenant",
+   "feature": "blood_bank.collection",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.collection.read"
+   }
+  },
+  "tenant:blood_bank.collection:create": {
+   "user": "tenant",
+   "feature": "blood_bank.collection",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.collection.create"
+   }
+  },
+  "tenant:blood_bank.collection:update": {
+   "user": "tenant",
+   "feature": "blood_bank.collection",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.collection.update"
+   }
+  },
+  "tenant:blood_bank.testing:read": {
+   "user": "tenant",
+   "feature": "blood_bank.testing",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.testing.read"
+   }
+  },
+  "tenant:blood_bank.testing:results": {
+   "user": "tenant",
+   "feature": "blood_bank.testing",
+   "permission": "results",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.testing.results"
+   }
+  },
+  "tenant:blood_bank.testing:verify": {
+   "user": "tenant",
+   "feature": "blood_bank.testing",
+   "permission": "verify",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.testing.verify"
+   }
+  },
+  "tenant:blood_bank.component:read": {
+   "user": "tenant",
+   "feature": "blood_bank.component",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.component.read"
+   }
+  },
+  "tenant:blood_bank.component:create": {
+   "user": "tenant",
+   "feature": "blood_bank.component",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.component.create"
+   }
+  },
+  "tenant:blood_bank.component:update": {
+   "user": "tenant",
+   "feature": "blood_bank.component",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.component.update"
+   }
+  },
+  "tenant:blood_bank.inventory:read": {
+   "user": "tenant",
+   "feature": "blood_bank.inventory",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.inventory.read"
+   }
+  },
+  "tenant:blood_bank.inventory:status": {
+   "user": "tenant",
+   "feature": "blood_bank.inventory",
+   "permission": "status",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.inventory.status"
+   }
+  },
+  "tenant:blood_bank.request:read": {
+   "user": "tenant",
+   "feature": "blood_bank.request",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.request.read"
+   }
+  },
+  "tenant:blood_bank.request:create": {
+   "user": "tenant",
+   "feature": "blood_bank.request",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.request.create"
+   }
+  },
+  "tenant:blood_bank.request:update": {
+   "user": "tenant",
+   "feature": "blood_bank.request",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.request.update"
+   }
+  },
+  "tenant:blood_bank.request:approve": {
+   "user": "tenant",
+   "feature": "blood_bank.request",
+   "permission": "approve",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.request.approve"
+   }
+  },
+  "tenant:blood_bank.crossmatch:read": {
+   "user": "tenant",
+   "feature": "blood_bank.crossmatch",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.crossmatch.read"
+   }
+  },
+  "tenant:blood_bank.crossmatch:create": {
+   "user": "tenant",
+   "feature": "blood_bank.crossmatch",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.crossmatch.create"
+   }
+  },
+  "tenant:blood_bank.crossmatch:results": {
+   "user": "tenant",
+   "feature": "blood_bank.crossmatch",
+   "permission": "results",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.crossmatch.results"
+   }
+  },
+  "tenant:blood_bank.reservation:read": {
+   "user": "tenant",
+   "feature": "blood_bank.reservation",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.reservation.read"
+   }
+  },
+  "tenant:blood_bank.reservation:create": {
+   "user": "tenant",
+   "feature": "blood_bank.reservation",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.reservation.create"
+   }
+  },
+  "tenant:blood_bank.reservation:update": {
+   "user": "tenant",
+   "feature": "blood_bank.reservation",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.reservation.update"
+   }
+  },
+  "tenant:blood_bank.issue:read": {
+   "user": "tenant",
+   "feature": "blood_bank.issue",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.issue.read"
+   }
+  },
+  "tenant:blood_bank.issue:create": {
+   "user": "tenant",
+   "feature": "blood_bank.issue",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.issue.create"
+   }
+  },
+  "tenant:blood_bank.issue:approve": {
+   "user": "tenant",
+   "feature": "blood_bank.issue",
+   "permission": "approve",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.issue.approve"
+   }
+  },
+  "tenant:blood_bank.return:read": {
+   "user": "tenant",
+   "feature": "blood_bank.return",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.return.read"
+   }
+  },
+  "tenant:blood_bank.return:create": {
+   "user": "tenant",
+   "feature": "blood_bank.return",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.return.create"
+   }
+  },
+  "tenant:blood_bank.return:update": {
+   "user": "tenant",
+   "feature": "blood_bank.return",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.return.update"
+   }
+  },
+  "tenant:blood_bank.transfusion:read": {
+   "user": "tenant",
+   "feature": "blood_bank.transfusion",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.transfusion.read"
+   }
+  },
+  "tenant:blood_bank.transfusion:create": {
+   "user": "tenant",
+   "feature": "blood_bank.transfusion",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.transfusion.create"
+   }
+  },
+  "tenant:blood_bank.transfusion:update": {
+   "user": "tenant",
+   "feature": "blood_bank.transfusion",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.transfusion.update"
+   }
+  },
+  "tenant:blood_bank.reaction:read": {
+   "user": "tenant",
+   "feature": "blood_bank.reaction",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.reaction.read"
+   }
+  },
+  "tenant:blood_bank.reaction:create": {
+   "user": "tenant",
+   "feature": "blood_bank.reaction",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.reaction.create"
+   }
+  },
+  "tenant:blood_bank.reaction:update": {
+   "user": "tenant",
+   "feature": "blood_bank.reaction",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.reaction.update"
+   }
+  },
+  "tenant:blood_bank.transfer:read": {
+   "user": "tenant",
+   "feature": "blood_bank.transfer",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.transfer.read"
+   }
+  },
+  "tenant:blood_bank.transfer:create": {
+   "user": "tenant",
+   "feature": "blood_bank.transfer",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.transfer.create"
+   }
+  },
+  "tenant:blood_bank.transfer:update": {
+   "user": "tenant",
+   "feature": "blood_bank.transfer",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.transfer.update"
+   }
+  },
+  "tenant:blood_bank.transfer:approve": {
+   "user": "tenant",
+   "feature": "blood_bank.transfer",
+   "permission": "approve",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.transfer.approve"
+   }
+  },
+  "tenant:blood_bank.transfer:dispatch": {
+   "user": "tenant",
+   "feature": "blood_bank.transfer",
+   "permission": "dispatch",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.transfer.dispatch"
+   }
+  },
+  "tenant:blood_bank.transfer:receive": {
+   "user": "tenant",
+   "feature": "blood_bank.transfer",
+   "permission": "receive",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.transfer.receive"
+   }
+  },
+  "tenant:blood_bank.expiry:read": {
+   "user": "tenant",
+   "feature": "blood_bank.expiry",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.expiry.read"
+   }
+  },
+  "tenant:blood_bank.expiry:update": {
+   "user": "tenant",
+   "feature": "blood_bank.expiry",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.expiry.update"
+   }
+  },
+  "tenant:blood_bank.disposal:read": {
+   "user": "tenant",
+   "feature": "blood_bank.disposal",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.disposal.read"
+   }
+  },
+  "tenant:blood_bank.disposal:create": {
+   "user": "tenant",
+   "feature": "blood_bank.disposal",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.disposal.create"
+   }
+  },
+  "tenant:blood_bank.disposal:review": {
+   "user": "tenant",
+   "feature": "blood_bank.disposal",
+   "permission": "review",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.disposal.review"
+   }
+  },
+  "tenant:blood_bank.disposal:approve": {
+   "user": "tenant",
+   "feature": "blood_bank.disposal",
+   "permission": "approve",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.disposal.approve"
+   }
+  },
+  "tenant:blood_bank.disposal:execute": {
+   "user": "tenant",
+   "feature": "blood_bank.disposal",
+   "permission": "execute",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.disposal.execute"
+   }
+  },
+  "tenant:blood_bank.wastage:read": {
+   "user": "tenant",
+   "feature": "blood_bank.wastage",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.wastage.read"
+   }
+  },
+  "tenant:blood_bank.wastage:create": {
+   "user": "tenant",
+   "feature": "blood_bank.wastage",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.wastage.create"
+   }
+  },
+  "tenant:blood_bank.wastage:approve": {
+   "user": "tenant",
+   "feature": "blood_bank.wastage",
+   "permission": "approve",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.wastage.approve"
+   }
+  },
+  "tenant:blood_bank.report:read": {
+   "user": "tenant",
+   "feature": "blood_bank.report",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.report.read"
+   }
+  },
+  "tenant:blood_bank.report:export": {
+   "user": "tenant",
+   "feature": "blood_bank.report",
+   "permission": "export",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.report.export"
+   }
+  },
+  "tenant:blood_bank.qr:read": {
+   "user": "tenant",
+   "feature": "blood_bank.qr",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.qr.read"
+   }
+  },
+  "tenant:blood_bank.qr:create": {
+   "user": "tenant",
+   "feature": "blood_bank.qr",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.qr.create"
+   }
+  },
+  "tenant:blood_bank.audit:read": {
+   "user": "tenant",
+   "feature": "blood_bank.audit",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.audit.read"
+   }
+  },
+  "tenant:blood_bank.settings:read": {
+   "user": "tenant",
+   "feature": "blood_bank.settings",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.settings.read"
+   }
+  },
+  "tenant:blood_bank.settings:update": {
+   "user": "tenant",
+   "feature": "blood_bank.settings",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "blood_bank.settings.update"
+   }
+  },
+  "tenant:nav.dashboard.overview:read": {
+   "user": "tenant",
+   "feature": "nav.dashboard.overview",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "dashboard.access"
+   }
+  },
+  "tenant:nav.opd.dashboard:read": {
+   "user": "tenant",
+   "feature": "nav.opd.dashboard",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "opd.appointment.booking"
+   }
+  },
+  "tenant:nav.opd.appointments:read": {
+   "user": "tenant",
+   "feature": "nav.opd.appointments",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "opd.appointment.booking"
+   }
+  },
+  "tenant:nav.opd.queue:read": {
+   "user": "tenant",
+   "feature": "nav.opd.queue",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "opd.appointment.booking"
+   }
+  },
+  "tenant:nav.opd.consultations:read": {
+   "user": "tenant",
+   "feature": "nav.opd.consultations",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "opd.appointment.booking"
+   }
+  },
+  "tenant:nav.opd.follow-ups:read": {
+   "user": "tenant",
+   "feature": "nav.opd.follow-ups",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "opd.appointment.booking"
+   }
+  },
+  "tenant:nav.opd.referrals:read": {
+   "user": "tenant",
+   "feature": "nav.opd.referrals",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "opd.appointment.booking"
+   }
+  },
+  "tenant:nav.medical-masters.services:read": {
+   "user": "tenant",
+   "feature": "nav.medical-masters.services",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.read"
+   }
+  },
+  "tenant:nav.medical-masters.pre-op-checklists:read": {
+   "user": "tenant",
+   "feature": "nav.medical-masters.pre-op-checklists",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.read"
+   }
+  },
+  "tenant:nav.medical-masters.post-op-instructions:read": {
+   "user": "tenant",
+   "feature": "nav.medical-masters.post-op-instructions",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.read"
+   }
+  },
+  "tenant:nav.medical-masters.prescription-templates:read": {
+   "user": "tenant",
+   "feature": "nav.medical-masters.prescription-templates",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.read"
+   }
+  },
+  "tenant:nav.medical-masters.diagnosis:read": {
+   "user": "tenant",
+   "feature": "nav.medical-masters.diagnosis",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.read"
+   }
+  },
+  "tenant:nav.medical-masters.chief-complaints:read": {
+   "user": "tenant",
+   "feature": "nav.medical-masters.chief-complaints",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.read"
+   }
+  },
+  "tenant:nav.medical-masters.symptoms:read": {
+   "user": "tenant",
+   "feature": "nav.medical-masters.symptoms",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.read"
+   }
+  },
+  "tenant:nav.medical-masters.allergies:read": {
+   "user": "tenant",
+   "feature": "nav.medical-masters.allergies",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.medical-masters.read"
+   }
+  },
+  "tenant:nav.emergency.dashboard:read": {
+   "user": "tenant",
+   "feature": "nav.emergency.dashboard",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "emergency.access"
+   }
+  },
+  "tenant:nav.emergency.triage:read": {
+   "user": "tenant",
+   "feature": "nav.emergency.triage",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "emergency.access"
+   }
+  },
+  "tenant:nav.emergency.patients:read": {
+   "user": "tenant",
+   "feature": "nav.emergency.patients",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "emergency.access"
+   }
+  },
+  "tenant:nav.insurance.tpa:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.tpa",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.settlements:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.settlements",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.provider-types:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.provider-types",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.providers:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.providers",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.claim-types:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.claim-types",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.hbp-packages:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.hbp-packages",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.pmjay-settings:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.pmjay-settings",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.vings-settings:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.vings-settings",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.tpa-mapping:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.tpa-mapping",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.hospital-mapping:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.hospital-mapping",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.policies:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.policies",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.policy-coverages:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.policy-coverages",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.policy-exclusions:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.policy-exclusions",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.patient-links:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.patient-links",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.cashless-claims:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.cashless-claims",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.pre-authorizations:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.pre-authorizations",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.reimbursement-claims:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.reimbursement-claims",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.queries:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.queries",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.discharge-authorizations:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.discharge-authorizations",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.reconciliations:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.reconciliations",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.sla-rules:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.sla-rules",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.insurance.documents:read": {
+   "user": "tenant",
+   "feature": "nav.insurance.documents",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:nav.procedures.scheduled:read": {
+   "user": "tenant",
+   "feature": "nav.procedures.scheduled",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.read"
+   }
+  },
+  "tenant:nav.procedures.log:read": {
+   "user": "tenant",
+   "feature": "nav.procedures.log",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedures.read"
+   }
+  },
+  "tenant:nav.procedure-master.rooms:read": {
+   "user": "tenant",
+   "feature": "nav.procedure-master.rooms",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-master.read"
+   }
+  },
+  "tenant:nav.procedure-master.room-schedule:read": {
+   "user": "tenant",
+   "feature": "nav.procedure-master.room-schedule",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-master.read"
+   }
+  },
+  "tenant:nav.procedure-master.room-masters:read": {
+   "user": "tenant",
+   "feature": "nav.procedure-master.room-masters",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-master.read"
+   }
+  },
+  "tenant:nav.procedure-master.equipment:read": {
+   "user": "tenant",
+   "feature": "nav.procedure-master.equipment",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.read"
+   }
+  },
+  "tenant:nav.procedure-master.consumables:read": {
+   "user": "tenant",
+   "feature": "nav.procedure-master.consumables",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.read"
+   }
+  },
+  "tenant:nav.procedure-master.suppliers:read": {
+   "user": "tenant",
+   "feature": "nav.procedure-master.suppliers",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.purchase"
+   }
+  },
+  "tenant:nav.procedure-master.purchase-orders:read": {
+   "user": "tenant",
+   "feature": "nav.procedure-master.purchase-orders",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-inventory.purchase"
+   }
+  },
+  "tenant:nav.procedure-master.packages:read": {
+   "user": "tenant",
+   "feature": "nav.procedure-master.packages",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "clinical.procedure-master.read"
+   }
+  },
+  "tenant:nav.ipd.dashboard:read": {
+   "user": "tenant",
+   "feature": "nav.ipd.dashboard",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.admission.create"
+   }
+  },
+  "tenant:nav.ipd.admissions:read": {
+   "user": "tenant",
+   "feature": "nav.ipd.admissions",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.admission.create"
+   }
+  },
+  "tenant:nav.ipd.beds:read": {
+   "user": "tenant",
+   "feature": "nav.ipd.beds",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.bed.occupancy"
+   }
+  },
+  "tenant:nav.ipd.nursing-station:read": {
+   "user": "tenant",
+   "feature": "nav.ipd.nursing-station",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.bed.occupancy"
+   }
+  },
+  "tenant:nav.ipd.ot-schedule:read": {
+   "user": "tenant",
+   "feature": "nav.ipd.ot-schedule",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.bed.occupancy"
+   }
+  },
+  "tenant:nav.ipd.pharmacy-issue:read": {
+   "user": "tenant",
+   "feature": "nav.ipd.pharmacy-issue",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.pharmacy.issue"
+   }
+  },
+  "tenant:nav.ipd.reports:read": {
+   "user": "tenant",
+   "feature": "nav.ipd.reports",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "ipd.reports.read"
+   }
+  },
+  "tenant:nav.pharmacy.dashboard:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.dashboard",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:nav.pharmacy.medicines:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.medicines",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:nav.pharmacy.stock:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.stock",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:nav.pharmacy.expiry:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.expiry",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.expiry"
+   }
+  },
+  "tenant:nav.pharmacy.storage:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.storage",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.expiry"
+   }
+  },
+  "tenant:nav.pharmacy.indents:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.indents",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:nav.pharmacy.payables:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.payables",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.purchase"
+   }
+  },
+  "tenant:nav.pharmacy.reports:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.reports",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:nav.pharmacy.gst-returns:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.gst-returns",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:nav.pharmacy.tax-master:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.tax-master",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:nav.pharmacy.stock-take:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.stock-take",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:nav.pharmacy.data-migration:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.data-migration",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.purchase"
+   }
+  },
+  "tenant:nav.pharmacy.goods-receipts:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.goods-receipts",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.purchase"
+   }
+  },
+  "tenant:nav.pharmacy.purchase-returns:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.purchase-returns",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.purchase"
+   }
+  },
+  "tenant:nav.pharmacy.vials:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.vials",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:nav.pharmacy.refills:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.refills",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:nav.pharmacy.in-transit:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.in-transit",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:nav.pharmacy.reservations:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.reservations",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:nav.pharmacy.substitutions:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.substitutions",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:nav.pharmacy.reorder:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.reorder",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.purchase"
+   }
+  },
+  "tenant:nav.pharmacy.tally-ledger-map:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.tally-ledger-map",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:nav.pharmacy.compliance:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.compliance",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:nav.pharmacy.purchase-challan:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.purchase-challan",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.purchase"
+   }
+  },
+  "tenant:nav.pharmacy.sale-returns:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.sale-returns",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:nav.pharmacy.orders:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.orders",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:nav.pharmacy.estimates:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.estimates",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:nav.pharmacy.replacements:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.replacements",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:nav.pharmacy.dispatch:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.dispatch",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:nav.pharmacy.hot-keys:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.hot-keys",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:nav.pharmacy.daily-reports:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.daily-reports",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:nav.pharmacy.zero-stock:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.zero-stock",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:nav.pharmacy.company-stock:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.company-stock",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:nav.pharmacy.opening-balances:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.opening-balances",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:nav.pharmacy.companies:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.companies",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:nav.pharmacy.salts:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.salts",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:nav.pharmacy.rate-discount:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.rate-discount",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:nav.pharmacy.ledger-master:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.ledger-master",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.accounting.read"
+   }
+  },
+  "tenant:nav.pharmacy.vouchers:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.vouchers",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.accounting.read"
+   }
+  },
+  "tenant:nav.pharmacy.bank-reconciliation:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.bank-reconciliation",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.accounting.read"
+   }
+  },
+  "tenant:nav.pharmacy.voucher-audit:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.voucher-audit",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.accounting.read"
+   }
+  },
+  "tenant:nav.pharmacy.ledgers:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.ledgers",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.accounting.read"
+   }
+  },
+  "tenant:nav.pharmacy.cash-bank-book:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.cash-bank-book",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.accounting.read"
+   }
+  },
+  "tenant:nav.pharmacy.entry-books:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.entry-books",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.accounting.read"
+   }
+  },
+  "tenant:nav.pharmacy.duties-taxes:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.duties-taxes",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.accounting.read"
+   }
+  },
+  "tenant:nav.pharmacy.outstandings:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.outstandings",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.accounting.read"
+   }
+  },
+  "tenant:nav.pharmacy.trial-balance:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.trial-balance",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.accounting.read"
+   }
+  },
+  "tenant:nav.pharmacy.final-accounts:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.final-accounts",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.accounting.read"
+   }
+  },
+  "tenant:nav.pharmacy.financial-analysis:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.financial-analysis",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.accounting.read"
+   }
+  },
+  "tenant:nav.pharmacy.suppliers:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.suppliers",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:nav.pharmacy.pharmacies:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.pharmacies",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.multi-location"
+   }
+  },
+  "tenant:nav.pharmacy.warehouses:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.warehouses",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.multi-location"
+   }
+  },
+  "tenant:nav.pharmacy.sales-dashboard:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.sales-dashboard",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:nav.pharmacy.sales-records:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.sales-records",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:nav.pharmacy.pos-settings:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.pos-settings",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:nav.pharmacy.pos:read": {
+   "user": "tenant",
+   "feature": "nav.pharmacy.pos",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:nav.lab.dashboard:read": {
+   "user": "tenant",
+   "feature": "nav.lab.dashboard",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "diagnostics.laboratory.orders"
+   }
+  },
+  "tenant:nav.lab.tests:read": {
+   "user": "tenant",
+   "feature": "nav.lab.tests",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "diagnostics.laboratory.orders"
+   }
+  },
+  "tenant:nav.lab.orders:read": {
+   "user": "tenant",
+   "feature": "nav.lab.orders",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "diagnostics.laboratory.orders"
+   }
+  },
+  "tenant:nav.lab.sample-tracking:read": {
+   "user": "tenant",
+   "feature": "nav.lab.sample-tracking",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "diagnostics.laboratory.orders"
+   }
+  },
+  "tenant:nav.billing.dashboard:read": {
+   "user": "tenant",
+   "feature": "nav.billing.dashboard",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.billing.invoice"
+   }
+  },
+  "tenant:nav.billing.invoices:read": {
+   "user": "tenant",
+   "feature": "nav.billing.invoices",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.billing.invoice"
+   }
+  },
+  "tenant:nav.communications.call-dashboard:read": {
+   "user": "tenant",
+   "feature": "nav.communications.call-dashboard",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "call_center.read"
+   }
+  },
+  "tenant:nav.communications.call-logs:read": {
+   "user": "tenant",
+   "feature": "nav.communications.call-logs",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "call_center.read"
+   }
+  },
+  "tenant:nav.reports.overview:read": {
+   "user": "tenant",
+   "feature": "nav.reports.overview",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "analytics.reports.operations"
+   }
+  },
+  "tenant:nav.reports.appointments:read": {
+   "user": "tenant",
+   "feature": "nav.reports.appointments",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "analytics.reports.operations"
+   }
+  },
+  "tenant:nav.reports.lab:read": {
+   "user": "tenant",
+   "feature": "nav.reports.lab",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "analytics.reports.operations"
+   }
+  },
+  "tenant:nav.reports.ai:read": {
+   "user": "tenant",
+   "feature": "nav.reports.ai",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "analytics.reports.operations"
+   }
+  },
+  "tenant:nav.reports.activity:read": {
+   "user": "tenant",
+   "feature": "nav.reports.activity",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "analytics.reports.operations"
+   }
+  },
+  "tenant:nav.reports.login-history:read": {
+   "user": "tenant",
+   "feature": "nav.reports.login-history",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "analytics.reports.operations"
+   }
+  },
+  "tenant:nav.reports.data-changes:read": {
+   "user": "tenant",
+   "feature": "nav.reports.data-changes",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "analytics.reports.operations"
+   }
+  },
+  "tenant:nav.administration.notifications:read": {
+   "user": "tenant",
+   "feature": "nav.administration.notifications",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.notifications"
+   }
+  },
+  "tenant:nav.administration.ai-reporting:read": {
+   "user": "tenant",
+   "feature": "nav.administration.ai-reporting",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "analytics.reports.operations"
+   }
+  },
+  "tenant:nav.administration.security:read": {
+   "user": "tenant",
+   "feature": "nav.administration.security",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.settings"
+   }
+  },
+  "tenant:nav.messaging.templates:read": {
+   "user": "tenant",
+   "feature": "nav.messaging.templates",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.notifications"
+   }
+  },
+  "tenant:nav.messaging.message-log:read": {
+   "user": "tenant",
+   "feature": "nav.messaging.message-log",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.notifications"
+   }
+  },
+  "tenant:nav.messaging.notifications:read": {
+   "user": "tenant",
+   "feature": "nav.messaging.notifications",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.notifications"
+   }
+  },
+  "tenant:pharmacy.batches:update": {
+   "user": "tenant",
+   "feature": "pharmacy.batches",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.inventory.stock"
+   }
+  },
+  "tenant:pharmacy.admin:manage": {
+   "user": "tenant",
+   "feature": "pharmacy.admin",
+   "permission": "manage",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:pharmacy.staff:read": {
+   "user": "tenant",
+   "feature": "pharmacy.staff",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:pharmacy.staff:create": {
+   "user": "tenant",
+   "feature": "pharmacy.staff",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:pharmacy.staff:update": {
+   "user": "tenant",
+   "feature": "pharmacy.staff",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:pharmacy.staff:delete": {
+   "user": "tenant",
+   "feature": "pharmacy.staff",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:pharmacy.roles:read": {
+   "user": "tenant",
+   "feature": "pharmacy.roles",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:pharmacy.roles:create": {
+   "user": "tenant",
+   "feature": "pharmacy.roles",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:pharmacy.roles:update": {
+   "user": "tenant",
+   "feature": "pharmacy.roles",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:pharmacy.roles:delete": {
+   "user": "tenant",
+   "feature": "pharmacy.roles",
+   "permission": "delete",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:pharmacy.operators:manage": {
+   "user": "tenant",
+   "feature": "pharmacy.operators",
+   "permission": "manage",
+   "requirement": {
+    "type": "feature",
+    "slug": "pharmacy.dispensing.issue"
+   }
+  },
+  "tenant:insurance.claims:read": {
+   "user": "tenant",
+   "feature": "insurance.claims",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.claims:create": {
+   "user": "tenant",
+   "feature": "insurance.claims",
+   "permission": "create",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:insurance.claims:update": {
+   "user": "tenant",
+   "feature": "insurance.claims",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "finance.insurance.claims"
+   }
+  },
+  "tenant:communication.templates:read": {
+   "user": "tenant",
+   "feature": "communication.templates",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.notifications"
+   }
+  },
+  "tenant:communication.templates:update": {
+   "user": "tenant",
+   "feature": "communication.templates",
+   "permission": "update",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.notifications"
+   }
+  },
+  "tenant:communication.logs:read": {
+   "user": "tenant",
+   "feature": "communication.logs",
+   "permission": "read",
+   "requirement": {
+    "type": "feature",
+    "slug": "administration.notifications"
+   }
+  }
+ },
+ "featureTitles": {
+  "dashboard.access": "Clinic & Role Dashboards",
+  "patient.registration.create": "Create Patient Profile",
+  "patient.registration.search": "Patient Search",
+  "patient.registration.documents": "Patient Document Upload",
+  "opd.appointment.booking": "Appointment Booking",
+  "opd.consultation.emr": "EMR",
+  "opd.consultation.view": "View EMR",
+  "clinical.medical-masters.read": "View Clinical Masters",
+  "clinical.medical-masters.update": "Manage Clinical Masters",
+  "clinical.procedures.read": "View Procedure Catalogue & Schedule",
+  "clinical.procedures.update": "Manage Procedure Catalogue & Schedule",
+  "clinical.procedure-master.read": "View Procedure Masters",
+  "clinical.procedure-master.update": "Manage Procedure Masters",
+  "clinical.procedure-inventory.read": "View Procedure Equipment & Consumables",
+  "clinical.procedure-inventory.update": "Manage Procedure Equipment & Consumables",
+  "clinical.procedure-inventory.purchase": "Procedure Suppliers & Purchase Orders",
+  "clinical.emr.notes": "Clinical Notes",
+  "clinical.emr.treatment-plan": "Treatment Plans",
+  "clinical.emr.medical-images": "Medical Image Management",
+  "clinical.document-repository.read": "View Clinic Documents",
+  "clinical.document-repository.search": "Document AI Search",
+  "clinical.document-repository.create": "Create Document Templates",
+  "clinical.document-repository.update": "Edit Document Templates",
+  "clinical.document-repository.approve": "Approve Documents",
+  "clinical.document-repository.share": "Share Documents with Patients",
+  "clinical.document-repository.delete": "Archive & Delete Documents",
+  "clinical.document-repository.logs": "Document Access Audit Trail",
+  "ipd.admission.create": "Patient Admission",
+  "ipd.admission.update": "Edit Admission",
+  "ipd.admission.transfer": "Ward Transfer",
+  "ipd.admission.discharge": "Patient Discharge",
+  "ipd.admission.read": "View Admissions",
+  "ipd.nursing.vitals": "Record Inpatient Vitals",
+  "ipd.nursing.notes": "Nursing Notes",
+  "ipd.nursing.administer": "Medication Administration",
+  "ipd.rounds.visit": "Record Doctor Visits",
+  "ipd.rounds.notes": "Clinical Notes",
+  "ipd.rounds.sign": "Sign Clinical Notes",
+  "ipd.orders.place": "Place Inpatient Orders",
+  "ipd.nursing.care": "Nursing Care Records",
+  "ipd.consult.request": "Ask for a Cross Consultation",
+  "ipd.consult.respond": "Answer Cross Consultations",
+  "ipd.roster.manage": "Nurse Duty Roster",
+  "ipd.diet.order": "Order In-patient Diets",
+  "ipd.diet.serve": "Meal Chart",
+  "ipd.isolation.manage": "Isolation Precautions",
+  "ipd.infection.report": "Report Infections",
+  "ipd.infection.review": "Infection Control Surveillance",
+  "ipd.nursing.second-check": "Second Check of High-Alert Doses",
+  "ipd.billing.read": "View IPD Billing",
+  "ipd.billing.charge": "Post IPD Charges",
+  "ipd.billing.deposit": "IPD Deposits and Payments",
+  "ipd.billing.bill": "Issue IPD Bills",
+  "ipd.billing.discount": "Approve IPD Discounts",
+  "ipd.billing.tariff": "IPD Tariffs",
+  "ipd.reports.read": "IPD Reports",
+  "ipd.ot.schedule": "Schedule In-patient Surgery",
+  "ipd.ot.record": "Record In-patient Surgery",
+  "ipd.ai.use": "IPD AI Scribe",
+  "ipd.pharmacy.issue": "Issue Medicines to In-patients",
+  "ipd.bed.allocation": "Bed Allocation",
+  "ipd.bed.occupancy": "Bed Occupancy Tracking",
+  "biomedical.equipment.read": "View Biomedical Equipment",
+  "biomedical.equipment.manage": "Manage Equipment Register",
+  "biomedical.maintenance.manage": "Manage Equipment Maintenance",
+  "biomedical.ticket.create": "Report Equipment Breakdown",
+  "biomedical.ticket.manage": "Handle Equipment Complaints",
+  "biomedical.reports.read": "Biomedical Reports",
+  "emergency.access": "Emergency & Triage",
+  "diagnostics.laboratory.orders": "Lab Test Orders",
+  "diagnostics.laboratory.results": "Lab Results",
+  "diagnostics.radiology.orders": "Radiology Orders",
+  "diagnostics.radiology.reports": "Radiology Reports",
+  "pharmacy.inventory.stock": "Medicine Stock",
+  "pharmacy.inventory.expiry": "Expiry Tracking",
+  "pharmacy.dispensing.issue": "Prescription Dispensing",
+  "pharmacy.multi-location": "Multiple Pharmacies",
+  "pharmacy.accounting.read": "Pharmacy Accounting",
+  "pharmacy.costs.read": "Purchase Cost Visibility",
+  "pharmacy.billing.payment": "Pharmacy Payments",
+  "pharmacy.billing.refund": "Pharmacy Refunds",
+  "pharmacy.inventory.purchase": "Pharmacy Purchasing",
+  "pharmacy.substitutions.approve": "Substitute Approval",
+  "operations.inventory.stock": "General Stock Levels",
+  "operations.inventory.purchase": "Purchase Requests & Procurement",
+  "operations.inventory.transfers": "Inter-Department Stock Transfers",
+  "finance.billing.invoice": "Invoice Generation",
+  "finance.billing.payment": "Payment Collection",
+  "finance.billing.refund": "Refund Processing",
+  "finance.billing.discount": "Additional Discount",
+  "finance.insurance.claims": "Claims, Cashless & Settlements",
+  "support_ticket": "Support Tickets & Knowledge Base",
+  "call_center.read": "Call Center",
+  "analytics.reports.revenue": "Revenue Reports",
+  "analytics.reports.patients": "Patient Analytics",
+  "analytics.reports.operations": "Operational Analytics",
+  "analytics.reports.export": "Bulk Report Export",
+  "administration.staff.profile": "Staff Profiles",
+  "administration.staff.roster": "Shift Roster",
+  "administration.staff.attendance": "Staff Attendance",
+  "administration.roles": "Roles & Permissions",
+  "administration.settings": "Clinic Settings & Branches",
+  "administration.notifications": "Notifications",
+  "administration.cms": "Website CMS",
+  "administration.media": "Media Library",
+  "blood_bank.dashboard.read": "View Blood Bank Dashboard",
+  "blood_bank.facility.read": "View Blood Banks",
+  "blood_bank.facility.create": "Create Blood Banks",
+  "blood_bank.facility.update": "Update Blood Banks",
+  "blood_bank.facility.delete": "Delete Blood Banks",
+  "blood_bank.storage.read": "View Blood Storage Locations",
+  "blood_bank.storage.create": "Create Blood Storage Locations",
+  "blood_bank.storage.update": "Update Blood Storage Locations",
+  "blood_bank.donor.read": "View Blood Donors",
+  "blood_bank.donor.create": "Register Blood Donors",
+  "blood_bank.donor.update": "Update Blood Donors",
+  "blood_bank.donor.delete": "Delete Blood Donors",
+  "blood_bank.screening.read": "View Donor Screenings",
+  "blood_bank.screening.create": "Record Donor Screenings",
+  "blood_bank.screening.verify": "Verify Donor Screenings",
+  "blood_bank.eligibility.read": "View Donor Eligibility",
+  "blood_bank.eligibility.create": "Assess Donor Eligibility",
+  "blood_bank.collection.read": "View Blood Collections",
+  "blood_bank.collection.create": "Record Blood Collections",
+  "blood_bank.collection.update": "Update Blood Collections",
+  "blood_bank.testing.read": "View Blood Test Results",
+  "blood_bank.testing.results": "Enter Blood Test Results",
+  "blood_bank.testing.verify": "Verify Blood Test Results",
+  "blood_bank.component.read": "View Blood Components",
+  "blood_bank.component.create": "Create Blood Components",
+  "blood_bank.component.update": "Update Blood Components",
+  "blood_bank.inventory.read": "View Blood Inventory",
+  "blood_bank.inventory.status": "Manage Blood Inventory Status",
+  "blood_bank.request.read": "View Blood Requests",
+  "blood_bank.request.create": "Create Blood Requests",
+  "blood_bank.request.update": "Update Blood Requests",
+  "blood_bank.request.approve": "Approve Blood Requests",
+  "blood_bank.crossmatch.read": "View Cross-Match Results",
+  "blood_bank.crossmatch.create": "Request Cross-Matching",
+  "blood_bank.crossmatch.results": "Perform Cross-Matching",
+  "blood_bank.reservation.read": "View Blood Reservations",
+  "blood_bank.reservation.create": "Reserve Blood Units",
+  "blood_bank.reservation.update": "Release Blood Reservations",
+  "blood_bank.issue.read": "View Blood Issues",
+  "blood_bank.issue.create": "Issue Blood Units",
+  "blood_bank.issue.approve": "Authorize Blood Issues",
+  "blood_bank.return.read": "View Blood Returns",
+  "blood_bank.return.create": "Record Blood Returns",
+  "blood_bank.return.update": "Evaluate Blood Returns",
+  "blood_bank.transfusion.read": "View Transfusions",
+  "blood_bank.transfusion.create": "Start Transfusions",
+  "blood_bank.transfusion.update": "Update Transfusions",
+  "blood_bank.reaction.read": "View Transfusion Reactions",
+  "blood_bank.reaction.create": "Report Transfusion Reactions",
+  "blood_bank.reaction.update": "Investigate Transfusion Reactions",
+  "blood_bank.transfer.read": "View Blood Transfers",
+  "blood_bank.transfer.create": "Create Blood Transfers",
+  "blood_bank.transfer.update": "Update Blood Transfers",
+  "blood_bank.transfer.approve": "Approve Blood Transfers",
+  "blood_bank.transfer.dispatch": "Dispatch Blood Transfers",
+  "blood_bank.transfer.receive": "Receive Blood Transfers",
+  "blood_bank.expiry.read": "View Blood Expiry",
+  "blood_bank.expiry.update": "Process Blood Expiry",
+  "blood_bank.disposal.read": "View Blood Disposals",
+  "blood_bank.disposal.create": "Request Blood Disposal",
+  "blood_bank.disposal.review": "Review Blood Disposals",
+  "blood_bank.disposal.approve": "Approve Blood Disposal",
+  "blood_bank.disposal.execute": "Execute Blood Disposal",
+  "blood_bank.wastage.read": "View Blood Wastage",
+  "blood_bank.wastage.create": "Record Blood Wastage",
+  "blood_bank.wastage.approve": "Approve Blood Wastage",
+  "blood_bank.report.read": "View Blood Bank Reports",
+  "blood_bank.report.export": "Export Blood Bank Reports",
+  "blood_bank.qr.read": "Scan Blood Unit QR",
+  "blood_bank.qr.create": "Print Blood Unit Labels",
+  "blood_bank.audit.read": "View Blood Bank Audit",
+  "blood_bank.settings.read": "View Blood Bank Settings",
+  "blood_bank.settings.update": "Manage Blood Bank Settings"
+ }
+}

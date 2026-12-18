@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "title": "Terms & Conditions",
+    "slug": "terms-and-conditions",
+    "status": "published",
+    "lastUpdated": "2024-01-15",
+    "updatedBy": "Admin User",
+    "wordCount": 2500,
+    "views": 15234
+  },
+  {
+    "id": 2,
+    "title": "Privacy Policy",
+    "slug": "privacy-policy",
+    "status": "published",
+    "lastUpdated": "2024-01-10",
+    "updatedBy": "Admin User",
+    "wordCount": 3200,
+    "views": 18456
+  },
+  {
+    "id": 3,
+    "title": "Help Center",
+    "slug": "help-center",
+    "status": "published",
+    "lastUpdated": "2024-02-01",
+    "updatedBy": "Support Team",
+    "wordCount": 1800,
+    "views": 9876
+  },
+  {
+    "id": 4,
+    "title": "FAQ",
+    "slug": "faq",
+    "status": "published",
+    "lastUpdated": "2024-01-28",
+    "updatedBy": "Support Team",
+    "wordCount": 2100,
+    "views": 12345
+  },
+  {
+    "id": 5,
+    "title": "About Us",
+    "slug": "about-us",
+    "status": "draft",
+    "lastUpdated": "2024-02-05",
+    "updatedBy": "Marketing Team",
+    "wordCount": 850,
+    "views": 3421
+  }
+]

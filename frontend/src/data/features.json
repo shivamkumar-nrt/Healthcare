@@ -1,0 +1,542 @@
+[
+  {
+    "id": 1,
+    "name": "Patient Management",
+    "description": "Complete patient registration, records, and history management",
+    "category": "Core",
+    "status": "active",
+    "availableIn": ["Basic", "Professional", "Enterprise"],
+    "icon": "Users",
+    "createdDate": "2024-01-15",
+    "usageCount": 1845,
+    "subFeatures": [
+      {
+        "id": 101,
+        "name": "Patient Registration",
+        "description": "Register new patients with complete demographic information",
+        "status": "active"
+      },
+      {
+        "id": 102,
+        "name": "Patient Records",
+        "description": "Maintain comprehensive medical records and history",
+        "status": "active"
+      },
+      {
+        "id": 103,
+        "name": "Patient Search",
+        "description": "Quick search and filter patients by multiple criteria",
+        "status": "active"
+      },
+      {
+        "id": 104,
+        "name": "Patient Portal",
+        "description": "Self-service portal for patients to view records",
+        "status": "active"
+      },
+      {
+        "id": 105,
+        "name": "Family Member Linking",
+        "description": "Link and manage family member relationships",
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Appointment Scheduling",
+    "description": "Advanced appointment booking and calendar management system",
+    "category": "Core",
+    "status": "active",
+    "availableIn": ["Basic", "Professional", "Enterprise"],
+    "icon": "Calendar",
+    "createdDate": "2024-01-15",
+    "usageCount": 2156,
+    "subFeatures": [
+      {
+        "id": 201,
+        "name": "Book Appointments",
+        "description": "Schedule appointments with doctors and specialists",
+        "status": "active"
+      },
+      {
+        "id": 202,
+        "name": "Calendar View",
+        "description": "Visual calendar for managing schedules",
+        "status": "active"
+      },
+      {
+        "id": 203,
+        "name": "Appointment Reminders",
+        "description": "Automated SMS and email reminders",
+        "status": "active"
+      },
+      {
+        "id": 204,
+        "name": "Recurring Appointments",
+        "description": "Set up recurring appointment schedules",
+        "status": "active"
+      },
+      {
+        "id": 205,
+        "name": "Waitlist Management",
+        "description": "Manage waiting lists for busy slots",
+        "status": "active"
+      },
+      {
+        "id": 206,
+        "name": "Online Booking",
+        "description": "Patient self-booking through portal",
+        "status": "beta"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Billing & Invoicing",
+    "description": "Comprehensive billing, invoicing, and payment management",
+    "category": "Finance",
+    "status": "active",
+    "availableIn": ["Professional", "Enterprise"],
+    "icon": "DollarSign",
+    "createdDate": "2024-01-15",
+    "usageCount": 1567,
+    "subFeatures": [
+      {
+        "id": 301,
+        "name": "Generate Invoices",
+        "description": "Create detailed invoices for services",
+        "status": "active"
+      },
+      {
+        "id": 302,
+        "name": "Payment Processing",
+        "description": "Process payments via multiple methods",
+        "status": "active"
+      },
+      {
+        "id": 303,
+        "name": "Insurance Claims",
+        "description": "Manage and track insurance claims",
+        "status": "active"
+      },
+      {
+        "id": 304,
+        "name": "Payment Plans",
+        "description": "Set up installment payment plans",
+        "status": "active"
+      },
+      {
+        "id": 305,
+        "name": "Financial Reports",
+        "description": "Generate revenue and expense reports",
+        "status": "active"
+      },
+      {
+        "id": 306,
+        "name": "Tax Calculations",
+        "description": "Automated tax calculations on invoices",
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Electronic Medical Records (EMR)",
+    "description": "Digital medical records with treatment history and prescriptions",
+    "category": "Clinical",
+    "status": "active",
+    "availableIn": ["Professional", "Enterprise"],
+    "icon": "FileText",
+    "createdDate": "2024-02-10",
+    "usageCount": 1823,
+    "subFeatures": [
+      {
+        "id": 401,
+        "name": "Diagnosis Records",
+        "description": "Document patient diagnoses and conditions",
+        "status": "active"
+      },
+      {
+        "id": 402,
+        "name": "Prescription Management",
+        "description": "Create and manage digital prescriptions",
+        "status": "active"
+      },
+      {
+        "id": 403,
+        "name": "Treatment Plans",
+        "description": "Define and track treatment plans",
+        "status": "active"
+      },
+      {
+        "id": 404,
+        "name": "Lab Results",
+        "description": "Store and view laboratory test results",
+        "status": "active"
+      },
+      {
+        "id": 405,
+        "name": "Medical Imaging",
+        "description": "Attach and view medical images (X-rays, MRI)",
+        "status": "active"
+      },
+      {
+        "id": 406,
+        "name": "Clinical Notes",
+        "description": "Doctor's notes and observations",
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Pharmacy Management",
+    "description": "Medicine inventory, dispensing, and stock management",
+    "category": "Pharmacy",
+    "status": "active",
+    "availableIn": ["Professional", "Enterprise"],
+    "icon": "Pill",
+    "createdDate": "2024-03-05",
+    "usageCount": 945,
+    "subFeatures": [
+      {
+        "id": 501,
+        "name": "Medicine Inventory",
+        "description": "Track medicine stock and expiry dates",
+        "status": "active"
+      },
+      {
+        "id": 502,
+        "name": "Prescription Dispensing",
+        "description": "Dispense medicines based on prescriptions",
+        "status": "active"
+      },
+      {
+        "id": 503,
+        "name": "Stock Alerts",
+        "description": "Low stock and expiry alerts",
+        "status": "active"
+      },
+      {
+        "id": 504,
+        "name": "Purchase Orders",
+        "description": "Create and manage medicine purchase orders",
+        "status": "active"
+      },
+      {
+        "id": 505,
+        "name": "Vendor Management",
+        "description": "Manage medicine suppliers and vendors",
+        "status": "active"
+      },
+      {
+        "id": 506,
+        "name": "Multiple Pharmacies",
+        "description": "Manage multiple pharmacy locations with separate stock",
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Laboratory Management",
+    "description": "Lab test management, results, and reporting system",
+    "category": "Clinical",
+    "status": "active",
+    "availableIn": ["Professional", "Enterprise"],
+    "icon": "TestTube",
+    "createdDate": "2024-02-20",
+    "usageCount": 1234,
+    "subFeatures": [
+      {
+        "id": 601,
+        "name": "Test Orders",
+        "description": "Create and manage lab test orders",
+        "status": "active"
+      },
+      {
+        "id": 602,
+        "name": "Sample Tracking",
+        "description": "Track sample collection and processing",
+        "status": "active"
+      },
+      {
+        "id": 603,
+        "name": "Results Entry",
+        "description": "Enter and verify lab test results",
+        "status": "active"
+      },
+      {
+        "id": 604,
+        "name": "Report Generation",
+        "description": "Generate formatted lab reports",
+        "status": "active"
+      },
+      {
+        "id": 605,
+        "name": "External Lab Integration",
+        "description": "Integrate with external laboratory services",
+        "status": "beta"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Staff Management",
+    "description": "Doctor, nurse, and staff scheduling and management",
+    "category": "Administration",
+    "status": "active",
+    "availableIn": ["Basic", "Professional", "Enterprise"],
+    "icon": "UserCog",
+    "createdDate": "2024-01-20",
+    "usageCount": 876,
+    "subFeatures": [
+      {
+        "id": 701,
+        "name": "Staff Directory",
+        "description": "Maintain staff profiles and credentials",
+        "status": "active"
+      },
+      {
+        "id": 702,
+        "name": "Duty Roster",
+        "description": "Create and manage staff duty schedules",
+        "status": "active"
+      },
+      {
+        "id": 703,
+        "name": "Shift Management",
+        "description": "Manage shift timings and assignments",
+        "status": "active"
+      },
+      {
+        "id": 704,
+        "name": "Leave Management",
+        "description": "Track staff leave and absences",
+        "status": "active"
+      },
+      {
+        "id": 705,
+        "name": "Performance Tracking",
+        "description": "Monitor staff performance metrics",
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Inventory Management",
+    "description": "Medical supplies, equipment, and asset tracking",
+    "category": "Operations",
+    "status": "active",
+    "availableIn": ["Professional", "Enterprise"],
+    "icon": "Package",
+    "createdDate": "2024-04-10",
+    "usageCount": 723,
+    "subFeatures": [
+      {
+        "id": 801,
+        "name": "Medical Supplies",
+        "description": "Track medical supplies and consumables",
+        "status": "active"
+      },
+      {
+        "id": 802,
+        "name": "Equipment Management",
+        "description": "Manage medical equipment and devices",
+        "status": "active"
+      },
+      {
+        "id": 803,
+        "name": "Stock Transfers",
+        "description": "Transfer stock between departments",
+        "status": "active"
+      },
+      {
+        "id": 804,
+        "name": "Asset Tracking",
+        "description": "Track hospital assets and depreciation",
+        "status": "active"
+      },
+      {
+        "id": 805,
+        "name": "Maintenance Scheduling",
+        "description": "Schedule equipment maintenance",
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Bed Management",
+    "description": "Hospital bed allocation and occupancy tracking",
+    "category": "Operations",
+    "status": "active",
+    "availableIn": ["Professional", "Enterprise"],
+    "icon": "Bed",
+    "createdDate": "2024-05-15",
+    "usageCount": 1456,
+    "subFeatures": [
+      {
+        "id": 901,
+        "name": "Bed Allocation",
+        "description": "Assign beds to patients",
+        "status": "active"
+      },
+      {
+        "id": 902,
+        "name": "Occupancy Tracking",
+        "description": "Real-time bed occupancy status",
+        "status": "active"
+      },
+      {
+        "id": 903,
+        "name": "Ward Management",
+        "description": "Organize beds by wards and departments",
+        "status": "active"
+      },
+      {
+        "id": 904,
+        "name": "Transfer Requests",
+        "description": "Manage patient transfer requests",
+        "status": "active"
+      },
+      {
+        "id": 905,
+        "name": "Discharge Planning",
+        "description": "Plan and process patient discharges",
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Reports & Analytics",
+    "description": "Comprehensive reporting and data analytics dashboard",
+    "category": "Analytics",
+    "status": "active",
+    "availableIn": ["Professional", "Enterprise"],
+    "icon": "BarChart3",
+    "createdDate": "2024-03-25",
+    "usageCount": 1089,
+    "subFeatures": [
+      {
+        "id": 1001,
+        "name": "Patient Statistics",
+        "description": "Patient demographics and visit statistics",
+        "status": "active"
+      },
+      {
+        "id": 1002,
+        "name": "Revenue Reports",
+        "description": "Financial performance and revenue analysis",
+        "status": "active"
+      },
+      {
+        "id": 1003,
+        "name": "Occupancy Reports",
+        "description": "Bed and facility occupancy rates",
+        "status": "active"
+      },
+      {
+        "id": 1004,
+        "name": "Staff Performance",
+        "description": "Staff productivity and performance metrics",
+        "status": "active"
+      },
+      {
+        "id": 1005,
+        "name": "Custom Dashboards",
+        "description": "Create custom analytical dashboards",
+        "status": "active"
+      },
+      {
+        "id": 1006,
+        "name": "Data Export",
+        "description": "Export reports in multiple formats",
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Emergency Management",
+    "description": "Emergency department operations and triage system",
+    "category": "Clinical",
+    "status": "active",
+    "availableIn": ["Enterprise"],
+    "icon": "Siren",
+    "createdDate": "2024-06-12",
+    "usageCount": 534,
+    "subFeatures": [
+      {
+        "id": 1101,
+        "name": "Triage System",
+        "description": "Prioritize emergency cases by severity",
+        "status": "active"
+      },
+      {
+        "id": 1102,
+        "name": "Ambulance Tracking",
+        "description": "Track incoming ambulance arrivals",
+        "status": "active"
+      },
+      {
+        "id": 1103,
+        "name": "Emergency Alerts",
+        "description": "Send alerts to on-call staff",
+        "status": "active"
+      },
+      {
+        "id": 1104,
+        "name": "Trauma Registry",
+        "description": "Maintain trauma case records",
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "OT Management",
+    "description": "Operation theater scheduling and surgical management",
+    "category": "Clinical",
+    "status": "active",
+    "availableIn": ["Enterprise"],
+    "icon": "Activity",
+    "createdDate": "2024-07-18",
+    "usageCount": 412,
+    "subFeatures": [
+      {
+        "id": 1201,
+        "name": "Surgery Scheduling",
+        "description": "Schedule and manage surgeries",
+        "status": "active"
+      },
+      {
+        "id": 1202,
+        "name": "OT Allocation",
+        "description": "Allocate operation theaters",
+        "status": "active"
+      },
+      {
+        "id": 1203,
+        "name": "Surgical Team Assignment",
+        "description": "Assign surgical teams and roles",
+        "status": "active"
+      },
+      {
+        "id": 1204,
+        "name": "Pre-op Checklist",
+        "description": "Manage pre-operative checklists",
+        "status": "active"
+      },
+      {
+        "id": 1205,
+        "name": "Post-op Notes",
+        "description": "Document post-operative observations",
+        "status": "active"
+      }
+    ]
+  }
+]

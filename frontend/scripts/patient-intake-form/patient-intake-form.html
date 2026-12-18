@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patient Intake Form</title>
+<!--
+  Source of frontend/public/forms/patient-intake-form.pdf (the blank form
+  "Export Intake Form" downloads, and the AI reads back in "Via Intake Form").
+  See README.md in this folder before changing it: the AI's reading
+  instructions (backend .../intake/patient-intake-extraction.normalize.ts)
+  quote these labels and section numbers.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  :root {
+    --brand: #8b4b8b;
+    --slate: #56628a;
+    --label: #8b8f99;
+    --ink: #2b2f38;
+    --rule: #d9dbe0;
+    --dots: #9aa0aa;
+    --shade: #f1ecf1;
+    --shade-border: #cfc3d0;
+    --callout: #faf6f1;
+    --callout-border: #c8a27a;
+  }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    font-size: 9.6pt;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 12mm 15mm 0;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  /* Header */
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 6px;
+    background: var(--brand); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 17pt; line-height: 1;
+  }
+  .clinic { color: var(--brand); font-size: 16pt; letter-spacing: 0.16em; font-weight: 400; line-height: 1.1; }
+  .clinic-sub { color: var(--label); font-size: 7.4pt; line-height: 1.45; }
+  .brand-rule { border: 0; border-top: 2px solid var(--brand); margin: 8px 0 0; }
+
+  .title-row { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 10px; }
+  .title { color: var(--slate); font-size: 12.5pt; letter-spacing: 0.04em; font-weight: 500; margin: 20px 0 1px; }
+  .title-sub { color: var(--label); font-size: 8pt; }
+  .clinic-boxes { display: flex; flex-direction: column; align-items: flex-end; }
+  .shaded-row { display: flex; gap: 6px; }
+  .shaded {
+    background: var(--shade); border: 1px solid var(--shade-border); border-radius: 3px;
+    height: 46px; padding: 5px 8px;
+    color: var(--label); font-size: 6.8pt; letter-spacing: 0.08em;
+  }
+  .shaded.reg { width: 175px; }
+  .shaded.date { width: 125px; }
+  .shaded-note { color: var(--label); font-size: 7pt; margin-top: 4px; }
+
+  /* Sections */
+  .sec { display: flex; align-items: center; gap: 9px; border-bottom: 1px solid var(--rule); padding-bottom: 5px; margin: 14px 0 8px; }
+  .num {
+    width: 15px; height: 15px; border-radius: 50%;
+    background: var(--slate); color: #fff;
+    font-size: 7pt; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sec h2 { margin: 0; color: var(--slate); font-size: 9.6pt; letter-spacing: 0.12em; font-weight: 500; }
+  .sub-head { color: var(--brand); font-size: 7.6pt; letter-spacing: 0.1em; font-weight: 600; margin: 10px 0 2px; }
+
+  /* Fields */
+  .row { display: grid; gap: 0 26px; margin-bottom: 6px; }
+  .c1 { grid-template-columns: 1fr; }
+  .c2 { grid-template-columns: 1fr 1fr; }
+  .c3 { grid-template-columns: 1fr 1fr 1fr; }
+  .c4 { grid-template-columns: 1.25fr 1.1fr 0.8fr 1.1fr; }
+  .dob { grid-template-columns: 1.1fr 0.6fr 1.3fr; }
+  .guardian { grid-template-columns: 1fr 1.25fr; }
+  .label { color: var(--label); font-size: 7.9pt; line-height: 1.3; }
+  /* Drawn dots: Chromium prints a 1px `dotted` border as dashes. */
+  .line {
+    height: 24px;
+    background-image: linear-gradient(to right, var(--dots) 1px, transparent 1px);
+    background-size: 3px 1px;
+    background-repeat: repeat-x;
+    background-position: left bottom;
+  }
+  .line.tall { height: 27px; }
+  .row.ticks { margin-bottom: 11px; }
+  .q { font-size: 8.6pt; font-weight: 500; margin: 6px 0 3px; }
+  .boxes { display: flex; flex-wrap: wrap; gap: 4px 15px; margin-top: 3px; font-size: 8.8pt; }
+  .boxes.inline { margin-top: 5px; }
+  .box { display: inline-flex; align-items: center; white-space: nowrap; }
+  .box::before {
+    content: ""; display: inline-block; flex: none;
+    width: 9px; height: 9px; margin-right: 5px;
+    border: 1px solid var(--slate); border-radius: 2px;
+  }
+  /* A consent sentence wraps beside its box, box on the first line. */
+  .consent .box { white-space: normal; align-items: flex-start; }
+  .consent .box::before { margin-top: 4px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px 26px; font-size: 8.8pt; margin-top: 4px; }
+  .with-line { display: flex; align-items: flex-end; gap: 10px; }
+  .with-line .line { flex: 0 0 300px; height: 14px; }
+
+  /* Consent pages */
+  .callout {
+    background: var(--callout); border-left: 3px solid var(--callout-border);
+    padding: 10px 14px; font-size: 8.6pt; line-height: 1.55; margin: 6px 0 12px;
+  }
+  .callout em { color: var(--brand); font-style: normal; }
+  .consent { padding: 10px 0; border-bottom: 1px solid #eceef1; font-size: 8.8pt; line-height: 1.45; }
+  .consent:last-of-type { border-bottom: 0; }
+  .optional { color: var(--label); }
+  .declaration { font-size: 8.6pt; line-height: 1.6; text-align: justify; margin: 4px 0 10px; }
+  .sign-row { display: grid; grid-template-columns: 1.3fr 1fr 0.8fr; gap: 0 26px; margin-top: 8px; }
+  .sign-row .line { height: 34px; }
+  .staff { border-top: 2px solid var(--brand); margin-top: 26px; padding-top: 8px; }
+  .staff .caption { color: var(--label); font-size: 7.4pt; letter-spacing: 0.1em; }
+  .staff-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; margin-top: 4px; }
+  .staff-row .line { height: 34px; }
+
+  /* Small header on later pages */
+  .mini .logo { width: 28px; height: 28px; font-size: 14pt; }
+  .mini .clinic { font-size: 14pt; }
+
+  .footer {
+    position: absolute; left: 15mm; right: 15mm; bottom: 9mm;
+    display: flex; justify-content: space-between;
+    color: var(--label); font-size: 7.4pt;
+  }
+</style>
+</head>
+<body>
+
+<!-- ───────────── Page 1 ───────────── -->
+<section class="page">
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <div class="clinic">TWACHA SKIN CLINIC</div>
+      <div class="clinic-sub">MaxDermCare Skin &amp; Lasers Pvt. Ltd. &nbsp;•&nbsp; Dermatology · Hair · Lasers · Aesthetics</div>
+      <div class="clinic-sub">Sector 12A, Dwarka, New Delhi &nbsp;•&nbsp; +91-93503-03663 &nbsp;•&nbsp; contact@twacha.in &nbsp;•&nbsp; twachaclinic.com</div>
+    </div>
+  </div>
+  <hr class="brand-rule">
+
+  <div class="title-row">
+    <div>
+      <div class="title">PATIENT INTAKE FORM</div>
+      <div class="title-sub">Please fill in capital letters. All information is kept strictly confidential.</div>
+    </div>
+    <div class="clinic-boxes">
+      <div class="shaded-row">
+        <div class="shaded reg">REGISTRATION NO.</div>
+        <div class="shaded date">DATE</div>
+      </div>
+      <div class="shaded-note">Shaded boxes to be filled by the clinic</div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="num">1</div><h2>PATIENT DETAILS</h2></div>
+
+  <div class="row c1">
+    <div><div class="label">Full name</div><div class="line"></div></div>
+  </div>
+
+  <div class="row dob">
+    <div><div class="label">Date of birth (DD/MM/YYYY)</div><div class="line"></div></div>
+    <div><div class="label">Age</div><div class="line"></div></div>
+    <div>
+      <div class="label">Gender</div>
+      <div class="boxes inline"><span class="box">Male</span><span class="box">Female</span><span class="box">Other</span></div>
+    </div>
+  </div>
+
+  <div class="row c1 ticks">
+    <div>
+      <div class="label">Blood group</div>
+      <div class="boxes">
+        <span class="box">A+</span><span class="box">A−</span>
+        <span class="box">B+</span><span class="box">B−</span>
+        <span class="box">AB+</span><span class="box">AB−</span>
+        <span class="box">O+</span><span class="box">O−</span>
+        <span class="box">Don't know</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="row c3">
+    <div><div class="label">Mobile no.</div><div class="line"></div></div>
+    <div><div class="label">Alternate no.</div><div class="line"></div></div>
+    <div><div class="label">Email</div><div class="line"></div></div>
+  </div>
+
+  <div class="row c1">
+    <div><div class="label">Residential address</div><div class="line"></div><div class="line tall"></div></div>
+  </div>
+
+  <div class="row c4">
+    <div><div class="label">City</div><div class="line"></div></div>
+    <div><div class="label">State</div><div class="line"></div></div>
+    <div><div class="label">Pin code</div><div class="line"></div></div>
+    <div><div class="label">Occupation</div><div class="line"></div></div>
+  </div>
+
+  <div class="row c1 ticks">
+    <div>
+      <div class="label">How did you hear about us?</div>
+      <div class="boxes"><span class="box">Google</span><span class="box">Instagram</span><span class="box">Friend / family</span><span class="box">Existing patient</span><span class="box">Walk-in</span></div>
+    </div>
+  </div>
+
+  <div class="sub-head">EMERGENCY CONTACT</div>
+  <div class="row c3">
+    <div><div class="label">Name</div><div class="line"></div></div>
+    <div><div class="label">Mobile no.</div><div class="line"></div></div>
+    <div><div class="label">Relationship</div><div class="line"></div></div>
+  </div>
+
+  <div class="sub-head">IF THE PATIENT IS A MINOR</div>
+  <div class="row guardian">
+    <div><div class="label">Guardian name</div><div class="line"></div></div>
+    <div>
+      <div class="label">Relationship of guardian</div>
+      <div class="boxes inline"><span class="box">Mother</span><span class="box">Father</span><span class="box">Sibling</span><span class="box">Guardian</span><span class="box">Other</span></div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="num">2</div><h2>REASON FOR VISIT</h2></div>
+  <div class="q">Main area of concern</div>
+  <div class="boxes">
+    <span class="box">Skin</span><span class="box">Hair</span><span class="box">Nails</span><span class="box">Acne</span>
+    <span class="box">Pigmentation / melasma</span><span class="box">Anti-ageing / aesthetic</span><span class="box">Laser / hair removal</span>
+    <span class="box">Allergy / rash</span><span class="box">Other</span>
+  </div>
+  <div class="row c1" style="margin-top:6px">
+    <div><div class="label">Please describe your concern</div><div class="line"></div><div class="line tall"></div></div>
+  </div>
+  <div class="row c2">
+    <div><div class="label">Since when? (duration)</div><div class="line"></div></div>
+    <div><div class="label">Area(s) affected</div><div class="line"></div></div>
+  </div>
+
+  <div class="footer">
+    <span>Twacha Skin Clinic — Patient Intake Form</span>
+    <span>Page 1 of 3 → please continue overleaf</span>
+  </div>
+</section>
+
+<!-- ───────────── Page 2 ───────────── -->
+<section class="page">
+  <div class="brand mini">
+    <div class="logo">T</div>
+    <div>
+      <div class="clinic">TWACHA SKIN CLINIC</div>
+      <div class="clinic-sub">Patient Intake Form — medical history &amp; photography consent</div>
+    </div>
+  </div>
+  <hr class="brand-rule">
+
+  <div class="sec"><div class="num">3</div><h2>MEDICAL &amp; SKIN / HAIR HISTORY</h2></div>
+  <div class="q">Do you have, or have you had, any of the following?</div>
+  <div class="grid3">
+    <span class="box">Diabetes</span><span class="box">Thyroid disorder</span><span class="box">Hypertension</span>
+    <span class="box">PCOS / PCOD</span><span class="box">Asthma / allergy</span><span class="box">Heart condition</span>
+    <span class="box">Kidney / liver disease</span><span class="box">Autoimmune disorder</span><span class="box">None of these</span>
+  </div>
+  <div class="row c1" style="margin-top:8px">
+    <div>
+      <div class="label">Known allergies (medicine / cosmetic / food)</div>
+      <div class="with-line"><div class="boxes inline"><span class="box">No</span><span class="box">Yes →</span></div><div class="line"></div></div>
+    </div>
+  </div>
+  <div class="row c1">
+    <div><div class="label">Current medicines / supplements</div><div class="line"></div></div>
+  </div>
+  <div class="row c1">
+    <div><div class="label">Past skin / hair treatments or procedures</div><div class="line"></div></div>
+  </div>
+  <div class="row c1">
+    <div>
+      <div class="label">For women</div>
+      <div class="boxes"><span class="box">Pregnant</span><span class="box">Breastfeeding</span><span class="box">Planning pregnancy</span><span class="box">Not applicable</span></div>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top:22px"><div class="num">4</div><h2>CLINICAL PHOTOGRAPHY CONSENT</h2></div>
+  <div class="callout">
+    Clinical photographs help us record your condition, plan treatment and compare results over time. Your images are stored
+    securely as part of your confidential medical record. <em>Your treatment is not affected by these choices.</em>
+  </div>
+  <div class="consent"><span class="box"><span>I consent to clinical photographs being taken and stored in my medical record.</span></span></div>
+  <div class="consent"><span class="box"><span>I consent to my anonymised images being used for medical education / training.</span></span></div>
+  <div class="consent"><span class="box"><span>I consent to my images (face may be visible) being used on the clinic's website / social media.</span></span></div>
+
+  <div class="footer">
+    <span>Twacha Skin Clinic — Patient Intake Form</span>
+    <span>Page 2 of 3 → please continue overleaf</span>
+  </div>
+</section>
+
+<!-- ───────────── Page 3 ───────────── -->
+<section class="page">
+  <div class="brand mini">
+    <div class="logo">T</div>
+    <div>
+      <div class="clinic">TWACHA SKIN CLINIC</div>
+      <div class="clinic-sub">Patient Intake Form — consent &amp; declaration</div>
+    </div>
+  </div>
+  <hr class="brand-rule">
+
+  <div class="sec"><div class="num">5</div><h2>AI ASSISTANCE, DECLARATION &amp; DATA PRIVACY CONSENT</h2></div>
+  <div class="sub-head" style="margin-top:4px">USE OF AN AI ASSISTANT DURING YOUR CONSULTATION</div>
+  <div class="callout">
+    To keep records accurate and save your time, your dermatologist may use an AI-based assistant during your visit. It helps
+    record the concerns you describe and helps your doctor prepare your clinical notes and a draft prescription.
+    <em>Your dermatologist reviews everything and makes all final decisions on your diagnosis and treatment</em> — the AI does not
+    diagnose or prescribe on its own. Your consultation information and any recording stay part of your confidential medical
+    record: never made public, posted online, shared for marketing, or sold. Using the AI assistant is voluntary — you may
+    decline and still receive a full consultation and the same quality of care, at no extra cost.
+  </div>
+  <div class="consent"><span class="box"><span>I <b>consent</b> to an AI-based assistant being used during my consultation to record my concerns and help prepare my clinical notes and prescription.</span></span></div>
+  <div class="consent"><span class="box"><span>I also consent to my consultation being audio-recorded / transcribed for this purpose. <span class="optional">(optional)</span></span></span></div>
+  <div class="consent"><span class="box"><span>I <b>do not</b> wish AI to be used — please use standard documentation only.</span></span></div>
+
+  <div class="sub-head" style="margin-top:18px">DECLARATION &amp; DATA PRIVACY</div>
+  <div class="declaration">
+    I confirm that the information provided in this form is true and complete to the best of my knowledge. I consent to Twacha Skin
+    Clinic (MaxDermCare Skin &amp; Lasers Pvt. Ltd.) collecting and processing my personal and health information for the purpose of my
+    diagnosis, treatment and clinic records, in accordance with the Digital Personal Data Protection Act, 2023. I understand that I may
+    request access to, correction of, or withdrawal of consent for my data at any time by contacting the clinic. I confirm that the
+    sections above have been explained to me, my questions have been answered, and I give these consents freely and voluntarily.
+  </div>
+  <div class="sign-row">
+    <div><div class="label">Patient / guardian name</div><div class="line"></div></div>
+    <div><div class="label">Signature</div><div class="line"></div></div>
+    <div><div class="label">Date</div><div class="line"></div></div>
+  </div>
+
+  <div class="staff">
+    <div class="caption">COMPLETED WITH THE PATIENT BY</div>
+    <div class="staff-row">
+      <div><div class="label">Staff name</div><div class="line"></div></div>
+      <div><div class="label">Signature</div><div class="line"></div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Sector 12A, Dwarka, New Delhi • +91-93503-03663 • contact@twacha.in • twachaclinic.com</span>
+    <span>Page 3 of 3 · v3.0</span>
+  </div>
+</section>
+
+</body>
+</html>

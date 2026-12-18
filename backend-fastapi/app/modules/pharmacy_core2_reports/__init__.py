@@ -1,0 +1,1 @@
+"""TenantPharmacyController: reports routes."""

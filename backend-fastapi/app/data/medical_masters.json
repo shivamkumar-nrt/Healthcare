@@ -1,0 +1,1306 @@
+{
+ "diagnoses": [
+  [
+   "I10",
+   "Essential (primary) hypertension"
+  ],
+  [
+   "E11.9",
+   "Type 2 diabetes mellitus without complications"
+  ],
+  [
+   "J06.9",
+   "Acute upper respiratory infection, unspecified"
+  ],
+  [
+   "J20.9",
+   "Acute bronchitis, unspecified"
+  ],
+  [
+   "J45.909",
+   "Unspecified asthma, uncomplicated"
+  ],
+  [
+   "K21.9",
+   "Gastro-esophageal reflux disease without esophagitis"
+  ],
+  [
+   "K29.70",
+   "Gastritis, unspecified, without bleeding"
+  ],
+  [
+   "K52.9",
+   "Noninfective gastroenteritis and colitis, unspecified"
+  ],
+  [
+   "M54.5",
+   "Low back pain"
+  ],
+  [
+   "M79.1",
+   "Myalgia"
+  ],
+  [
+   "R05.9",
+   "Cough, unspecified"
+  ],
+  [
+   "R07.9",
+   "Chest pain, unspecified"
+  ],
+  [
+   "R10.9",
+   "Unspecified abdominal pain"
+  ],
+  [
+   "R11.2",
+   "Nausea with vomiting, unspecified"
+  ],
+  [
+   "R42",
+   "Dizziness and giddiness"
+  ],
+  [
+   "R50.9",
+   "Fever, unspecified"
+  ],
+  [
+   "R51.9",
+   "Headache, unspecified"
+  ],
+  [
+   "R53.1",
+   "Weakness"
+  ],
+  [
+   "R53.83",
+   "Other fatigue"
+  ],
+  [
+   "R73.03",
+   "Prediabetes"
+  ],
+  [
+   "N39.0",
+   "Urinary tract infection, site not specified"
+  ],
+  [
+   "A09",
+   "Infectious gastroenteritis and colitis, unspecified"
+  ],
+  [
+   "B34.9",
+   "Viral infection, unspecified"
+  ],
+  [
+   "J02.9",
+   "Acute pharyngitis, unspecified"
+  ],
+  [
+   "J18.9",
+   "Pneumonia, unspecified organism"
+  ],
+  [
+   "L70.0",
+   "Acne vulgaris"
+  ],
+  [
+   "L70.1",
+   "Acne conglobata"
+  ],
+  [
+   "L70.2",
+   "Acne varioliformis (acne necrotica miliaris)"
+  ],
+  [
+   "L70.4",
+   "Infantile acne"
+  ],
+  [
+   "L70.5",
+   "Acne excoriee des jeunes filles"
+  ],
+  [
+   "L70.8",
+   "Other acne"
+  ],
+  [
+   "L70.9",
+   "Acne, unspecified"
+  ],
+  [
+   "L72.0",
+   "Epidermal cyst (infundibular cyst)"
+  ],
+  [
+   "L72.1",
+   "Trichilemmal cyst (pilar cyst)"
+  ],
+  [
+   "L72.2",
+   "Steatocystoma multiplex"
+  ],
+  [
+   "L73.0",
+   "Acne keloid (folliculitis keloidalis nuchae)"
+  ],
+  [
+   "L73.1",
+   "Pseudofolliculitis barbae (razor bumps)"
+  ],
+  [
+   "L73.2",
+   "Hidradenitis suppurativa"
+  ],
+  [
+   "L71.0",
+   "Perioral dermatitis"
+  ],
+  [
+   "L71.1",
+   "Rhinophyma"
+  ],
+  [
+   "L71.8",
+   "Other rosacea (phymatous rosacea)"
+  ],
+  [
+   "L71.9",
+   "Rosacea, unspecified"
+  ],
+  [
+   "R23.2",
+   "Flushing"
+  ],
+  [
+   "I78.1",
+   "Naevus, non-neoplastic (spider telangiectasis)"
+  ],
+  [
+   "Q82.5",
+   "Port wine stain (nevus flammeus)"
+  ],
+  [
+   "L53.0",
+   "Toxic erythema"
+  ],
+  [
+   "L80",
+   "Vitiligo"
+  ],
+  [
+   "L81.0",
+   "Postinflammatory hyperpigmentation"
+  ],
+  [
+   "L81.1",
+   "Chloasma (melasma)"
+  ],
+  [
+   "L81.2",
+   "Freckles (ephelides)"
+  ],
+  [
+   "L81.3",
+   "Cafe-au-lait spots"
+  ],
+  [
+   "L81.4",
+   "Other melanin hyperpigmentation"
+  ],
+  [
+   "L81.5",
+   "Leukoderma (acquired hypopigmentation)"
+  ],
+  [
+   "L81.6",
+   "Other disorders of diminished melanin formation"
+  ],
+  [
+   "L81.7",
+   "Pigmented purpuric dermatosis (Schamberg disease)"
+  ],
+  [
+   "L81.8",
+   "Other specified disorders of pigmentation"
+  ],
+  [
+   "L81.9",
+   "Disorder of pigmentation, unspecified"
+  ],
+  [
+   "E70.30",
+   "Albinism, unspecified"
+  ],
+  [
+   "L20.0",
+   "Besnier prurigo (flexural atopic eczema)"
+  ],
+  [
+   "L20.81",
+   "Atopic neurodermatitis"
+  ],
+  [
+   "L20.83",
+   "Infantile (acute wetted) eczema"
+  ],
+  [
+   "L20.89",
+   "Other atopic dermatitis"
+  ],
+  [
+   "L20.9",
+   "Atopic dermatitis, unspecified"
+  ],
+  [
+   "L21.0",
+   "Seborrhoeic capitis (cradle cap)"
+  ],
+  [
+   "L21.9",
+   "Seborrhoeic dermatitis, unspecified"
+  ],
+  [
+   "L23.9",
+   "Allergic contact dermatitis, unspecified"
+  ],
+  [
+   "L24.9",
+   "Irritant contact dermatitis, unspecified"
+  ],
+  [
+   "L25.9",
+   "Unspecified contact dermatitis"
+  ],
+  [
+   "L26",
+   "Exfoliative dermatitis (erythroderma)"
+  ],
+  [
+   "L27.0",
+   "Generalised skin eruption due to drugs"
+  ],
+  [
+   "L27.1",
+   "Localised skin eruption due to drugs"
+  ],
+  [
+   "L28.0",
+   "Lichen simplex chronicus (neurodermatitis)"
+  ],
+  [
+   "L30.1",
+   "Dyshidrosis (pompholyx, vesicular hand eczema)"
+  ],
+  [
+   "L30.9",
+   "Dermatitis, unspecified"
+  ],
+  [
+   "L40.0",
+   "Psoriasis vulgaris (plaque psoriasis)"
+  ],
+  [
+   "L40.1",
+   "Generalised pustular psoriasis (von Zumbusch)"
+  ],
+  [
+   "L40.2",
+   "Acrodermatitis continua (Hallopeau)"
+  ],
+  [
+   "L40.3",
+   "Palmoplantar pustulosis"
+  ],
+  [
+   "L40.4",
+   "Guttate psoriasis"
+  ],
+  [
+   "L40.8",
+   "Other psoriasis (erythrodermic psoriasis)"
+  ],
+  [
+   "L40.9",
+   "Psoriasis, unspecified"
+  ],
+  [
+   "L41.0",
+   "Pityriasis lichenoides et varioliformis acuta (PLEVA)"
+  ],
+  [
+   "L42",
+   "Pityriasis rosea (Gibert disease)"
+  ],
+  [
+   "L43.9",
+   "Lichen planus, unspecified"
+  ],
+  [
+   "L44.0",
+   "Pityriasis rubra pilaris"
+  ],
+  [
+   "L44.3",
+   "Lichen striatus"
+  ],
+  [
+   "A46",
+   "Erysipelas"
+  ],
+  [
+   "L01.00",
+   "Impetigo, unspecified"
+  ],
+  [
+   "L01.09",
+   "Other impetigo (bullous impetigo)"
+  ],
+  [
+   "L02.91",
+   "Cutaneous abscess, unspecified (furuncle/carbuncle)"
+  ],
+  [
+   "L03.90",
+   "Cellulitis, unspecified"
+  ],
+  [
+   "L08.0",
+   "Pyoderma (superficial pyoderma)"
+  ],
+  [
+   "L08.9",
+   "Local infection of skin and subcutaneous tissue"
+  ],
+  [
+   "A28.0",
+   "Pasteurellosis (erysipeloid)"
+  ],
+  [
+   "A22.0",
+   "Cutaneous anthrax (malignant pustule)"
+  ],
+  [
+   "L04.9",
+   "Acute lymphadenitis, unspecified"
+  ],
+  [
+   "B00.1",
+   "Herpesviral vesicular dermatitis (herpes simplex)"
+  ],
+  [
+   "B00.9",
+   "Herpesviral infection, unspecified"
+  ],
+  [
+   "B01.9",
+   "Varicella (chickenpox) without complication"
+  ],
+  [
+   "B02.9",
+   "Zoster without complication (shingles)"
+  ],
+  [
+   "B07.0",
+   "Plantar wart (verruca plantaris)"
+  ],
+  [
+   "B07.8",
+   "Other viral warts (verruca plana, flat warts)"
+  ],
+  [
+   "B07.9",
+   "Viral wart, unspecified"
+  ],
+  [
+   "B08.1",
+   "Molluscum contagiosum"
+  ],
+  [
+   "B09",
+   "Unspecified viral infection with skin lesions"
+  ],
+  [
+   "B04",
+   "Monkeypox (cutaneous manifestation)"
+  ],
+  [
+   "B35.0",
+   "Tinea barbae and tinea capitis (scalp ringworm)"
+  ],
+  [
+   "B35.1",
+   "Tinea unguium (onychomycosis)"
+  ],
+  [
+   "B35.2",
+   "Tinea manuum (ringworm of hand)"
+  ],
+  [
+   "B35.3",
+   "Tinea pedis (athlete foot)"
+  ],
+  [
+   "B35.4",
+   "Tinea corporis (ringworm of body)"
+  ],
+  [
+   "B35.5",
+   "Tinea imbricata (tokelau)"
+  ],
+  [
+   "B35.6",
+   "Tinea cruris (jock itch)"
+  ],
+  [
+   "B35.8",
+   "Other dermatophytoses"
+  ],
+  [
+   "B36.0",
+   "Pityriasis versicolor (tinea versicolor)"
+  ],
+  [
+   "B36.1",
+   "Tinea nigra"
+  ],
+  [
+   "B37.2",
+   "Candidiasis of skin and nail"
+  ],
+  [
+   "B37.9",
+   "Candidiasis, unspecified"
+  ],
+  [
+   "B85.0",
+   "Pediculosis capitis (head lice)"
+  ],
+  [
+   "B85.1",
+   "Pediculosis corporis (body lice)"
+  ],
+  [
+   "B85.3",
+   "Phthiriasis (pubic lice)"
+  ],
+  [
+   "B86",
+   "Scabies (sarcoptic mange)"
+  ],
+  [
+   "B87.0",
+   "Cutaneous myiasis"
+  ],
+  [
+   "B88.0",
+   "Other acariasis (cheyletiellosis)"
+  ],
+  [
+   "B76.0",
+   "Ancylostomiasis (cutaneous larva migrans)"
+  ],
+  [
+   "B73.00",
+   "Onchocerciasis (river blindness, skin manifestation)"
+  ],
+  [
+   "L50.0",
+   "Allergic urticaria"
+  ],
+  [
+   "L50.1",
+   "Idiopathic urticaria"
+  ],
+  [
+   "L50.2",
+   "Urticaria due to cold and heat"
+  ],
+  [
+   "L50.3",
+   "Dermatographic urticaria (dermographism)"
+  ],
+  [
+   "L50.5",
+   "Cholinergic urticaria (heat urticaria)"
+  ],
+  [
+   "L50.6",
+   "Contact urticaria"
+  ],
+  [
+   "L50.9",
+   "Urticaria, unspecified"
+  ],
+  [
+   "L51.0",
+   "Nonbullous erythema multiforme"
+  ],
+  [
+   "L51.1",
+   "Stevens-Johnson syndrome"
+  ],
+  [
+   "L51.3",
+   "Stevens-Johnson syndrome - TEN overlap (Lyell syndrome)"
+  ],
+  [
+   "L10.0",
+   "Pemphigus vulgaris"
+  ],
+  [
+   "L10.1",
+   "Pemphigus vegetans"
+  ],
+  [
+   "L10.2",
+   "Pemphigus foliaceus"
+  ],
+  [
+   "L10.3",
+   "Brazilian pemphigus (fogo selvagem)"
+  ],
+  [
+   "L10.4",
+   "Pemphigus erythematosus (Senear-Usher syndrome)"
+  ],
+  [
+   "L12.0",
+   "Bullous pemphigoid"
+  ],
+  [
+   "L12.1",
+   "Cicatricial pemphigoid (mucous membrane pemphigoid)"
+  ],
+  [
+   "L12.2",
+   "Chronic bullous disease of childhood (linear IgA)"
+  ],
+  [
+   "L12.3",
+   "Acquired epidermolysis bullosa"
+  ],
+  [
+   "L13.0",
+   "Dermatitis herpetiformis (Duhring disease)"
+  ],
+  [
+   "L13.1",
+   "Subcorneal pustular dermatitis (Sneddon-Wilkinson)"
+  ],
+  [
+   "L93.0",
+   "Discoid lupus erythematosus"
+  ],
+  [
+   "L93.1",
+   "Subacute cutaneous lupus erythematosus"
+  ],
+  [
+   "L93.2",
+   "Other local lupus erythematosus (lupus tumidus)"
+  ],
+  [
+   "M32.9",
+   "Systemic lupus erythematosus, unspecified"
+  ],
+  [
+   "L94.0",
+   "Localised scleroderma (morphea)"
+  ],
+  [
+   "M34.0",
+   "Progressive systemic sclerosis (scleroderma)"
+  ],
+  [
+   "M34.9",
+   "Systemic sclerosis, unspecified (CREST syndrome)"
+  ],
+  [
+   "M33.90",
+   "Dermatomyositis, unspecified"
+  ],
+  [
+   "M35.0",
+   "Sicca syndrome (Sjogren syndrome)"
+  ],
+  [
+   "M35.1",
+   "Other overlap syndromes (mixed connective tissue disease)"
+  ],
+  [
+   "L63.0",
+   "Alopecia totalis"
+  ],
+  [
+   "L63.1",
+   "Alopecia universalis"
+  ],
+  [
+   "L63.2",
+   "Ophiasis (band-like alopecia areata)"
+  ],
+  [
+   "L63.9",
+   "Alopecia areata, unspecified"
+  ],
+  [
+   "L64.0",
+   "Drug-induced androgenic alopecia"
+  ],
+  [
+   "L64.9",
+   "Androgenic alopecia, unspecified (pattern baldness)"
+  ],
+  [
+   "L65.0",
+   "Telogen effluvium"
+  ],
+  [
+   "L65.1",
+   "Anagen effluvium"
+  ],
+  [
+   "L65.9",
+   "Nonscarring hair loss, unspecified"
+  ],
+  [
+   "L66.0",
+   "Pseudopelade (Brocq)"
+  ],
+  [
+   "L66.1",
+   "Lichen planopilaris (follicular lichen planus)"
+  ],
+  [
+   "L66.2",
+   "Folliculitis decalvans"
+  ],
+  [
+   "L60.0",
+   "Ingrowing nail (onychocryptosis)"
+  ],
+  [
+   "L60.1",
+   "Onycholysis"
+  ],
+  [
+   "L60.2",
+   "Onychogryphosis (ram horn nail)"
+  ],
+  [
+   "L60.3",
+   "Nail dystrophy"
+  ],
+  [
+   "L60.4",
+   "Beau lines (transverse nail ridges)"
+  ],
+  [
+   "L60.5",
+   "Yellow nail syndrome"
+  ],
+  [
+   "L60.8",
+   "Other nail disorders (leukonychia, melanonychia)"
+  ],
+  [
+   "L60.9",
+   "Nail disorder, unspecified"
+  ],
+  [
+   "L62",
+   "Nail disorders in diseases classified elsewhere"
+  ],
+  [
+   "L74.0",
+   "Miliaria crystallina"
+  ],
+  [
+   "L74.1",
+   "Miliaria rubra (prickly heat)"
+  ],
+  [
+   "L74.3",
+   "Miliaria profunda"
+  ],
+  [
+   "L74.4",
+   "Anhidrosis (hypohidrosis)"
+  ],
+  [
+   "L74.5",
+   "Focal hyperhidrosis (primary, axillary or palmar)"
+  ],
+  [
+   "R61",
+   "Generalised hyperhidrosis"
+  ],
+  [
+   "L75.0",
+   "Bromhidrosis (malodorous sweating)"
+  ],
+  [
+   "L75.2",
+   "Apocrine miliaria (Fox-Fordyce disease)"
+  ],
+  [
+   "D22.9",
+   "Melanocytic naevus, unspecified (mole)"
+  ],
+  [
+   "D23.9",
+   "Other benign neoplasm of skin, unspecified"
+  ],
+  [
+   "L82.0",
+   "Inflamed seborrhoeic keratosis"
+  ],
+  [
+   "L82.1",
+   "Seborrhoeic keratosis (dermatosis papulosa nigra)"
+  ],
+  [
+   "L91.0",
+   "Keloid scar (hypertrophic scar)"
+  ],
+  [
+   "D17.9",
+   "Benign lipomatous neoplasm, unspecified (lipoma)"
+  ],
+  [
+   "D21.9",
+   "Benign neoplasm of connective and soft tissue, unspecified"
+  ],
+  [
+   "L98.0",
+   "Pyogenic granuloma (lobular capillary haemangioma)"
+  ],
+  [
+   "L57.4",
+   "Cutaneous horn (cornu cutaneum)"
+  ],
+  [
+   "L85.9",
+   "Epidermal thickening, unspecified (skin tag, acrochordon)"
+  ],
+  [
+   "L57.0",
+   "Actinic keratosis (solar keratosis)"
+  ],
+  [
+   "D04.9",
+   "Carcinoma in situ of skin, unspecified (Bowen disease)"
+  ],
+  [
+   "C43.9",
+   "Malignant melanoma of skin, unspecified"
+  ],
+  [
+   "D03.9",
+   "Melanoma in situ, unspecified"
+  ],
+  [
+   "C44.91",
+   "Basal cell carcinoma of skin, unspecified"
+  ],
+  [
+   "C44.92",
+   "Squamous cell carcinoma of skin, unspecified"
+  ],
+  [
+   "C46.0",
+   "Kaposi sarcoma of skin"
+  ],
+  [
+   "C84.00",
+   "Mycosis fungoides, unspecified site (CTCL)"
+  ],
+  [
+   "D48.5",
+   "Neoplasm of uncertain behavior of skin"
+  ],
+  [
+   "C44.99",
+   "Other malignant neoplasm of skin, unspecified"
+  ],
+  [
+   "L94.5",
+   "Poikiloderma vasculare atrophicans"
+  ],
+  [
+   "L95.0",
+   "Livedoid vasculitis (capillaritis)"
+  ],
+  [
+   "L95.1",
+   "Erythema elevatum diutinum"
+  ],
+  [
+   "L95.9",
+   "Vasculitis limited to skin, unspecified"
+  ],
+  [
+   "I78.0",
+   "Hereditary haemorrhagic telangiectasia (Osler-Weber-Rendu)"
+  ],
+  [
+   "I83.90",
+   "Varicose veins of lower extremities, unspecified"
+  ],
+  [
+   "L98.4",
+   "Chronic ulcer of skin (venous or stasis leg ulcer)"
+  ],
+  [
+   "I89.0",
+   "Lymphoedema (primary or secondary)"
+  ],
+  [
+   "L94.1",
+   "Linear scleroderma (en coup de sabre)"
+  ],
+  [
+   "R23.1",
+   "Cyanosis (peripheral cutaneous discolouration)"
+  ],
+  [
+   "L55.0",
+   "Sunburn of first degree"
+  ],
+  [
+   "L55.1",
+   "Sunburn of second degree"
+  ],
+  [
+   "L55.9",
+   "Sunburn, unspecified"
+  ],
+  [
+   "L56.0",
+   "Drug phototoxic response"
+  ],
+  [
+   "L56.1",
+   "Drug photoallergic response"
+  ],
+  [
+   "L56.4",
+   "Polymorphous light eruption (PMLE)"
+  ],
+  [
+   "L56.8",
+   "Other acute skin changes due to ultraviolet radiation"
+  ],
+  [
+   "L57.8",
+   "Skin changes due to chronic UV exposure (photoageing)"
+  ],
+  [
+   "L59.0",
+   "Erythema ab igne (thermal keratosis)"
+  ],
+  [
+   "Q80.0",
+   "Ichthyosis vulgaris"
+  ],
+  [
+   "Q80.1",
+   "X-linked ichthyosis (recessive)"
+  ],
+  [
+   "Q80.9",
+   "Congenital ichthyosis, unspecified (lamellar ichthyosis)"
+  ],
+  [
+   "L85.0",
+   "Acquired ichthyosis"
+  ],
+  [
+   "L85.1",
+   "Acquired keratoderma palmaris et plantaris"
+  ],
+  [
+   "L85.3",
+   "Xerosis cutis (dry, rough skin)"
+  ],
+  [
+   "L87.0",
+   "Keratosis follicularis et parafollicularis (Kyrle disease)"
+  ],
+  [
+   "L11.0",
+   "Acquired keratosis follicularis (Darier disease)"
+  ],
+  [
+   "Q82.1",
+   "Xeroderma pigmentosum"
+  ],
+  [
+   "L29.0",
+   "Pruritus ani"
+  ],
+  [
+   "L29.1",
+   "Pruritus scroti"
+  ],
+  [
+   "L29.2",
+   "Pruritus vulvae"
+  ],
+  [
+   "L29.3",
+   "Anogenital pruritus, unspecified"
+  ],
+  [
+   "L29.9",
+   "Pruritus, unspecified"
+  ],
+  [
+   "L90.0",
+   "Lichen sclerosus et atrophicus"
+  ],
+  [
+   "L92.0",
+   "Granuloma annulare"
+  ],
+  [
+   "L92.2",
+   "Granuloma faciale"
+  ],
+  [
+   "L98.1",
+   "Factitious dermatitis (dermatitis artefacta)"
+  ],
+  [
+   "L98.2",
+   "Febrile neutrophilic dermatosis (Sweet syndrome)"
+  ],
+  [
+   "N48.0",
+   "Leukoplakia of penis"
+  ],
+  [
+   "N48.1",
+   "Balanoposthitis"
+  ],
+  [
+   "N76.0",
+   "Acute vaginitis (vulvovaginitis)"
+  ],
+  [
+   "N76.1",
+   "Subacute and chronic vaginitis"
+  ],
+  [
+   "K13.0",
+   "Diseases of lips (cheilitis, angular stomatitis)"
+  ],
+  [
+   "K13.21",
+   "Leukoplakia of oral mucosa"
+  ],
+  [
+   "K12.1",
+   "Other forms of stomatitis (aphthous ulcers)"
+  ],
+  [
+   "N90.4",
+   "Leukoplakia of vulva"
+  ],
+  [
+   "N90.89",
+   "Other noninflammatory disorders of vulva"
+  ],
+  [
+   "B37.3",
+   "Candidiasis of vulva and vagina (vulvovaginal candidiasis)"
+  ],
+  [
+   "A51.0",
+   "Primary genital syphilis (syphilitic chancre)"
+  ],
+  [
+   "A51.31",
+   "Condylomata lata (secondary syphilis of skin)"
+  ],
+  [
+   "A51.39",
+   "Other secondary syphilis of skin (roseola syphilitica)"
+  ],
+  [
+   "A52.9",
+   "Late syphilis, unspecified"
+  ],
+  [
+   "A54.09",
+   "Gonococcal infection, lower genitourinary tract"
+  ],
+  [
+   "A56.00",
+   "Chlamydial infection, lower genitourinary tract"
+  ],
+  [
+   "A60.00",
+   "Herpesviral infection of genitalia, unspecified"
+  ],
+  [
+   "A63.0",
+   "Anogenital condylomata acuminata (genital warts, HPV)"
+  ],
+  [
+   "A57",
+   "Chancroid (soft chancre, Haemophilus ducreyi)"
+  ],
+  [
+   "A58",
+   "Granuloma inguinale (donovanosis)"
+  ],
+  [
+   "A30.0",
+   "Indeterminate leprosy"
+  ],
+  [
+   "A30.1",
+   "Tuberculoid leprosy (TT)"
+  ],
+  [
+   "A30.2",
+   "Borderline tuberculoid leprosy (BT)"
+  ],
+  [
+   "A30.3",
+   "Borderline leprosy (BB)"
+  ],
+  [
+   "A30.4",
+   "Borderline lepromatous leprosy (BL)"
+  ],
+  [
+   "A30.5",
+   "Lepromatous leprosy (LL, diffuse type)"
+  ],
+  [
+   "A30.8",
+   "Other forms of leprosy (histoid leprosy)"
+  ],
+  [
+   "A30.9",
+   "Leprosy, unspecified (Hansen disease)"
+  ],
+  [
+   "L90.5",
+   "Scar conditions and fibrosis of skin (atrophic scar)"
+  ],
+  [
+   "L90.6",
+   "Striae atrophicae (stretch marks, striae gravidarum)"
+  ],
+  [
+   "L57.3",
+   "Colloid milium (milia, solar comedones)"
+  ],
+  [
+   "L57.5",
+   "Actinic granuloma (Miescher granuloma)"
+  ],
+  [
+   "L73.8",
+   "Other follicular disorders (sebaceous hyperplasia)"
+  ],
+  [
+   "L85.8",
+   "Other specified epidermal thickening (keratosis pilaris)"
+  ],
+  [
+   "L98.8",
+   "Other specified disorders of skin and subcutaneous tissue"
+  ],
+  [
+   "D22.0",
+   "Melanocytic naevus of lip"
+  ],
+  [
+   "L44.8",
+   "Other specified papulosquamous disorders"
+  ],
+  [
+   "L83",
+   "Acanthosis nigricans (insulin resistance marker)"
+  ],
+  [
+   "E11.6",
+   "Type 2 diabetes with other specified complications"
+  ],
+  [
+   "L99",
+   "Other skin disorders in diseases classified elsewhere"
+  ],
+  [
+   "E78.00",
+   "Pure hypercholesterolaemia (xanthomas)"
+  ],
+  [
+   "L94.2",
+   "Calcinosis cutis"
+  ],
+  [
+   "E85.9",
+   "Amyloidosis, unspecified (macular or lichenoid amyloid)"
+  ],
+  [
+   "L98.3",
+   "Eosinophilic cellulitis (Wells syndrome)"
+  ],
+  [
+   "R23.3",
+   "Spontaneous ecchymoses (purpura, petechiae)"
+  ]
+ ],
+ "system_chief_complaint_master": [
+  {
+   "name": "Fever",
+   "description": "Elevated body temperature with or without chills."
+  },
+  {
+   "name": "Cough",
+   "description": "Persistent dry or productive cough."
+  },
+  {
+   "name": "Headache",
+   "description": "Head pain or pressure affecting daily activities."
+  },
+  {
+   "name": "Abdominal pain",
+   "description": "Pain or discomfort in the abdomen."
+  },
+  {
+   "name": "Breathlessness",
+   "description": "Difficulty breathing or shortness of breath."
+  },
+  {
+   "name": "Chest pain",
+   "description": "Pain, heaviness, or tightness in the chest."
+  },
+  {
+   "name": "Vomiting",
+   "description": "Episodes of nausea with vomiting."
+  },
+  {
+   "name": "General weakness",
+   "description": "Fatigue, low energy, or body weakness."
+  }
+ ],
+ "system_symptom_master": [
+  {
+   "name": "Dry cough",
+   "description": "Non-productive cough without sputum."
+  },
+  {
+   "name": "Fever with chills",
+   "description": "Fever associated with shivering or chills."
+  },
+  {
+   "name": "Sore throat",
+   "description": "Pain, irritation, or scratchiness in the throat."
+  },
+  {
+   "name": "Runny nose",
+   "description": "Watery nasal discharge or rhinorrhea."
+  },
+  {
+   "name": "Body ache",
+   "description": "Generalized muscle or joint discomfort."
+  },
+  {
+   "name": "Loose stools",
+   "description": "Frequent loose or watery bowel movements."
+  },
+  {
+   "name": "Burning micturition",
+   "description": "Burning sensation while passing urine."
+  },
+  {
+   "name": "Loss of appetite",
+   "description": "Reduced desire to eat or early satiety."
+  }
+ ],
+ "system_allergy_master": [
+  {
+   "name": "Penicillin",
+   "description": "Reported allergy to penicillin antibiotics."
+  },
+  {
+   "name": "Sulfa drugs",
+   "description": "Reported allergy to sulfonamide medications."
+  },
+  {
+   "name": "NSAIDs",
+   "description": "Reported allergy or intolerance to NSAIDs."
+  },
+  {
+   "name": "Seafood",
+   "description": "Reported allergic reaction to seafood or shellfish."
+  },
+  {
+   "name": "Peanuts",
+   "description": "Reported allergy to peanuts or peanut-containing foods."
+  },
+  {
+   "name": "Dust",
+   "description": "Allergic symptoms triggered by dust exposure."
+  },
+  {
+   "name": "Pollen",
+   "description": "Seasonal allergic symptoms due to pollen exposure."
+  },
+  {
+   "name": "Latex",
+   "description": "Reported allergy to latex products."
+  }
+ ],
+ "system_pre_op_checklist_master": [
+  {
+   "name": "NPO 8 hours",
+   "description": "Confirm the patient has been nil per oral for the required period."
+  },
+  {
+   "name": "Consent signed",
+   "description": "Verify the procedure consent form is completed and signed."
+  },
+  {
+   "name": "Allergy review completed",
+   "description": "Review documented drug, food, and latex allergies before the procedure."
+  },
+  {
+   "name": "Baseline vitals recorded",
+   "description": "Record and review blood pressure, pulse, temperature, and oxygen saturation."
+  },
+  {
+   "name": "Procedure site marked",
+   "description": "Confirm correct site marking where applicable."
+  }
+ ],
+ "system_post_op_instruction_master": [
+  {
+   "name": "Rest for 24 hours",
+   "description": "Advise the patient to avoid strenuous activity for the first day."
+  },
+  {
+   "name": "Keep dressing dry",
+   "description": "Do not soak or wet the dressing until reviewed."
+  },
+  {
+   "name": "Watch for fever or bleeding",
+   "description": "Return immediately if fever, active bleeding, or severe pain develops."
+  },
+  {
+   "name": "Take prescribed medicines as advised",
+   "description": "Follow the medication schedule exactly as instructed."
+  },
+  {
+   "name": "Follow-up review in 7 days",
+   "description": "Attend the scheduled post-procedure review or earlier if symptoms worsen."
+  }
+ ]
+}

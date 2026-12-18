@@ -1,0 +1,42 @@
+{
+ "invoice:en": [
+  "Your bill — {{invoiceNumber}}",
+  "Hello {{patientName}},\nYour bill {{invoiceNumber}} from {{clinicName}} pharmacy is attached. Total {{totalAmount}}."
+ ],
+ "invoice:hi": [
+  "आपका बिल — {{invoiceNumber}}",
+  "नमस्ते {{patientName}},\n{{clinicName}} फ़ार्मेसी से आपका बिल {{invoiceNumber}} संलग्न है। कुल राशि {{totalAmount}}।"
+ ],
+ "refill_reminder:en": [
+  "Refill reminder — {{medicineName}}",
+  "Hello {{patientName}},\nYour {{medicineName}} is due to run out on {{runOutDate}}.\nReply to this message to have {{clinicName}} pharmacy refill it."
+ ],
+ "refill_reminder:hi": [
+  "रीफ़िल याद दिलाना — {{medicineName}}",
+  "नमस्ते {{patientName}},\nआपकी दवा {{medicineName}} {{runOutDate}} को ख़त्म होने वाली है।\n{{clinicName}} की फ़ार्मेसी से रीफ़िल लेने के लिए इसी संदेश का उत्तर दें।"
+ ],
+ "batch_recall:en": [
+  "Important: medicine recall — {{medicineName}}",
+  "Hello {{patientName}},\nBatch {{batchNo}} of {{medicineName}} has been recalled. Please stop taking it and contact {{clinicName}}."
+ ],
+ "batch_recall:hi": [
+  "ज़रूरी: दवा वापस मंगाई गई — {{medicineName}}",
+  "नमस्ते {{patientName}},\n{{medicineName}} का बैच {{batchNo}} वापस मंगाया गया है। कृपया इसे लेना बंद करें और {{clinicName}} से संपर्क करें।"
+ ],
+ "course_review:en": [
+  "Time for a review — {{medicineName}}",
+  "Hello {{patientName}},\nYou have been on {{medicineName}} for a while now. It would be worth a review at {{clinicName}}."
+ ],
+ "course_review:hi": [
+  "समीक्षा का समय — {{medicineName}}",
+  "नमस्ते {{patientName}},\nआप {{medicineName}} काफ़ी समय से ले रहे हैं। {{clinicName}} में एक बार दिखा लेना ठीक रहेगा।"
+ ],
+ "shipment_update:en": [
+  "Your parcel is {{shipmentStatus}} — {{deliveryCode}}",
+  "Hello {{patientName}},\nYour parcel from {{clinicName}} is {{shipmentStatus}}.\nCourier: {{courierName}}, AWB: {{awbNumber}}\nExpected by: {{expectedBy}}\nTrack it: {{trackingUrl}}"
+ ],
+ "shipment_update:hi": [
+  "आपका पार्सल {{shipmentStatus}} — {{deliveryCode}}",
+  "नमस्ते {{patientName}},\n{{clinicName}} से आपका पार्सल {{shipmentStatus}}।\nकूरियर: {{courierName}}, AWB: {{awbNumber}}\nअपेक्षित: {{expectedBy}}\nट्रैक करें: {{trackingUrl}}"
+ ]
+}

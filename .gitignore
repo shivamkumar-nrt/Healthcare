@@ -1,0 +1,26 @@
+# local backups and scratch
+_backup/
+.t.out
+nestcwd_j/
+*.log
+
+# secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+
+# dependencies and build output
+node_modules/
+.next/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.tsbuildinfo
+
+# runtime data
+backend-fastapi/public/
+backend-fastapi/private/
+backend-fastapi/private-storage/

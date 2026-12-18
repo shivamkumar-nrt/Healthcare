@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "Welcome Email",
+    "subject": "Welcome to {{app_name}}!",
+    "category": "Onboarding",
+    "status": "active",
+    "lastUpdated": "2024-01-20",
+    "sentCount": 1523,
+    "openRate": 68.5
+  },
+  {
+    "id": 2,
+    "name": "Password Reset",
+    "subject": "Reset Your Password",
+    "category": "Authentication",
+    "status": "active",
+    "lastUpdated": "2024-01-15",
+    "sentCount": 456,
+    "openRate": 92.3
+  },
+  {
+    "id": 3,
+    "name": "Subscription Confirmation",
+    "subject": "Your Subscription is Active",
+    "category": "Billing",
+    "status": "active",
+    "lastUpdated": "2024-02-01",
+    "sentCount": 234,
+    "openRate": 85.7
+  },
+  {
+    "id": 4,
+    "name": "Invoice Receipt",
+    "subject": "Invoice #{{invoice_number}}",
+    "category": "Billing",
+    "status": "active",
+    "lastUpdated": "2024-01-25",
+    "sentCount": 892,
+    "openRate": 78.2
+  },
+  {
+    "id": 5,
+    "name": "Account Verification",
+    "subject": "Verify Your Email Address",
+    "category": "Authentication",
+    "status": "active",
+    "lastUpdated": "2024-01-18",
+    "sentCount": 2341,
+    "openRate": 95.1
+  },
+  {
+    "id": 6,
+    "name": "Feature Announcement",
+    "subject": "New Features Available!",
+    "category": "Marketing",
+    "status": "draft",
+    "lastUpdated": "2024-02-10",
+    "sentCount": 0,
+    "openRate": 0
+  }
+]

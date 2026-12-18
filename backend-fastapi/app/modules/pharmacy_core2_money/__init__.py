@@ -1,0 +1,1 @@
+"""TenantPharmacyController: money routes."""

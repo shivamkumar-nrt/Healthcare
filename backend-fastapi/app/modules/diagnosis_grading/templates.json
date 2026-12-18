@@ -1,0 +1,610 @@
+{
+ "Acne & Related": {
+  "lesion": [
+   "Comedones",
+   "Papules",
+   "Pustules",
+   "Nodules",
+   "Cysts",
+   "Sinus tracts (HS/conglobata)"
+  ],
+  "location": [
+   "Upper face/Forehead",
+   "Mid-face/Cheeks",
+   "Perioral/Chin",
+   "Jawline",
+   "Chest",
+   "Shoulders",
+   "Back"
+  ],
+  "associated": [
+   "Excoriations",
+   "Post-inflammatory erythema/marks",
+   "Scarring (atrophic/hypertrophic)",
+   "Pain/Tenderness"
+  ]
+ },
+ "Autoimmune/CTD": {
+  "lesion": [
+   "Erythema",
+   "Induration/Sclerosis",
+   "Atrophy",
+   "Telangiectasia",
+   "Follicular plugging"
+  ],
+  "location": [
+   "Face (malar)",
+   "Scalp",
+   "Trunk",
+   "Extremities",
+   "Hands/Fingers",
+   "Genital"
+  ],
+  "associated": [
+   "Photosensitivity",
+   "Joint symptoms reported",
+   "Muscle weakness reported",
+   "Scarring"
+  ]
+ },
+ "Bacterial Infection": {
+  "lesion": [
+   "Erythema/Cellulitic change",
+   "Pustules/Abscess",
+   "Crusting",
+   "Ulceration",
+   "Necrosis"
+  ],
+  "location": [
+   "Face",
+   "Trunk",
+   "Limbs",
+   "Groin/Axillae",
+   "Scalp"
+  ],
+  "associated": [
+   "Pain/Tenderness",
+   "Fever/Systemic signs",
+   "Lymphadenopathy",
+   "Discharge/Odor"
+  ]
+ },
+ "Benign Growth": {
+  "lesion": [
+   "Papules/Nodules (count)",
+   "Cystic lesions",
+   "Pigmented lesions",
+   "Vascular lesions",
+   "Pedunculated lesions"
+  ],
+  "location": [
+   "Face",
+   "Neck",
+   "Trunk",
+   "Scalp",
+   "Limbs",
+   "Eyelids"
+  ],
+  "associated": [
+   "Bleeding/Friability",
+   "Recent rapid growth",
+   "Tenderness",
+   "Irritation from friction"
+  ]
+ },
+ "Bullous Disorder": {
+  "lesion": [
+   "Vesicles",
+   "Bullae (tense/flaccid)",
+   "Erosions",
+   "Crusting",
+   "Nikolsky-positive areas"
+  ],
+  "location": [
+   "Oral mucosa",
+   "Scalp",
+   "Trunk",
+   "Flexures",
+   "Extremities",
+   "Genital mucosa"
+  ],
+  "associated": [
+   "Pain",
+   "Itch",
+   "New lesion rate (per day/week)",
+   "Mucosal involvement extent"
+  ]
+ },
+ "Cosmetic/Aesthetic": {
+  "lesion": [
+   "Wrinkles/Lines",
+   "Volume loss/Laxity",
+   "Pigmentary change",
+   "Textural change (scars/pores)",
+   "Pore prominence"
+  ],
+  "location": [
+   "Forehead",
+   "Periorbital",
+   "Cheeks",
+   "Perioral",
+   "Jawline/Neck",
+   "Body (abdomen/thighs)"
+  ],
+  "associated": [
+   "Patient-reported distress/concern level",
+   "Progression reported",
+   "Prior treatment response reported",
+   "Skin laxity"
+  ]
+ },
+ "Drug Reaction": {
+  "lesion": [
+   "Morbilliform erythema",
+   "Target lesions",
+   "Bullae/Skin detachment",
+   "Pustules",
+   "Fixed pigmented plaque"
+  ],
+  "location": [
+   "Trunk",
+   "Face",
+   "Limbs",
+   "Mucosa (oral/ocular/genital)",
+   "Palms/Soles"
+  ],
+  "associated": [
+   "Fever",
+   "Mucosal involvement",
+   "Facial edema",
+   "Skin detachment % BSA (flag if any)"
+  ]
+ },
+ "Eczema/Dermatitis": {
+  "lesion": [
+   "Erythema",
+   "Vesicles/Oozing",
+   "Lichenification",
+   "Excoriation",
+   "Xerosis/Scaling"
+  ],
+  "location": [
+   "Face",
+   "Antecubital/popliteal flexures",
+   "Hands",
+   "Trunk",
+   "Lower legs",
+   "Scalp",
+   "Genital"
+  ],
+  "associated": [
+   "Itch severity",
+   "Sleep disturbance",
+   "Secondary infection signs (crusting/pus)",
+   "Fissuring"
+  ]
+ },
+ "Fungal Infection": {
+  "lesion": [
+   "Erythema",
+   "Scaling",
+   "Annular pattern / Central clearing",
+   "Maceration",
+   "Nail thickening/discoloration"
+  ],
+  "location": [
+   "Scalp",
+   "Face",
+   "Trunk",
+   "Groin",
+   "Feet/Toe webs",
+   "Nails",
+   "Hands"
+  ],
+  "associated": [
+   "Itch",
+   "Satellite lesions",
+   "Fissuring",
+   "Kerion/Boggy swelling"
+  ]
+ },
+ "Genodermatoses": {
+  "lesion": [
+   "Scaling",
+   "Papules/Keratosis",
+   "Blistering",
+   "Pigmentary change",
+   "Skin laxity/Hyperextensibility"
+  ],
+  "location": [
+   "Trunk",
+   "Flexures",
+   "Extremities",
+   "Face",
+   "Generalized"
+  ],
+  "associated": [
+   "Family history reported",
+   "Early age of onset",
+   "Associated systemic features reported",
+   "Nail/Hair involvement"
+  ]
+ },
+ "Hair Disorder": {
+  "lesion": [
+   "Diffuse thinning",
+   "Patchy hair loss",
+   "Scarring/Atrophy",
+   "Follicular erythema/pustules",
+   "Broken hairs/Exclamation hairs"
+  ],
+  "location": [
+   "Frontal",
+   "Vertex/Crown",
+   "Occipital",
+   "Temporal",
+   "Diffuse scalp",
+   "Eyebrows/Eyelashes",
+   "Beard"
+  ],
+  "associated": [
+   "Itch/Tenderness",
+   "Positive hair-pull test",
+   "Nail changes",
+   "Scale/Crusting"
+  ]
+ },
+ "Infestation": {
+  "lesion": [
+   "Burrows/Papules",
+   "Excoriations",
+   "Visible organisms/Nits",
+   "Nodules",
+   "Crusting (hyperkeratotic)"
+  ],
+  "location": [
+   "Finger webs/Wrists",
+   "Trunk",
+   "Scalp",
+   "Genital",
+   "Waistline",
+   "Feet"
+  ],
+  "associated": [
+   "Nocturnal itch",
+   "Secondary infection",
+   "Family/contacts affected",
+   "Lymphadenopathy"
+  ]
+ },
+ "Malignant/Premalignant": {
+  "lesion": [
+   "Erythematous/Scaly patch",
+   "Pearly/Nodular lesion",
+   "Ulceration",
+   "Pigment irregularity",
+   "Rapidly growing nodule"
+  ],
+  "location": [
+   "Face",
+   "Ears",
+   "Scalp",
+   "Trunk",
+   "Limbs",
+   "Other sun-exposed sites"
+  ],
+  "associated": [
+   "Bleeding",
+   "Border irregularity",
+   "Diameter progression reported",
+   "Lymphadenopathy"
+  ]
+ },
+ "Miscellaneous": {
+  "lesion": [
+   "Papules/Nodules",
+   "Erythema/Scaling",
+   "Excoriations",
+   "Annular plaques",
+   "Ulceration"
+  ],
+  "location": [
+   "Trunk",
+   "Limbs",
+   "Back",
+   "Extensor surfaces",
+   "Dependent areas (legs)"
+  ],
+  "associated": [
+   "Itch",
+   "Pain",
+   "Chronicity (duration)",
+   "Sleep disturbance"
+  ]
+ },
+ "Nail Disorder": {
+  "lesion": [
+   "Pitting",
+   "Onycholysis",
+   "Subungual hyperkeratosis",
+   "Discoloration",
+   "Ridging/Dystrophy"
+  ],
+  "location": [
+   "Thumbnails",
+   "Other fingernails",
+   "Great toenail",
+   "Other toenails",
+   "Nail fold (paronychia)"
+  ],
+  "associated": [
+   "Pain/Tenderness",
+   "Discharge",
+   "Number of nails involved",
+   "Nail plate loss"
+  ]
+ },
+ "Nutritional/Metabolic": {
+  "lesion": [
+   "Hyperpigmented patches",
+   "Follicular hyperkeratosis",
+   "Scaling",
+   "Xanthoma/Nodules",
+   "Atrophy"
+  ],
+  "location": [
+   "Neck/Axillae/Groin (flexures)",
+   "Shins",
+   "Extensor limbs",
+   "Eyelids",
+   "Generalized"
+  ],
+  "associated": [
+   "Systemic symptoms reported",
+   "Diet history flag",
+   "Associated GI symptoms reported",
+   "Rapid onset"
+  ]
+ },
+ "Oral Mucosal": {
+  "lesion": [
+   "Ulcers",
+   "White plaques",
+   "Erythema/Erosion",
+   "Vesicles"
+  ],
+  "location": [
+   "Buccal mucosa",
+   "Tongue",
+   "Gingiva",
+   "Palate",
+   "Labial mucosa",
+   "Angles of mouth"
+  ],
+  "associated": [
+   "Pain",
+   "Difficulty eating",
+   "Recurrence frequency",
+   "Bleeding"
+  ]
+ },
+ "Papulosquamous": {
+  "lesion": [
+   "Erythema",
+   "Plaques/Papules",
+   "Scaling",
+   "Pustules (pustular variants)"
+  ],
+  "location": [
+   "Scalp",
+   "Face",
+   "Trunk",
+   "Extensor elbows/knees",
+   "Flexures",
+   "Palms/soles",
+   "Genital"
+  ],
+  "associated": [
+   "Itch",
+   "Auspitz sign / pinpoint bleeding",
+   "Fissuring",
+   "Joint symptoms reported",
+   "Koebner phenomenon (new lesions at trauma sites)"
+  ]
+ },
+ "Pediatric Dermatosis": {
+  "lesion": [
+   "Erythema",
+   "Vesicles/Pustules",
+   "Scaling",
+   "Papules",
+   "Nodular/Vascular lesion"
+  ],
+  "location": [
+   "Face",
+   "Scalp",
+   "Diaper area",
+   "Trunk",
+   "Extremities"
+  ],
+  "associated": [
+   "Itch/Irritability",
+   "Feeding/Sleep disturbance",
+   "Fever",
+   "Secondary infection signs"
+  ]
+ },
+ "Photodermatoses": {
+  "lesion": [
+   "Erythema",
+   "Papules/Vesicles",
+   "Plaques",
+   "Excoriation/Lichenification (chronic)"
+  ],
+  "location": [
+   "Face",
+   "V of neck",
+   "Forearms",
+   "Dorsal hands",
+   "Lips"
+  ],
+  "associated": [
+   "Itch/Burning",
+   "Onset tied to sun exposure",
+   "Seasonal recurrence",
+   "Eye involvement"
+  ]
+ },
+ "Pigmentary": {
+  "lesion": [
+   "Hyperpigmented macules/patches",
+   "Hypopigmented macules/patches",
+   "Depigmented macules",
+   "Mottling/Reticulate pattern"
+  ],
+  "location": [
+   "Face/Cheeks",
+   "Periorbital",
+   "Neck",
+   "Hands",
+   "Trunk",
+   "Genital",
+   "Generalized"
+  ],
+  "associated": [
+   "Border irregularity",
+   "Rate of progression reported",
+   "Prior trauma/Koebner site",
+   "Symmetry"
+  ]
+ },
+ "Psychodermatology": {
+  "lesion": [
+   "Excoriations",
+   "Ulcerations",
+   "Scarring",
+   "Geometric/Bizarre-shaped lesions"
+  ],
+  "location": [
+   "Face",
+   "Arms",
+   "Accessible trunk",
+   "Scalp"
+  ],
+  "associated": [
+   "Insight level",
+   "Distress/Anxiety reported",
+   "Impact on daily function",
+   "Denial of self-infliction"
+  ]
+ },
+ "STI/Genital": {
+  "lesion": [
+   "Ulcer(s)",
+   "Vesicles",
+   "Warty growths",
+   "Erythema/Discharge",
+   "Sclerotic plaque"
+  ],
+  "location": [
+   "Glans/Prepuce",
+   "Vulva",
+   "Perianal",
+   "Scrotum",
+   "Perineum"
+  ],
+  "associated": [
+   "Pain",
+   "Discharge",
+   "Lymphadenopathy",
+   "Itch"
+  ]
+ },
+ "Sweat Gland Disorder": {
+  "lesion": [
+   "Papules/Vesicles",
+   "Malodor severity",
+   "Visible sweating",
+   "Follicular prominence"
+  ],
+  "location": [
+   "Axillae",
+   "Palms",
+   "Soles",
+   "Groin",
+   "Face/Scalp"
+  ],
+  "associated": [
+   "Itch",
+   "Social/Occupational impact reported",
+   "Clothing staining reported",
+   "Skin maceration"
+  ]
+ },
+ "Vascular Malformation": {
+  "lesion": [
+   "Flat vascular patch",
+   "Raised/Nodular component",
+   "Pigmented component",
+   "Vessel prominence"
+  ],
+  "location": [
+   "Face",
+   "Neck",
+   "Trunk",
+   "Limbs",
+   "Periorbital/Eyelid"
+  ],
+  "associated": [
+   "Rate of growth/change",
+   "Ulceration",
+   "Functional impairment (vision/airway)",
+   "Bleeding"
+  ]
+ },
+ "Vascular/Urticaria": {
+  "lesion": [
+   "Wheals",
+   "Angioedema",
+   "Purpura",
+   "Petechiae",
+   "Telangiectasia"
+  ],
+  "location": [
+   "Face/Lips",
+   "Trunk",
+   "Limbs",
+   "Lower legs (dependent)",
+   "Palms/Soles"
+  ],
+  "associated": [
+   "Itch",
+   "Individual lesion duration >24h (flag)",
+   "Systemic symptoms reported",
+   "Dermographism"
+  ]
+ },
+ "Viral Infection": {
+  "lesion": [
+   "Vesicles",
+   "Papules",
+   "Erosions/Ulcers",
+   "Umbilicated papules",
+   "Verrucous/Warty growth"
+  ],
+  "location": [
+   "Face",
+   "Oral mucosa",
+   "Trunk",
+   "Genital",
+   "Palms/Soles",
+   "Extremities"
+  ],
+  "associated": [
+   "Pain/Burning",
+   "Fever",
+   "Lymphadenopathy",
+   "Recurrence frequency (episodes/year)"
+  ]
+ }
+}

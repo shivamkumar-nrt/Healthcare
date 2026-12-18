@@ -1,0 +1,1 @@
+"""TenantPharmacyController: substitutions routes."""

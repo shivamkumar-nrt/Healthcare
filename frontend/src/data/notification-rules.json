@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "name": "User Registration",
+    "event": "user.registered",
+    "channels": ["email", "in-app"],
+    "status": "active",
+    "recipients": "New Users",
+    "priority": "high",
+    "triggered": 1523,
+    "lastTriggered": "2024-02-16T10:30:00Z"
+  },
+  {
+    "id": 2,
+    "name": "Payment Received",
+    "event": "payment.received",
+    "channels": ["email", "sms"],
+    "status": "active",
+    "recipients": "Billing Admins",
+    "priority": "high",
+    "triggered": 456,
+    "lastTriggered": "2024-02-16T08:15:00Z"
+  },
+  {
+    "id": 3,
+    "name": "Subscription Expiring",
+    "event": "subscription.expiring",
+    "channels": ["email", "in-app"],
+    "status": "active",
+    "recipients": "Account Owners",
+    "priority": "medium",
+    "triggered": 89,
+    "lastTriggered": "2024-02-15T14:20:00Z"
+  },
+  {
+    "id": 4,
+    "name": "Failed Login Attempt",
+    "event": "security.failed_login",
+    "channels": ["email"],
+    "status": "active",
+    "recipients": "Security Team",
+    "priority": "critical",
+    "triggered": 23,
+    "lastTriggered": "2024-02-16T09:45:00Z"
+  },
+  {
+    "id": 5,
+    "name": "Weekly Report",
+    "event": "report.weekly",
+    "channels": ["email"],
+    "status": "paused",
+    "recipients": "All Admins",
+    "priority": "low",
+    "triggered": 52,
+    "lastTriggered": "2024-02-11T00:00:00Z"
+  }
+]
