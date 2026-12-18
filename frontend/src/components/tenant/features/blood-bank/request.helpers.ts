@@ -81,9 +81,12 @@ const REQUEST_ACTION_MATRIX: Record<
 export function getRequestActions(
   status: string,
   can: (slug: string) => boolean,
+  /** True when the signed-in user raised the request: the server refuses self-approval. */
+  isRequester = false,
 ): RequestRowAction[] {
   const actions: RequestRowAction[] = ["view"];
   for (const entry of REQUEST_ACTION_MATRIX[status] ?? []) {
+    if (isRequester && entry.action === "approve") continue;
     if (can(REQUEST_PERMISSIONS[entry.needs])) actions.push(entry.action);
   }
   return actions;

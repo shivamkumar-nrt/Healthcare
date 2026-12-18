@@ -36,6 +36,7 @@ import {
 import { BloodBankBankSelect } from "./BloodBankBankSelect";
 import { BloodBankMasterSelect } from "./BloodBankMasterSelect";
 import { BloodBankDateRangeFilter } from "./BloodBankDateRangeFilter";
+import { useAuth } from "@/contexts/AuthContext";
 import { useBloodBankNameMap } from "./BloodBankCollectionHooks";
 import { useMasterNames } from "./BloodBankFlowLabels";
 import {
@@ -59,6 +60,7 @@ const ALL = "all";
 export function BloodBankRequestsPage() {
   const { isHeaderPinned, setIsHeaderPinned, navigateTo } =
     useTenantDashboardContext();
+  const { user } = useAuth();
   const can = useBloodBankCan();
   const bankNames = useBloodBankNameMap();
   const componentNames = useMasterNames("COMPONENT");
@@ -221,13 +223,13 @@ export function BloodBankRequestsPage() {
         enableSorting: false,
         cell: ({ row }) => (
           <BloodBankRequestRowMenu
-            actions={getRequestActions(row.original.status, can)}
+            actions={getRequestActions(row.original.status, can, row.original.requestedByUserId === user?.id)}
             onSelect={(action) => handleAction(action, row.original)}
           />
         ),
       },
     ],
-    [bankNames, can, componentNames, handleAction, now, priorityNames],
+    [bankNames, can, componentNames, handleAction, now, priorityNames, user?.id],
   );
 
   return (
@@ -372,7 +374,7 @@ export function BloodBankRequestsPage() {
                 <div className="flex items-center gap-1">
                   <BloodBankStatusBadge status={row.status} />
                   <BloodBankRequestRowMenu
-                    actions={getRequestActions(row.status, can)}
+                    actions={getRequestActions(row.status, can, row.requestedByUserId === user?.id)}
                     onSelect={(action) => handleAction(action, row)}
                   />
                 </div>

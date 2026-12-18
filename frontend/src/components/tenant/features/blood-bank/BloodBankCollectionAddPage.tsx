@@ -45,6 +45,7 @@ import {
   toDateTimeLocal,
   usableAssessments,
 } from "./collection.helpers";
+import { useBloodBankMasterLabel } from "./use-master-label";
 import {
   collectionFormSchema,
   collectionStepFields,
@@ -104,6 +105,8 @@ export function BloodBankCollectionAddPage({
     useTenantDashboardContext();
   const { user } = useAuth();
   const can = useBloodBankCan();
+  const donationTypeLabel = useBloodBankMasterLabel("DONATION_TYPE");
+  const collectionTypeLabel = useBloodBankMasterLabel("COLLECTION_TYPE");
 
   const [step, setStep] = useState(0);
   const [eligibility, setEligibility] =
@@ -527,8 +530,8 @@ export function BloodBankCollectionAddPage({
                 <BloodBankField label="Donor" value={eligibility?.donorNumber} />
                 <BloodBankField label="Volume" value={`${getValues("volumeMl")} mL`} />
                 <BloodBankField label="Collected at" value={formatDateTime(getValues("collectedAt"))} />
-                <BloodBankField label="Donation type" value={getValues("donationType") || "—"} />
-                <BloodBankField label="Collection type" value={getValues("collectionType") || "—"} />
+                <BloodBankField label="Donation type" value={donationTypeLabel(getValues("donationType"))} />
+                <BloodBankField label="Collection type" value={collectionTypeLabel(getValues("collectionType"))} />
                 <BloodBankField label="Equipment" value={getValues("equipmentReference") || "—"} />
                 <BloodBankField label="Notes" value={getValues("notes") || "—"} />
               </div>

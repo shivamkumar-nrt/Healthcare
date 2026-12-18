@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Loader2, OctagonAlert } from "lucide-react";
 import { toast } from "sonner";
+import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -153,7 +154,11 @@ export function BloodBankTestingUnitSheet({ unitId, onClose, onChanged }: Props)
 
   const rejected = unit?.status === "REJECTED" || progress.hasAdverse;
   const testable = unit ? TESTABLE.has(unit.status) : false;
+  const { user } = useAuth();
   const canVerify = can("tenant:blood_bank.testing:verify");
+  // Maker / checker: the server refuses to let the person who recorded a result verify it.
+  const recordedByMe = (test: unknown) =>
+    !!user?.id && (test as { performedByUserId?: string | null }).performedByUserId === user.id;
   const canRecord = can("tenant:blood_bank.testing:results");
   const extraTests = tests.filter(
     (test) => !required.includes(test.testType) && test.resultStatus !== "CANCELLED",
@@ -257,7 +262,7 @@ export function BloodBankTestingUnitSheet({ unitId, onClose, onChanged }: Props)
                               Record result
                             </Button>
                           ) : null}
-                          {row.state === "UNVERIFIED" && row.test && canVerify ? (
+                          {row.state === "UNVERIFIED" && row.test && canVerify && !recordedByMe(row.test) ? (
                             <Button
                               type="button"
                               size="sm"
@@ -268,6 +273,11 @@ export function BloodBankTestingUnitSheet({ unitId, onClose, onChanged }: Props)
                               {busyId === row.test.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
                               Verify
                             </Button>
+                          ) : null}
+                          {row.state === "UNVERIFIED" && row.test && canVerify && recordedByMe(row.test) ? (
+                            <span className="text-[0.6875rem] text-gray-500 dark:text-zinc-400">
+                              Another user must verify this result
+                            </span>
                           ) : null}
                           {row.test &&
                           (row.state === "UNVERIFIED" || row.state === "ADVERSE") &&

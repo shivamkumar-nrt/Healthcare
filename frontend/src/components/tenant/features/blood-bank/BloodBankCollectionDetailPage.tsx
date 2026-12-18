@@ -32,6 +32,7 @@ import {
 } from "./blood-bank-ui";
 import { formatDateTime, formatVolume } from "./blood-bank.helpers";
 import { useBloodBankNameMap } from "./BloodBankCollectionHooks";
+import { useBloodBankMasterLabel } from "./use-master-label";
 import { BloodBankCollectionLabel } from "./BloodBankCollectionLabel";
 import { BloodBankCollectionReasonDialog } from "./BloodBankCollectionReasonDialog";
 
@@ -41,6 +42,8 @@ export function BloodBankCollectionDetailPage({ id }: { id: string }) {
   const { user } = useAuth();
   const can = useBloodBankCan();
   const bankNames = useBloodBankNameMap();
+  const donationTypeLabel = useBloodBankMasterLabel("DONATION_TYPE");
+  const collectionTypeLabel = useBloodBankMasterLabel("COLLECTION_TYPE");
 
   const [collection, setCollection] = useState<BloodBankCollection | null>(null);
   const [loading, setLoading] = useState(true);
@@ -146,8 +149,8 @@ export function BloodBankCollectionDetailPage({ id }: { id: string }) {
             </BloodBankDetailSection>
             <BloodBankDetailSection title="Collection details">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <BloodBankField label="Donation type" value={collection.donationType ?? "—"} />
-                <BloodBankField label="Collection type" value={collection.collectionType ?? "—"} />
+                <BloodBankField label="Donation type" value={donationTypeLabel(collection.donationType)} />
+                <BloodBankField label="Collection type" value={collectionTypeLabel(collection.collectionType)} />
                 <BloodBankField label="Equipment reference" value={collection.equipmentReference ?? "—"} />
                 <BloodBankField label="Created" value={formatDateTime(collection.createdAt)} />
                 <div className="col-span-2 md:col-span-4">

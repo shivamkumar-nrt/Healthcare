@@ -36,6 +36,7 @@ import {
   useBloodBankCan,
 } from "./blood-bank-ui";
 import { formatDateTime, humanizeStatus, TONE_STYLES } from "./blood-bank.helpers";
+import { useAuth } from "@/contexts/AuthContext";
 import { useBankName, useMasterNames, useStaffNames } from "./BloodBankFlowLabels";
 import {
   BloodBankRequestActionDialogs,
@@ -76,6 +77,7 @@ interface Related {
 export function BloodBankRequestDetailPage({ id }: { id: string }) {
   const { isHeaderPinned, setIsHeaderPinned, navigateTo } =
     useTenantDashboardContext();
+  const { user } = useAuth();
   const can = useBloodBankCan();
   const canCrossMatch = can(CROSSMATCH_PERMISSIONS.read);
   const canReservation = can(RESERVATION_PERMISSIONS.read);
@@ -166,7 +168,7 @@ export function BloodBankRequestDetailPage({ id }: { id: string }) {
   );
 
   const headerActions = request
-    ? getRequestActions(request.status, can)
+    ? getRequestActions(request.status, can, request.requestedByUserId === user?.id)
         .filter((action): action is Exclude<RequestRowAction, "view"> => action !== "view")
         .map((action) => ({
           label: HEADER_ACTIONS[action].label,

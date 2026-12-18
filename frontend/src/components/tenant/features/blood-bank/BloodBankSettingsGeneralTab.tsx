@@ -136,6 +136,7 @@ export function BloodBankSettingsGeneralTab({ canEdit }: { canEdit: boolean }) {
     handleSubmit,
     reset,
     setError,
+    watch,
     formState: { errors, isSubmitting, isDirty },
   } = useForm<SettingsFormValues>({
     resolver: zodResolver(settingsFormSchema),
@@ -342,9 +343,11 @@ export function BloodBankSettingsGeneralTab({ canEdit }: { canEdit: boolean }) {
               />
             )}
           />
-          <p className="mt-1 text-[0.6875rem] text-amber-600 dark:text-amber-400">
-            Release is blocked until at least one mandatory unit test is configured.
-          </p>
+          {watch("requiredUnitTestTypes").length === 0 ? (
+            <p className="mt-1 text-[0.6875rem] text-amber-600 dark:text-amber-400">
+              Release is blocked until at least one mandatory unit test is configured.
+            </p>
+          ) : null}
         </div>
       </BloodBankFormSection>
 
