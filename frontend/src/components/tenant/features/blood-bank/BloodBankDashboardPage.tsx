@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { Droplet, HeartPulse, Activity, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 import { useTenantDashboardContext } from "@/components/tenant/dashboard/tenant-dashboard-context";
 import { PageHeader } from "@/components/tenant/dashboard/components/PageHeader";
@@ -128,6 +129,35 @@ export function BloodBankDashboardPage() {
       />
 
       <div className="space-y-4 px-4 pb-6 pt-4">
+        <div className="relative overflow-hidden rounded-2xl bg-[linear-gradient(135deg,var(--brand-primary),var(--brand-primary-hover))] p-6 text-white shadow-lg">
+          <Droplet aria-hidden className="absolute -right-6 -top-6 h-44 w-44 rotate-12 fill-white/10 text-white/10" />
+          <Droplet aria-hidden className="absolute bottom-[-30px] right-32 h-28 w-28 -rotate-12 fill-white/10 text-white/10" />
+          <div className="relative flex flex-wrap items-center justify-between gap-6">
+            <div className="max-w-md">
+              <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[0.6875rem] uppercase tracking-wide backdrop-blur">
+                <HeartPulse className="h-3.5 w-3.5" /> Blood Bank
+              </div>
+              <h2 className="text-2xl" style={{ fontWeight: 700 }}>Every unit counts</h2>
+              <p className="mt-1 text-sm text-white/80">
+                Live stock, donors, requests and expiry in one place.
+              </p>
+            </div>
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                { icon: Droplet, label: "Available units", value: summary.data?.components.available },
+                { icon: AlertTriangle, label: "Pending requests", value: summary.data?.pendingRequests },
+                { icon: Activity, label: "Collections today", value: summary.data?.today.collections },
+              ].map(({ icon: Icon, label, value }) => (
+                <div key={label} className="min-w-[110px] rounded-xl bg-white/15 px-4 py-3 backdrop-blur">
+                  <Icon className="mb-1 h-4 w-4 text-white/80" />
+                  <div className="text-2xl leading-none" style={{ fontWeight: 700 }}>{value ?? "—"}</div>
+                  <div className="mt-1 text-[0.6875rem] text-white/75">{label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
         <DashboardCard title="Stock summary" state={toState(summary)} skeletonHeight="h-52">
           <BloodBankStatGrid
             columns="lg:grid-cols-5"

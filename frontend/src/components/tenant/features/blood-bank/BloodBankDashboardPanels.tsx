@@ -91,6 +91,7 @@ export function BloodGroupGrid({ data }: { data: BloodBankDashboardBloodGroups }
       )}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {data.groups.map((row) => {
+          const maxAvail = Math.max(1, ...data.groups.map((g) => g.available));
           const { critical, note } = describeGroupStock(
             row,
             data.criticalThresholdConfigured,
@@ -98,10 +99,10 @@ export function BloodGroupGrid({ data }: { data: BloodBankDashboardBloodGroups }
           return (
             <div
               key={row.bloodGroup}
-              className={`rounded-lg border p-3 ${
+              className={`relative overflow-hidden rounded-xl border p-3 transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${
                 critical
-                  ? "border-red-300 bg-red-50/50 dark:border-red-900/60 dark:bg-red-950/20"
-                  : "border-gray-200 dark:border-zinc-800"
+                  ? "border-red-300 bg-red-50/60 dark:border-red-900/60 dark:bg-red-950/20"
+                  : "border-gray-200 bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--brand-primary)_7%,white),white)] dark:border-zinc-800 dark:bg-black"
               }`}
             >
               <div className="mb-2 flex items-center justify-between">
@@ -119,6 +120,12 @@ export function BloodGroupGrid({ data }: { data: BloodBankDashboardBloodGroups }
                 {row.available}
               </div>
               <div className="text-[0.625rem] text-gray-500 dark:text-zinc-400">available</div>
+              <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-zinc-800">
+                <div
+                  className={`h-full rounded-full transition-all duration-700 ${critical ? "bg-red-500" : "bg-[var(--brand-primary)]"}`}
+                  style={{ width: `${Math.round((row.available / maxAvail) * 100)}%` }}
+                />
+              </div>
               <dl className="mt-2 space-y-0.5 text-[0.6875rem] text-gray-600 dark:text-zinc-400">
                 <div className="flex justify-between">
                   <dt>Reserved</dt>

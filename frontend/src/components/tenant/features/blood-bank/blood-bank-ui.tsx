@@ -72,9 +72,19 @@ export function BloodBankStatGrid({
       {items.map((item) => (
         <div
           key={item.label}
-          className="rounded-lg border border-gray-200 dark:border-zinc-800 bg-white dark:bg-black px-4 py-3.5"
+          className="group relative overflow-hidden rounded-xl border border-gray-200 bg-white px-4 py-3.5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-black"
         >
-          <div className="text-xs text-gray-500 dark:text-zinc-400">
+          <span
+            aria-hidden
+            className="absolute inset-x-0 top-0 h-1"
+            style={{ background: item.color ?? "var(--brand-primary)" }}
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full opacity-10 transition-opacity group-hover:opacity-20"
+            style={{ background: item.color ?? "var(--brand-primary)" }}
+          />
+          <div className="text-[0.6875rem] uppercase tracking-wide text-gray-500 dark:text-zinc-400">
             {item.label}
           </div>
           <div

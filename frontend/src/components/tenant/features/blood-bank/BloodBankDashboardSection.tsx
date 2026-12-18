@@ -69,10 +69,11 @@ export function DashboardCard({
 }) {
   const showSkeleton = state.loading && !state.hasData;
   return (
-    <section className="rounded-lg border border-gray-200 bg-white p-4 dark:border-zinc-800 dark:bg-black">
+    <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-black">
       <div className="mb-3 flex items-start justify-between gap-2">
         <div>
-          <h3 className="text-sm text-gray-900 dark:text-white" style={{ fontWeight: 600 }}>
+          <h3 className="flex items-center gap-2 text-sm text-gray-900 dark:text-white" style={{ fontWeight: 600 }}>
+            <span aria-hidden className="h-4 w-1 rounded-full bg-[var(--brand-primary)]" />
             {title}
           </h3>
           {description ? (
