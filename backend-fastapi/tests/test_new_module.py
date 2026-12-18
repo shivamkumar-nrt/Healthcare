@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 from fastapi import FastAPI
+from fastapi.routing import iter_route_contexts
 
 from app import modules
 
@@ -48,7 +49,7 @@ def test_imports_and_registers_routes(generated):
     router = importlib.import_module("app.modules.lab_tests.module").router
     app = FastAPI()
     app.include_router(router)
-    routes = {(m, r.path) for r in app.routes if hasattr(r, "methods") for m in r.methods}
+    routes = {(m, r.path) for r in iter_route_contexts(app.routes) if getattr(r, "methods", None) for m in r.methods}
     base = "/api/v1/lab-tests"
     assert {("GET", base), ("POST", base), ("GET", f"{base}/{{row_id}}"),
             ("PUT", f"{base}/{{row_id}}"), ("DELETE", f"{base}/{{row_id}}")} <= routes

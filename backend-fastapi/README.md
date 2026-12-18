@@ -61,6 +61,8 @@ Something every module needs (auth, error format): `app/common/`.
     # set the variables listed in .env.example
     .venv\Scripts\python -m uvicorn --factory app.main:create_app --port 3011
 
+Going live? See [PRODUCTION.md](PRODUCTION.md) (secrets, env checks, AI key smoke test).
+
 ## Test
 
 `TEST_DATABASE_URL` must point to a **disposable** database with the TypeORM
