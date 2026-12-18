@@ -8,6 +8,52 @@ response envelope. TypeORM still owns the schema and migrations.
 Every NestJS route is served here (1749 routes, same paths and order). Layout and rules:
 [ARCHITECTURE.md](ARCHITECTURE.md); how to add code: [DEVELOPING.md](DEVELOPING.md).
 
+## Folder structure
+
+```
+backend-fastapi/
+├── app/
+│   ├── main.py            builds the FastAPI app: error handlers, middleware, loads every module
+│   ├── config.py          settings read from environment variables (.env)
+│   ├── db.py              database engine (SQLAlchemy, same Postgres as NestJS)
+│   ├── common/            the request pipeline every module shares (like NestJS src/common)
+│   │   ├── guards/        login (JWT), tenant match, permissions, rate limit, subscription, login lockout
+│   │   ├── interceptors/  response envelope (success/paginated), body size limit, security headers
+│   │   ├── filters/       exception handlers: ApiError, validation, 404, unhandled 500
+│   │   ├── pipes/         request validation, pagination query parsing, upload file-type check
+│   │   └── startup_checks.py   refuses to start in production with weak secrets
+│   ├── core/              shared helpers used by many modules: PDF, mail, Excel/CSV import,
+│   │                      dates and money, pharmacy and blood-bank helpers, background-job scheduler
+│   ├── modules/           one folder per feature (203 of them), all built the same way:
+│   │   └── <name>/
+│   │       ├── module.py        wiring: exports the router, the app loads this file
+│   │       ├── controller/      HTTP routes only: read request, check permission, call service
+│   │       ├── service/         business rules; no SQL
+│   │       ├── repository/      all SQL queries
+│   │       ├── entity/          table name, columns, SELECT lists, list-query config, constants
+│   │       └── dto/             request validation schemas and import-row rules
+│   ├── seeders/           first-time data (roles, permissions, plans, demo clinics), run by scripts/seed.py
+│   └── data/              JSON catalogues shared with NestJS: permissions, navigation, email templates,
+│                          feature categories, seed catalogs
+├── tests/                 pytest; compares responses with NestJS when NEST_URL is set
+│   │                      (helpers: harness.py, scenario.py, grants.py; templates/ has a test template)
+├── scripts/               dev.py (local setup), new_module.py (generate a module), seed.py,
+│                          test_db.py (disposable Postgres), check_architecture.py, import_sweep.py,
+│                          find_unused.py, export_*.ts (regenerate catalogues from NestJS)
+├── public/                files served at /public (same as NestJS); not committed
+├── private/ private-storage/   files only an authorised endpoint can hand out; not committed
+├── ARCHITECTURE.md        layout rules
+├── DEVELOPING.md          how to add an API, permissions, tests, common mistakes
+├── SECURITY.md            hardening beyond NestJS and its env switches
+├── .env.example           every environment variable
+├── requirements.txt / requirements-dev.txt   dependencies
+└── pytest.ini, .pre-commit-config.yaml       test and commit-time checks
+```
+
+Where does my change go? New route: `controller/`. Business rule: `service/`. New query:
+`repository/`. New table or column list: `entity/`. New request field or validation: `dto/`.
+Something every module needs (auth, error format): `app/common/`.
+
 ## Run
 
     python -m venv .venv
