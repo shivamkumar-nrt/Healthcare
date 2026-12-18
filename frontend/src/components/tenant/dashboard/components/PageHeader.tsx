@@ -172,26 +172,7 @@ export function PageHeader({
                   ? ""
                   : ""
               }`}
-              style={
-                isPrimary
-                  ? {
-                      backgroundColor: "var(--brand-primary)",
-                      color: "white",
-                    }
-                  : undefined
-              }
-              onMouseEnter={(e) => {
-                if (isPrimary) {
-                  (e.currentTarget as HTMLElement).style.backgroundColor =
-                    "var(--brand-primary-hover)";
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (isPrimary) {
-                  (e.currentTarget as HTMLElement).style.backgroundColor =
-                    "var(--brand-primary)";
-                }
-              }}
+              data-page-primary={isPrimary ? "" : undefined}
             >
               {Icon && <Icon className="w-3.5 h-3.5" />}
               <span className="leading-none">{action.label}</span>
@@ -217,24 +198,7 @@ export function PageHeader({
               disabled={primaryAction.disabled}
               className="flex items-center justify-center uppercase text-xs"
               // In a route modal the band styles this as a white pill.
-              style={
-                routeModal
-                  ? undefined
-                  : {
-                      backgroundColor: "var(--brand-primary)",
-                      color: "white",
-                    }
-              }
-              onMouseEnter={(e) => {
-                if (routeModal) return;
-                (e.currentTarget as HTMLElement).style.backgroundColor =
-                  "var(--brand-primary-hover)";
-              }}
-              onMouseLeave={(e) => {
-                if (routeModal) return;
-                (e.currentTarget as HTMLElement).style.backgroundColor =
-                  "var(--brand-primary)";
-              }}
+              data-page-primary={routeModal ? undefined : ""}
             >
               {primaryAction.icon && (
                 <primaryAction.icon className="w-3.5 h-3.5" />
