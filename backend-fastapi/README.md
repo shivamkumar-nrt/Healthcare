@@ -54,6 +54,14 @@ Where does my change go? New route: `controller/`. Business rule: `service/`. Ne
 `repository/`. New table or column list: `entity/`. New request field or validation: `dto/`.
 Something every module needs (auth, error format): `app/common/`.
 
+## Commands (like the `nest` CLI)
+
+    python manage.py g module invoices     # new module: controller, service, repository, entity, dto, module
+    python manage.py dev --db              # run locally with a disposable Postgres
+    python manage.py check                 # architecture rules
+    python manage.py test tests/test_x.py  # run tests
+    python manage.py --help                # all commands (seed, secrets, check-env)
+
 ## Run
 
     python -m venv .venv
